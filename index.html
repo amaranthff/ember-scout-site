@@ -1194,7 +1194,7 @@ V.home = function(){
       '<p class="safety-strip"><strong>' + T('common.safetyLabel') + '</strong><span>' + T('common.safety') + '</span></p>' +
     '</div>' +
     '<figure class="plate"><div class="frame"><div class="ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
-      '<img src="assets/payload.jpg" width="1280" height="1707" alt="' + T('hero.plateAlt') + '"></div>' +
+      '<img fetchpriority="high" src="assets/payload.webp" width="800" height="1067" alt="' + T('hero.plateAlt') + '"></div>' +
       '<figcaption><span>' + T('hero.plateCaption') + '</span>' + tag('real') + '</figcaption></figure>' +
     '</div><p class="study-label mono">' + T('hero.studyLabel') + '</p></section>' +
 
@@ -1214,7 +1214,7 @@ V.home = function(){
     '</div></section>' +
 
     '<section class="band"><div class="wrap split"><div><p class="eyebrow mono">' + T('problem.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('problem.title') + '</h2><p class="lede">' + T('problem.text1') + '</p><p class="lede">' + T('problem.text2') + '</p></div>' +
-      '<figure class="fig"><img class="small-frame" src="assets/field-near.png" width="450" height="350" alt="' + T('problem.frameAlt') + '" loading="lazy"><figcaption><span class="cap">' + tag('illustrative') + ' ' + T('problem.frameCaption') + '</span></figcaption></figure>' +
+      '<figure class="fig"><img class="small-frame" src="assets/field-near.webp" width="450" height="350" alt="' + T('problem.frameAlt') + '" loading="lazy"><figcaption><span class="cap">' + tag('illustrative') + ' ' + T('problem.frameCaption') + '</span></figcaption></figure>' +
     '</div></section>' +
 
     '<section class="band dark"><div class="wrap split top"><div><p class="eyebrow mono">' + T('results.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('results.title') + '</h2><p class="lede">' + T('results.lede') + '</p>' +
@@ -1222,7 +1222,7 @@ V.home = function(){
       '<div>' + tag('measured') + '<div style="margin-top:22px">' + barsBlock('g50', true) + barsBlock('g100', true) + '</div></div>' +
     '</div></section>' +
 
-    '<section class="band"><div class="wrap split"><figure class="fig" style="max-width:420px"><div class="sheet"><img src="assets/payload.jpg" width="1280" height="1707" alt="' + T('hero.plateAlt') + '" loading="lazy"></div><figcaption><span class="cap">' + tag('real') + ' ' + T('payload.photoNote') + '</span></figcaption></figure>' +
+    '<section class="band"><div class="wrap split"><figure class="fig" style="max-width:420px"><div class="sheet"><img src="assets/payload.webp" width="800" height="1067" alt="' + T('hero.plateAlt') + '" loading="lazy"></div><figcaption><span class="cap">' + tag('real') + ' ' + T('payload.photoNote') + '</span></figcaption></figure>' +
       '<div><p class="eyebrow mono">' + T('teaser.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('teaser.title') + '</h2><p class="lede">' + T('teaser.text') + '</p><p style="margin-top:28px"><a class="btn ink" href="' + href('payload','explore') + '">' + T('teaser.cta') + ' ' + arrow() + '</a></p></div>' +
     '</div></section>' +
 
@@ -1241,7 +1241,7 @@ V.payload = function(){
     '<section class="band" id="explore" aria-labelledby="explore-h"><div class="wrap">' +
       '<div class="head"><h2 id="explore-h">' + T('payload.explorerTitle') + '</h2><p class="muted">' + T('payload.instructions') + '</p></div>' +
       '<div class="explorer"><figure class="photo"><div class="photo-inner">' +
-        '<img src="assets/payload.jpg" width="1280" height="1707" alt="' + T('payload.photoAlt') + '">' +
+        '<img src="assets/payload.webp" width="800" height="1067" alt="' + T('payload.photoAlt') + '">' +
         PARTS.map(function(p, i){ return '<button type="button" class="hs" data-part="' + p.id + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-pressed="false" aria-label="' + T('payload.markerLabel', { n: i + 1, name: t('payload.' + p.id + 'Name') }) + '">' + (i + 1) + '</button>'; }).join('') +
         '</div><figcaption class="note" style="margin-top:12px">' + tag('real') + ' ' + T('payload.photoNote') + '</figcaption></figure>' +
         '<div><ul class="part-list" aria-label="' + T('payload.partsLabel') + '">' + PARTS.map(function(p, i){ return '<li><button type="button" data-part="' + p.id + '" aria-pressed="false"><span class="num">' + (i + 1) + '</span>' + T('payload.' + p.id + 'Name') + '</button></li>'; }).join('') + '</ul>' +
@@ -1257,7 +1257,7 @@ V.payload = function(){
 V.sensing = function(){
   return pageHead('sensing','sensing.lede') +
     '<section class="band"><div class="wrap"><div class="head">' + tag('measured') + '<h2 style="margin:16px 0 18px">' + T('sensing.rgbTitle') + '</h2><p class="lede">' + T('sensing.rgbText') + '</p></div>' +
-      '<div class="split top">' + fig('assets/altitude.png', 0, 0, 'sensing.altAlt', 'sensing.altCaption') + fig('assets/distance.png', 0, 0, 'sensing.distAlt', 'sensing.distCaption') + '</div>' +
+      '<div class="split top">' + fig('assets/altitude.webp', 0, 0, 'sensing.altAlt', 'sensing.altCaption') + fig('assets/distance.webp', 0, 0, 'sensing.distAlt', 'sensing.distCaption') + '</div>' +
     '</div></section>' +
     '<section class="band paper2"><div class="wrap def">' +
       '<div class="top">' + tag('proposed') + '<h3 style="margin:14px 0 10px">' + T('sensing.thermalTitle') + '</h3><p>' + T('sensing.thermalText') + '</p></div>' +
@@ -1271,7 +1271,7 @@ V.routes = function(){
     '<section class="band"><div class="wrap split top"><div>' +
       '<h2 style="margin-bottom:18px">' + T('routes.howTitle') + '</h2><p class="lede">' + T('routes.how') + '</p>' +
       '<div style="margin-top:36px">' + tag('measured') + '<h3 style="margin:14px 0 10px">' + T('routes.resultTitle') + '</h3><p>' + T('routes.result') + '</p><p class="note">' + T('routes.limit') + '</p></div></div>' +
-      fig('assets/routes.png', 0, 0, 'routes.figAlt', 'routes.figCaption') +
+      fig('assets/routes.webp', 0, 0, 'routes.figAlt', 'routes.figCaption') +
     '</div></section>' +
     '<section class="band paper2" aria-labelledby="demo-h"><div class="wrap"><div class="head">' + tag('illustrative') + '<h2 id="demo-h" style="margin:16px 0 14px">' + T('routes.demoTitle') + '</h2><p class="muted">' + T('routes.demoNote') + '</p></div>' +
       '<div class="demo" id="demo"></div>' +
@@ -1297,8 +1297,8 @@ V.team = function(){
       '<div class="def" style="grid-template-columns:1fr"><div class="top"><h3>' + T('team.howTitle') + '</h3><p>' + T('team.how') + '</p></div><div class="top"><h3>' + T('team.namesTitle') + '</h3><p>' + T('team.names') + '</p></div></div>' +
     '</div></section>' +
     '<section class="band paper2"><div class="wrap"><div class="frames">' +
-      '<figure><img class="small-frame" src="assets/field-mid.png" width="380" height="288" alt="' + T('exp.midAlt') + '" loading="lazy"><figcaption>' + tag('illustrative') + ' ' + T('exp.midCaption') + '</figcaption></figure>' +
-      '<figure style="max-width:300px"><img class="small-frame" src="assets/payload.jpg" width="1280" height="1707" alt="' + T('hero.plateAlt') + '" loading="lazy" style="max-height:288px;width:auto"><figcaption>' + tag('real') + ' ' + T('hero.plateCaption') + '</figcaption></figure>' +
+      '<figure><img class="small-frame" src="assets/field-mid.webp" width="380" height="288" alt="' + T('exp.midAlt') + '" loading="lazy"><figcaption>' + tag('illustrative') + ' ' + T('exp.midCaption') + '</figcaption></figure>' +
+      '<figure style="max-width:300px"><img class="small-frame" src="assets/payload.webp" width="800" height="1067" alt="' + T('hero.plateAlt') + '" loading="lazy" style="max-height:288px;width:auto"><figcaption>' + tag('real') + ' ' + T('hero.plateCaption') + '</figcaption></figure>' +
     '</div></div></section>' + cont(['research','experiments','contact']);
 };
 
@@ -1310,7 +1310,7 @@ V.campus = function(){
     '</div></section>' +
     '<section class="band dark"><div class="wrap split top"><div class="def" style="grid-template-columns:1fr"><div class="top"><h3>' + T('campus.whoTitle') + '</h3><p>' + T('campus.who') + '</p></div><div class="top"><h3>' + T('campus.sameTitle') + '</h3><p>' + T('campus.same') + '</p></div>' +
       '<p><a class="btn primary" href="' + href('contact') + '">' + T('campus.cta') + ' ' + arrow() + '</a></p></div>' +
-      '<figure class="fig"><img class="small-frame" src="assets/field-wide.png" width="378" height="286" alt="' + T('exp.wideAlt') + '" loading="lazy"><figcaption><span class="cap">' + tag('illustrative') + ' ' + T('exp.framesNote') + '</span></figcaption></figure>' +
+      '<figure class="fig"><img class="small-frame" src="assets/field-wide.webp" width="378" height="286" alt="' + T('exp.wideAlt') + '" loading="lazy"><figcaption><span class="cap">' + tag('illustrative') + ' ' + T('exp.framesNote') + '</span></figcaption></figure>' +
     '</div></section>' +
     '<section class="band"><div class="wrap"><p class="safety-strip" style="background:#fff;color:var(--ink)"><strong style="color:var(--signal)">' + T('common.safetyLabel') + '</strong><span>' + T('common.safety') + ' <a href="' + href('responsibility') + '">' + T('view.responsibility') + '</a></span></p></div></section>' +
     cont(['routes','responsibility','contact']);
@@ -1336,7 +1336,7 @@ V.experiments = function(){
     '<section class="band paper2"><div class="wrap"><div class="head">' + tag('illustrative') + '<h2 style="margin:16px 0 14px">' + T('exp.framesTitle') + '</h2><p class="muted">' + T('exp.framesNote') + '</p></div>' +
       '<div class="frames">' +
         [['field-near',450,350,'near'],['field-mid',380,288,'mid'],['field-wide',378,286,'wide']].map(function(f){
-          return '<figure><img class="small-frame" src="assets/' + f[0] + '.png" width="' + f[1] + '" height="' + f[2] + '" alt="' + T('exp.' + f[3] + 'Alt') + '" loading="lazy"><figcaption>' + T('exp.' + f[3] + 'Caption') + '</figcaption></figure>';
+          return '<figure><img class="small-frame" src="assets/' + f[0] + '.webp" width="' + f[1] + '" height="' + f[2] + '" alt="' + T('exp.' + f[3] + 'Alt') + '" loading="lazy"><figcaption>' + T('exp.' + f[3] + 'Caption') + '</figcaption></figure>';
         }).join('') +
       '</div></div></section>' +
     '<section class="band"><div class="wrap split top"><div><h2 style="margin-bottom:18px">' + T('exp.methodTitle') + '</h2>' + checks(['exp.method1','exp.method2','exp.method3','exp.method4']) + '</div>' +
