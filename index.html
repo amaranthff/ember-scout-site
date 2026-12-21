@@ -24,7 +24,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--signal);text-underline-offset:3px}
 a:hover{color:var(--signal-2)}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
-.dark :focus-visible,.hero :focus-visible,.page-head :focus-visible,.site-header :focus-visible,.site-footer :focus-visible,.demo :focus-visible{outline-color:var(--paper)}
+.dark :focus-visible,.es-scene :focus-visible,.page-head :focus-visible,.site-header :focus-visible,.site-footer :focus-visible,.demo :focus-visible{outline-color:var(--paper)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:4px;font-weight:600}
 .skip:focus{top:12px}
@@ -91,23 +91,7 @@ p{margin:0 0 1em}
 .dark .tag.proposed,.dark .tag.illustrative,.dark .tag.real{color:rgba(244,241,234,.7)}
 .dark .tag.measured{color:#f0a38f}
 
-/* hero */
-.hero{position:relative;overflow:hidden;background:var(--graphite);color:var(--paper);min-height:min(92vh,880px);display:flex;align-items:center;padding:72px 0 88px}
-.study{position:absolute;inset:0;width:100%;height:100%}
-.study .grid line{stroke:rgba(244,241,234,.05);stroke-width:1}
-.study .contour{fill:none;stroke:rgba(244,241,234,.11);stroke-width:1}
-.study .input{fill:none;stroke:rgba(244,241,234,.32);stroke-width:1.4;stroke-dasharray:4 7}
-.study .opt{fill:none;stroke:var(--signal-2);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 4.2s .4s cubic-bezier(.4,0,.2,1) forwards}
-.study .wp circle.o{fill:var(--graphite);stroke:rgba(244,241,234,.75);stroke-width:1.4}
-.study .wp circle.i{fill:var(--paper)}
-.study .wp text{font:500 11px var(--mono);fill:rgba(244,241,234,.55)}
-.study .veil{fill:url(#veil)}
-@keyframes draw{to{stroke-dashoffset:0}}
-.hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,90px);align-items:center;width:100%}
-.hero h1{font-size:clamp(46px,7.6vw,104px);letter-spacing:-.045em;line-height:.95;margin-bottom:26px}
-.hero h1 span{display:block;color:rgba(244,241,234,.5)}
-.hero .lede{margin-bottom:32px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+/* actions */
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:4px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer}
 .btn.primary{background:var(--paper);color:var(--graphite)}
 .btn.primary:hover{background:#fff;color:var(--graphite)}
@@ -121,17 +105,7 @@ p{margin:0 0 1em}
 .btn .arr::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
 .safety-strip{display:flex;gap:12px;align-items:flex-start;max-width:56ch;padding:14px 16px;border:1px solid rgba(192,0,0,.55);border-left:3px solid var(--signal-2);border-radius:4px;background:rgba(171,21,0,.10);font-size:14px;line-height:1.5}
 .safety-strip strong{font:600 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;flex:none;color:#f0a38f}
-.plate{margin:0;position:relative;justify-self:end;width:min(100%,400px)}
-.plate .frame{position:relative;background:var(--paper);padding:10px;border-radius:3px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
-.plate img{aspect-ratio:1280/1707;object-fit:cover;width:100%}
-.plate figcaption{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px;font-size:13px;color:rgba(244,241,234,.66)}
-.ticks span{position:absolute;width:16px;height:16px;border-color:var(--signal-2);border-style:solid}
-.ticks span:nth-child(1){left:-8px;top:-8px;border-width:2px 0 0 2px}
-.ticks span:nth-child(2){right:-8px;top:-8px;border-width:2px 2px 0 0}
-.ticks span:nth-child(3){left:-8px;bottom:-8px;border-width:0 0 2px 2px}
-.ticks span:nth-child(4){right:-8px;bottom:-8px;border-width:0 2px 2px 0}
-.study-label{position:absolute;left:var(--pad);bottom:22px;z-index:1;color:rgba(244,241,234,.55)}
-@media (max-width:860px){.hero-inner{grid-template-columns:1fr}.plate{justify-self:start;width:min(100%,320px)}.hero{min-height:0}}
+
 
 /* MVV */
 .mvv{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:0;border-top:1px solid var(--ink)}
@@ -329,43 +303,18 @@ main:focus{outline:none}
 h1:focus{outline:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .study .opt{stroke-dashoffset:0}
 }
 
 /* EMBER-SCOUT-03 */
 body{overflow-x:clip}
 h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
-.hero .eyebrow,.page-head .eyebrow{color:rgba(244,241,234,.88)}
-.hero .lede,.page-head .lede{color:rgba(244,241,234,.94)}
-.hero h1 span{color:rgba(244,241,234,.8)}
-.plate figcaption{color:rgba(244,241,234,.92)}
-.hero .tag.real,.hero .tag.proposed,.hero .tag.illustrative{color:#f4f1ea}
-.hero .safety-strip span{color:#f4f1ea}
-.study-label{color:rgba(244,241,234,.74);right:var(--pad)}
-.study .opt{stroke-opacity:.55}
-.study .input{stroke:rgba(244,241,234,.18)}
-.study .wp{opacity:.55}
-.study .contour{stroke:rgba(244,241,234,.07)}
-#veil stop:nth-child(1){stop-opacity:.97}
-#veil stop:nth-child(2){stop-opacity:.72}
-#veil stop:nth-child(3){stop-opacity:.35}
+.page-head .eyebrow{color:rgba(244,241,234,.88)}
+.page-head .lede{color:rgba(244,241,234,.94)}
 @media (max-width:1180px){.nav,.bar>.lang{display:none!important}.menu-btn{display:block}}
 @media (min-width:1181px){.mobile-panel,.menu-btn{display:none!important}}
 .mobile-panel.open{display:flex;flex-direction:column;max-height:calc(100vh - 61px);max-height:calc(100dvh - 61px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .mobile-panel #lang-mobile{order:-1;margin:6px 0 10px;flex-wrap:wrap}
 .mobile-panel #lang-mobile button{font-size:14px;padding:10px 12px}
-@media (max-width:860px){
-  .study{opacity:.32}
-  .hero{align-items:flex-start;padding:24px 0 104px}
-  .hero-inner{display:flex;flex-direction:column;gap:0}
-  .hero-inner>div:first-child{display:contents}
-  .hero .eyebrow{order:1;margin-bottom:12px}
-  .hero h1{order:2;font-size:clamp(34px,10.6vw,64px);margin-bottom:18px}
-  .hero .plate{order:3;align-self:center;justify-self:auto;margin:0 0 28px;width:clamp(200px,calc((100vh - 300px)*.75),100%);width:clamp(200px,calc((100svh - 300px)*.75),100%)}
-  .hero .lede{order:4}
-  .hero .ctas{order:5}
-  .hero .safety-strip{order:6}
-}
 @media (max-width:420px){
   .page-head h1{font-size:clamp(30px,9.5vw,40px)}
   .tag,.mono,legend,.mtable th{font-size:12px}
@@ -374,17 +323,62 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
 }
 
 
-/* EMBER-SCOUT-05: desktop hero headline, two fixed lines */
-@media (min-width:861px){
-  .hero-inner>div:first-child{min-width:0}
-  .hero h1{white-space:nowrap;hyphens:manual;font-size:clamp(38px,4.2vw,58px)}
-  .hero h1 span{white-space:nowrap}
-  html:lang(zh) .hero h1{font-size:clamp(40px,5.6vw,80px)}
-  @supports (container-type:inline-size){
-    .hero-inner>div:first-child{container-type:inline-size}
-    .hero h1{font-size:clamp(38px,10.2cqi,104px)}
-    html:lang(zh) .hero h1{font-size:clamp(40px,14.5cqi,112px)}
-  }
+/* EMBER-SCOUT-08: cinematic opening scene */
+.es-scene{background:var(--graphite);color:var(--paper)}
+.es-stage{position:relative;overflow:hidden;width:100%;aspect-ratio:21/9;max-height:max(calc(100svh - 61px),36vw);background:var(--graphite)}
+.es-picture,.es-img{display:block;position:absolute;inset:0;width:100%;height:100%}
+.es-img{object-fit:cover;object-position:64% 54%}
+.es-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,24,27,.52) 0%,rgba(22,24,27,.3) 28%,rgba(22,24,27,0) 48%)}
+.es-head{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding-left:clamp(var(--pad),5vw,120px);max-width:46vw;box-sizing:content-box}
+.es-head h1{margin:0;font-family:var(--sans);font-weight:700;font-size:clamp(32px,4vw,84px);line-height:1.04;letter-spacing:-.02em;color:var(--paper);text-shadow:0 1px 2px rgba(0,0,0,.28);hyphens:manual}
+.es-head h1:focus{outline:none}
+.es-line{display:block;white-space:nowrap;color:inherit}
+.es-line+.es-line{color:rgba(244,241,234,.86)}
+html:lang(zh) .es-head h1{font-size:clamp(36px,5.6vw,104px);letter-spacing:0;line-height:1.12}
+.es-copy{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;row-gap:28px;padding-top:18px;padding-bottom:64px}
+.es-concept{grid-column:1/-1;margin:0;font-family:var(--sans);font-size:14px;line-height:1.5;color:rgba(244,241,234,.8)}
+.es-concept strong{color:var(--paper);font-weight:600;margin-right:.35em}
+.es-eyebrow{margin:0 0 12px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:rgba(244,241,234,.84)}
+.es-lede{margin:0;max-width:56ch;font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:rgba(244,241,234,.95)}
+.es-act{display:flex;flex-direction:column;gap:22px;align-self:end}
+.es-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.es-ctas .btn.ghost{color:var(--paper);border-color:rgba(244,241,234,.5)}
+.es-safety{margin:0;font-size:15px;line-height:1.55;color:rgba(244,241,234,.9)}
+.es-safety strong{display:block;margin-bottom:4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal)}
+@media (max-width:860px){
+  .es-stage{aspect-ratio:4/5;max-height:max(calc(100svh - 61px),105vw)}
+  .es-img{object-position:50% 64%}
+  .es-stage::after{background:linear-gradient(180deg,rgba(22,24,27,.5) 0%,rgba(22,24,27,.22) 26%,rgba(22,24,27,0) 40%)}
+  .es-head{align-items:flex-start;max-width:none;padding:clamp(20px,6vw,44px) var(--pad) 0}
+  .es-head h1{font-size:clamp(26px,8.6vw,64px)}
+  html:lang(zh) .es-head h1{font-size:clamp(30px,11vw,84px)}
+  .es-copy{grid-template-columns:minmax(0,1fr);row-gap:22px;padding-top:14px;padding-bottom:48px}
+  .es-act{align-self:start}
+}
+
+/* EMBER-SCOUT-09 */
+.es-scene .es-safety strong{color:#f0a38f}
+.es-scene .es-ctas .btn:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+
+/* Hardware directory accompanying the prototype link */
+.es-parts{padding:0;margin:0}
+.es-parts div{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(16px,2.2vw,32px);align-items:baseline;border-top:1px solid var(--line-l);padding:20px 0}
+.es-parts div:last-child{border-bottom:1px solid var(--line-l)}
+.es-parts dt{display:contents}
+.es-parts .es-pn{color:var(--signal);font-size:14px}
+.es-parts .es-kind{font-size:clamp(18px,1.7vw,24px);font-weight:600;line-height:1.2}
+.es-parts dd{grid-column:2;margin:4px 0 0;color:var(--ink-2);font-size:16px}
+
+/* Shade the text area, leaving the camera and cooling assembly in direct light. */
+@media(min-width:861px){
+  .es-stage::after{background:linear-gradient(90deg,rgba(22,24,27,.52),rgba(22,24,27,.48) 28%,rgba(22,24,27,.455) 36%,rgba(22,24,27,.39) 40%,rgba(22,24,27,.035) 45%,transparent 46.3%)}
+}
+.es-concept a{color:inherit;text-decoration-color:rgba(244,241,234,.42);white-space:nowrap}
+.es-concept a:hover,.es-concept a:focus-visible{color:var(--paper);text-decoration-color:currentColor}
+.es-concept a span{display:inline-block;padding-left:.32em;text-decoration:none}
+.es-concept strong{margin-right:.55em}
+@media(max-width:520px){
+  .es-eyebrow{font-size:12px;letter-spacing:.006em;text-wrap:balance}
 }
 
 </style>
@@ -472,7 +466,6 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
   "hero.lede": "A low ridge can hide dry brush just beyond a school fence. Ember Scout is a student-built camera module for compatible drones. It helps qualified operators plan authorized, supervised checks and show staff where each image was taken.",
   "hero.ctaPayload": "Explore the payload",
   "hero.ctaResults": "See the tarp results",
-  "hero.studyLabel": "Background: illustrative flight-path study, not measured data",
   "hero.plateAlt": "The Ember Scout prototype electronics on a light wood tabletop: an RGB camera at upper left, a smaller thermal module beside it, and the main computer board with cooling fans below.",
   "hero.plateCaption": "The prototype payload on the bench",
   "mvv.eyebrow": "Why we built it",
@@ -521,9 +514,9 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
   "results.title": "Bigger targets, closer range, more detections.",
   "results.lede": "At 30 m above the ground, the camera picked up a larger red tarp more often. Detection fell as the horizontal distance increased from 50 m to 100 m. The study measured visual detection of tarps.",
   "results.cta": "Compare the measurements",
-  "teaser.eyebrow": "Inside the payload",
-  "teaser.title": "Three parts carry the idea.",
-  "teaser.text": "An RGB camera, a small thermal array and a Raspberry Pi 5 make up the payload. Select each part on the real photo to see what it does.",
+  "teaser.eyebrow": "Hardware",
+  "teaser.title": "Inside Ember Scout.",
+  "teaser.text": "Explore the prototype photo to see how the camera, thermal sensor and onboard computer work together.",
   "teaser.cta": "Open the interactive photo",
   "next.eyebrow": "Next steps",
   "next.title": "What still has to be shown.",
@@ -695,10 +688,10 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
   "research.row4d": "Not yet demonstrated. Listed as a next step on the poster.",
   "research.row5": "Real-fire accuracy, response times, energy savings",
   "research.row5d": "These outcomes still need separate testing.",
-  "research.row6": "Hero flight-path study and route demo",
-  "research.row6d": "Drawn for this site to explain ideas.",
+  "research.row6": "Drone mounting illustration and route demo",
+  "research.row6d": "The opening image illustrates one mounting arrangement. The payload page shows the team’s original bench photograph. The route demo uses example waypoints.",
   "research.aiTitle": "Website credit",
-  "research.ai": "The student team conducted the research and experiments. Anthropic Claude Duet assisted with site design and development. OpenAI Codex assisted with editing, translation and verification.",
+  "research.ai": "The student team conducted the research and experiments. Anthropic Claude Duet assisted with site design and development. OpenAI Codex assisted with editing, translation and verification. The mounting illustration was generated with OpenAI using the team’s prototype photograph as a reference.",
   "faq.lede": "Short answers to common questions.",
   "faq.q1": "Does Ember Scout detect wildfires?",
   "faq.a1": "We have tested the camera on red tarps. We still need independent evidence of how accurately it detects real fires.",
@@ -745,7 +738,10 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
   "contact.orgPhraseTeaching": "a teacher or research group",
   "contact.orgPhraseOther": "our organization",
   "footer.credit": "Ember Scout, a student research project, 2026.",
-  "footer.ai": "Website built with AI assistance. See Research Notes."
+  "footer.ai": "Website built with AI assistance. See Research Notes.",
+  "es.sceneAlt": "Concept render of the Ember Scout payload in a bracket under a blurred drone, with an Arducam IMX708 camera, a smaller MLX90640 thermal sensor and a Raspberry Pi 5 with two black fans, in front of dry Southern California hills.",
+  "es.conceptLabel": "Mounting concept.",
+  "es.conceptNote": "View prototype photo"
 }
 </script>
 
@@ -795,7 +791,6 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
   "hero.lede": "校园围栏外，一道缓坡就可能挡住背后的干燥灌木。Ember Scout 是学生团队研制的无人机相机模块。它能帮助有资质的操作员规划经许可、有人监督的巡查，让校方看到每张照片的拍摄位置。",
   "hero.ctaPayload": "探索机载设备",
   "hero.ctaResults": "查看红布实验",
-  "hero.studyLabel": "背景为飞行路径示意图，未使用实测数据",
   "hero.plateAlt": "浅色木桌上的 Ember Scout 原型。左上是彩色相机，右侧为较小的热传感模块，下方是带散热风扇的主板。",
   "hero.plateCaption": "实验台上的机载设备原型",
   "mvv.eyebrow": "研究初衷",
@@ -844,9 +839,9 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
   "results.title": "目标越大、距离越近，越容易识别。",
   "results.lede": "高度固定在 30 米时，红布越大，模型越容易识别。水平距离从 50 米增至 100 米后，识别率下降。这项实验测的是对红布的视觉识别能力。",
   "results.cta": "对比实测数据",
-  "teaser.eyebrow": "设备内部",
-  "teaser.title": "认识三个核心部件。",
-  "teaser.text": "一台彩色相机、一块热传感阵列和一台树莓派 5 组成了实验台上的原型。点击照片中的部件，了解它的作用。",
+  "teaser.eyebrow": "硬件组成",
+  "teaser.title": "认识 Ember Scout。",
+  "teaser.text": "打开原型实物图，点选彩色相机、热传感模块或机载电脑，了解它们各自的作用。",
   "teaser.cta": "打开交互实物图",
   "next.eyebrow": "下一步",
   "next.title": "还需要验证什么？",
@@ -1018,10 +1013,10 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
   "research.row4d": "尚无结论。研究海报将其列为下一步测试。",
   "research.row5": "真实火情识别率、响应时间和电池节省量",
   "research.row5d": "暂无结论。",
-  "research.row6": "首页的航线图和路线演示",
-  "research.row6d": "为解释研究思路而制作的示意图。",
+  "research.row6": "首页装机示意图与航线演示",
+  "research.row6d": "首页展示一种可能的安装方式。机载设备页保留了团队在实验台上拍摄的原型照片。航线演示采用示例航点。",
   "research.aiTitle": "网站制作说明",
-  "research.ai": "研究与实验由学生团队完成。Anthropic Claude Duet 协助网站设计与开发，OpenAI Codex 协助编辑、翻译和核验。",
+  "research.ai": "研究与实验由学生团队完成。Anthropic Claude Duet 协助网站设计与开发，OpenAI Codex 协助编辑、翻译和核验。首页装机示意图由 OpenAI 参照团队的原型照片生成。",
   "faq.lede": "关于设备、研究和使用场景的常见问题。",
   "faq.q1": "Ember Scout 能识别野火吗？",
   "faq.a1": "目前还无法确定。实验用红布作为视觉目标，尚未测量真实火情识别率。",
@@ -1068,7 +1063,10 @@ h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
   "contact.orgPhraseTeaching": "教师或研究团队",
   "contact.orgPhraseOther": "我们的机构",
   "footer.credit": "Ember Scout 学生研究项目，2026 年。",
-  "footer.ai": "本站制作使用了 AI 辅助，详情见研究记录。"
+  "footer.ai": "本站制作使用了 AI 辅助，详情见研究记录。",
+  "es.sceneAlt": "无人机下方的 Ember Scout 装机示意图。前景是彩色相机、热传感模块和双风扇树莓派主板，背景是虚化的无人机和南加州山坡。",
+  "es.conceptLabel": "装机示意图。",
+  "es.conceptNote": "查看原型实拍"
 }
 </script>
 
@@ -1150,53 +1148,26 @@ function barsBlock(geo, selected){
   }).join('') + '</div></div>';
 }
 
-/* ---------- hero study (illustrative vector) ---------- */
-function heroStudy(){
-  var pts = [[250,640],[1190,250],[430,300],[1330,650],[700,740],[950,390],[560,510],[1080,570],[820,210]];
-  var opt = [0,6,2,8,5,1,3,7,4];
-  var grid = '';
-  for (var x = 0; x <= 1600; x += 80) grid += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="900"/>';
-  for (var y = 0; y <= 900; y += 80) grid += '<line x1="0" y1="' + y + '" x2="1600" y2="' + y + '"/>';
-  var contours = [
-    'M-20 760 C 260 690 420 820 700 770 S 1180 650 1620 720',
-    'M-20 690 C 240 610 470 740 720 690 S 1160 560 1620 640',
-    'M-20 610 C 300 540 480 650 760 600 S 1150 470 1620 560',
-    'M-20 520 C 330 470 520 560 800 520 S 1180 380 1620 470',
-    'M-20 420 C 360 390 560 470 840 430 S 1200 300 1620 380',
-    'M-20 310 C 400 300 600 360 880 330 S 1240 220 1620 290',
-    'M-20 200 C 420 210 640 250 920 230 S 1280 140 1620 200',
-    'M1080 470 C 1140 420 1260 430 1270 490 S 1160 560 1080 470Z',
-    'M1120 480 C 1160 455 1220 460 1225 490 S 1170 520 1120 480Z'
-  ].map(function(d){ return '<path class="contour" d="' + d + '"/>'; }).join('');
-  var inD = 'M' + pts.map(function(p){ return p.join(' '); }).join(' L');
-  var opD = 'M' + opt.map(function(i){ return pts[i].join(' '); }).join(' L');
-  var wps = pts.map(function(p, i){
-    return '<g class="wp"><circle class="o" cx="' + p[0] + '" cy="' + p[1] + '" r="9"/><circle class="i" cx="' + p[0] + '" cy="' + p[1] + '" r="2.5"/><text x="' + (p[0] + 14) + '" y="' + (p[1] - 12) + '">' + (i < 9 ? '0' : '') + (i + 1) + '</text></g>';
-  }).join('');
-  return '<svg class="study" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
-    '<defs><linearGradient id="veil" x1="0" x2="1"><stop offset="0" stop-color="#151514" stop-opacity=".92"/><stop offset=".55" stop-color="#151514" stop-opacity=".55"/><stop offset="1" stop-color="#151514" stop-opacity=".2"/></linearGradient></defs>' +
-    '<g class="grid">' + grid + '</g>' + contours +
-    '<path class="input" d="' + inD + '"/><path class="opt" d="' + opD + '"/>' + wps +
-    '<rect class="veil" x="0" y="0" width="1600" height="900"/></svg>';
-}
-
 /* ---------- views ---------- */
 var V = {};
 
 V.home = function(){
-  return '<section class="hero">' + heroStudy() +
-    '<div class="wrap hero-inner"><div>' +
-      '<p class="eyebrow mono">' + T('hero.eyebrow') + '</p>' +
-      '<h1 tabindex="-1">' + T('hero.title1') + '<span>' + T('hero.title2') + '</span></h1>' +
-      '<p class="lede">' + T('hero.lede') + '</p>' +
-      '<div class="ctas"><a class="btn primary" href="' + href('payload','explore') + '">' + T('hero.ctaPayload') + ' ' + arrow() + '</a>' +
-      '<a class="btn ghost" href="' + href('experiments','compare') + '">' + T('hero.ctaResults') + '</a></div>' +
-      '<p class="safety-strip"><strong>' + T('common.safetyLabel') + '</strong><span>' + T('common.safety') + '</span></p>' +
+  return '<section class="es-scene" aria-labelledby="es-title">' +
+    '<div class="es-stage">' +
+      '<picture class="es-picture">' +
+        '<source media="(max-width: 860px)" srcset="assets/hero-mobile.webp" width="1122" height="1402">' +
+        '<img class="es-img" src="assets/hero-wide.webp" width="1913" height="822" fetchpriority="high" alt="' + T('es.sceneAlt') + '">' +
+      '</picture>' +
+      '<div class="es-head"><h1 id="es-title" tabindex="-1"><span class="es-line">' + T('hero.title1') + '</span><span class="es-line">' + T('hero.title2') + '</span></h1></div>' +
     '</div>' +
-    '<figure class="plate"><div class="frame"><div class="ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
-      '<img fetchpriority="high" src="assets/payload.webp" width="800" height="1067" alt="' + T('hero.plateAlt') + '"></div>' +
-      '<figcaption><span>' + T('hero.plateCaption') + '</span>' + tag('real') + '</figcaption></figure>' +
-    '</div><p class="study-label mono">' + T('hero.studyLabel') + '</p></section>' +
+    '<div class="wrap es-copy">' +
+      '<p class="es-concept"><strong>' + T('es.conceptLabel') + '</strong><a href="' + href('payload','explore') + '">' + T('es.conceptNote') + '<span aria-hidden="true"> →</span></a></p>' +
+      '<div class="es-text"><p class="es-eyebrow mono">' + T('hero.eyebrow') + '</p><p class="es-lede">' + T('hero.lede') + '</p></div>' +
+      '<div class="es-act"><div class="es-ctas"><a class="btn primary" href="' + href('payload','explore') + '">' + T('hero.ctaPayload') + ' ' + arrow() + '</a>' +
+        '<a class="btn ghost" href="' + href('experiments','compare') + '">' + T('hero.ctaResults') + '</a></div>' +
+        '<p class="es-safety"><strong>' + T('common.safetyLabel') + '</strong><span>' + T('common.safety') + '</span></p></div>' +
+    '</div>' +
+  '</section>' +
 
     '<section class="band" id="mvv"><div class="wrap"><div class="head"><p class="eyebrow mono">' + T('mvv.eyebrow') + '</p><h2>' + T('mvv.title') + '</h2></div>' +
       '<div class="mvv"><div><h3>' + T('mvv.missionLabel') + '</h3><p>' + T('mvv.mission') + '</p></div>' +
@@ -1222,8 +1193,8 @@ V.home = function(){
       '<div>' + tag('measured') + '<div style="margin-top:22px">' + barsBlock('g50', true) + barsBlock('g100', true) + '</div></div>' +
     '</div></section>' +
 
-    '<section class="band"><div class="wrap split"><figure class="fig" style="max-width:420px"><div class="sheet"><img src="assets/payload.webp" width="800" height="1067" alt="' + T('hero.plateAlt') + '" loading="lazy"></div><figcaption><span class="cap">' + tag('real') + ' ' + T('payload.photoNote') + '</span></figcaption></figure>' +
-      '<div><p class="eyebrow mono">' + T('teaser.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('teaser.title') + '</h2><p class="lede">' + T('teaser.text') + '</p><p style="margin-top:28px"><a class="btn ink" href="' + href('payload','explore') + '">' + T('teaser.cta') + ' ' + arrow() + '</a></p></div>' +
+    '<section class="band"><div class="wrap split"><div><p class="eyebrow mono">' + T('teaser.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('teaser.title') + '</h2><p class="lede">' + T('teaser.text') + '</p><p style="margin-top:28px"><a class="btn ink" href="' + href('payload','explore') + '">' + T('teaser.cta') + ' ' + arrow() + '</a></p></div>' +
+      '<dl class="es-parts">' + PARTS.map(function(p,i){return '<div><dt><span class="mono es-pn" aria-hidden="true">0' + (i + 1) + '</span><span class="es-kind">' + T('payload.' + p.id + 'Name') + '</span></dt><dd>' + T('payload.' + p.id + 'Spec') + '</dd></div>';}).join('') + '</dl>' +
     '</div></section>' +
 
     '<section class="band paper2"><div class="wrap"><div class="head"><p class="eyebrow mono">' + T('next.eyebrow') + '</p><h2>' + T('next.title') + '</h2></div>' +
