@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Scout</title>
+<meta name="description" content="Ember Scout is a student research payload prototype for authorized, supervised preventive checks of dry brush near Southern California campuses and communities.">
+<meta name="theme-color" content="#151514">
+<style>
+:root{
+  --graphite:#151514;--graphite-2:#1f1f1d;--graphite-3:#2b2a27;
+  --ink:#1a1918;--ink-2:#4a4844;--ink-3:#6b6862;
+  --paper:#f4f1ea;--paper-2:#ebe6dc;--paper-3:#ddd6c8;
+  --signal:#ab1500;--signal-2:#c00000;
+  --line-d:rgba(244,241,234,.14);--line-l:rgba(26,25,24,.14);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --wrap:1200px;--pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--signal);text-underline-offset:3px}
+a:hover{color:var(--signal-2)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+.dark :focus-visible,.hero :focus-visible,.page-head :focus-visible,.site-header :focus-visible,.site-footer :focus-visible,.demo :focus-visible{outline-color:var(--paper)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:4px;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 1em}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(21,21,20,.94);color:var(--paper);border-bottom:1px solid var(--line-d);backdrop-filter:saturate(1.2) blur(8px)}
+.bar{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;flex:none}
+.brand:hover{color:var(--paper)}
+.brand svg{width:26px;height:26px}
+.wordmark{font:600 14px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase}
+.wordmark b{font-weight:300}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav a,.nav button.more-btn{color:rgba(244,241,234,.78);text-decoration:none;font:500 13px/1 var(--sans);padding:10px 10px;border-radius:4px;background:none;border:0;cursor:pointer;white-space:nowrap}
+.nav a:hover,.nav button.more-btn:hover{color:var(--paper);background:rgba(244,241,234,.06)}
+.nav a[aria-current="page"]{color:var(--paper);box-shadow:inset 0 -2px 0 var(--signal-2)}
+.more{position:relative}
+.more-btn::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.more-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:var(--graphite-2);border:1px solid var(--line-d);border-radius:6px;padding:6px;display:none}
+.more-panel.open{display:block}
+.more-panel a{display:block;padding:10px 12px}
+.lang{display:none;align-items:center;gap:4px;margin-left:14px;padding-left:14px;border-left:1px solid var(--line-d)}
+.lang.ready{display:flex}
+.lang button{background:none;border:1px solid transparent;color:rgba(244,241,234,.72);font:500 12px/1 var(--sans);padding:7px 9px;border-radius:4px;cursor:pointer}
+.lang button[aria-pressed="true"]{border-color:var(--line-d);color:var(--paper)}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line-d);color:var(--paper);border-radius:4px;padding:9px 12px;font:500 13px/1 var(--sans);cursor:pointer}
+.mobile-panel{display:none;border-top:1px solid var(--line-d);padding:10px var(--pad) 22px}
+.mobile-panel.open{display:block}
+.mobile-panel a{display:block;color:var(--paper);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line-d);font-size:16px}
+.mobile-panel a[aria-current="page"]{color:var(--paper);font-weight:600;box-shadow:inset 3px 0 0 var(--signal-2);padding-left:12px}
+.mobile-panel .lang{margin:16px 0 0;padding:0;border:0}
+@media (max-width:1040px){.nav,.bar>.lang{display:none!important}.menu-btn{display:block}}
+
+/* bands */
+.band{padding:clamp(64px,9vw,120px) 0}
+.dark{background:var(--graphite);color:var(--paper)}
+.dark a{color:var(--paper)}
+.dark .muted{color:rgba(244,241,234,.66)}
+.paper2{background:var(--paper-2)}
+.muted{color:var(--ink-3)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--ink-3)}
+.dark .eyebrow{color:rgba(244,241,234,.6)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--signal-2)}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:62ch;color:var(--ink-2)}
+.dark .lede{color:rgba(244,241,234,.78)}
+.head{max-width:760px;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{margin-bottom:18px}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.measured{color:var(--signal)}
+.tag.proposed{color:var(--ink-3);border-style:dashed}
+.tag.proposed::before{background:none;border:1px solid currentColor}
+.tag.illustrative{color:var(--ink-3)}
+.tag.illustrative::before{border-radius:0;transform:rotate(45deg)}
+.tag.real{color:var(--ink-2)}
+.dark .tag.proposed,.dark .tag.illustrative,.dark .tag.real{color:rgba(244,241,234,.7)}
+.dark .tag.measured{color:#f0a38f}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--graphite);color:var(--paper);min-height:min(92vh,880px);display:flex;align-items:center;padding:72px 0 88px}
+.study{position:absolute;inset:0;width:100%;height:100%}
+.study .grid line{stroke:rgba(244,241,234,.05);stroke-width:1}
+.study .contour{fill:none;stroke:rgba(244,241,234,.11);stroke-width:1}
+.study .input{fill:none;stroke:rgba(244,241,234,.32);stroke-width:1.4;stroke-dasharray:4 7}
+.study .opt{fill:none;stroke:var(--signal-2);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 4.2s .4s cubic-bezier(.4,0,.2,1) forwards}
+.study .wp circle.o{fill:var(--graphite);stroke:rgba(244,241,234,.75);stroke-width:1.4}
+.study .wp circle.i{fill:var(--paper)}
+.study .wp text{font:500 11px var(--mono);fill:rgba(244,241,234,.55)}
+.study .veil{fill:url(#veil)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,90px);align-items:center;width:100%}
+.hero h1{font-size:clamp(46px,7.6vw,104px);letter-spacing:-.045em;line-height:.95;margin-bottom:26px}
+.hero h1 span{display:block;color:rgba(244,241,234,.5)}
+.hero .lede{margin-bottom:32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:4px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--paper);color:var(--graphite)}
+.btn.primary:hover{background:#fff;color:var(--graphite)}
+.btn.ghost{border-color:rgba(244,241,234,.35);color:var(--paper);background:transparent}
+.btn.ghost:hover{border-color:var(--paper);color:var(--paper)}
+.btn.ink{background:var(--graphite);color:var(--paper)}
+.btn.ink:hover{background:var(--graphite-3);color:var(--paper)}
+.btn.line{border-color:var(--line-l);color:var(--ink);background:transparent}
+.btn.line:hover{border-color:var(--ink);color:var(--ink)}
+.btn .arr{width:14px;height:1.5px;background:currentColor;position:relative}
+.btn .arr::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.safety-strip{display:flex;gap:12px;align-items:flex-start;max-width:56ch;padding:14px 16px;border:1px solid rgba(192,0,0,.55);border-left:3px solid var(--signal-2);border-radius:4px;background:rgba(171,21,0,.10);font-size:14px;line-height:1.5}
+.safety-strip strong{font:600 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;flex:none;color:#f0a38f}
+.plate{margin:0;position:relative;justify-self:end;width:min(100%,400px)}
+.plate .frame{position:relative;background:var(--paper);padding:10px;border-radius:3px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.plate img{aspect-ratio:1280/1707;object-fit:cover;width:100%}
+.plate figcaption{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px;font-size:13px;color:rgba(244,241,234,.66)}
+.ticks span{position:absolute;width:16px;height:16px;border-color:var(--signal-2);border-style:solid}
+.ticks span:nth-child(1){left:-8px;top:-8px;border-width:2px 0 0 2px}
+.ticks span:nth-child(2){right:-8px;top:-8px;border-width:2px 2px 0 0}
+.ticks span:nth-child(3){left:-8px;bottom:-8px;border-width:0 0 2px 2px}
+.ticks span:nth-child(4){right:-8px;bottom:-8px;border-width:0 2px 2px 0}
+.study-label{position:absolute;left:var(--pad);bottom:22px;z-index:1;color:rgba(244,241,234,.55)}
+@media (max-width:860px){.hero-inner{grid-template-columns:1fr}.plate{justify-self:start;width:min(100%,320px)}.hero{min-height:0}}
+
+/* MVV */
+.mvv{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:0;border-top:1px solid var(--ink)}
+.mvv>div{padding:28px 28px 8px 0}
+.mvv>div+div{padding-left:28px;border-left:1px solid var(--line-l)}
+.mvv h3{margin:0 0 14px;font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
+.mvv p{font-size:20px;line-height:1.45;letter-spacing:-.01em}
+.values{list-style:none;padding:0;margin:0}
+.values li{padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line-l)}
+.values li:last-child{border-bottom:0}
+.values b{display:block;font-weight:600}
+@media (max-width:860px){.mvv{grid-template-columns:1fr}.mvv>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line-l)}}
+
+/* numbered list rows */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-l)}
+.dark .rows{border-color:var(--line-d)}
+.rows li{display:grid;grid-template-columns:80px 1fr 1.3fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line-l);align-items:baseline}
+.dark .rows li{border-color:var(--line-d)}
+.rows .n{font:500 13px var(--mono);color:var(--signal)}
+.dark .rows .n{color:#f0a38f}
+.rows h3{font-size:22px}
+.rows p{margin:0;color:var(--ink-2)}
+.dark .rows p{color:rgba(244,241,234,.72)}
+@media (max-width:720px){.rows li{grid-template-columns:44px 1fr}.rows li p{grid-column:2}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{background:var(--paper);padding:26px 22px 28px;position:relative}
+.paper2 .steps li{background:var(--paper)}
+.steps .k{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.steps .k span:first-child{font:500 13px var(--mono);color:var(--signal)}
+.steps h3{margin-bottom:10px}
+.steps p{margin:0;color:var(--ink-2);font-size:15px}
+.note{margin-top:22px;font-size:14px;color:var(--ink-3);max-width:80ch}
+.dark .note{color:rgba(244,241,234,.6)}
+.steps.three{grid-template-columns:repeat(3,1fr)}
+.steps.three li{background:var(--paper-2)}
+@media (max-width:900px){.steps,.steps.three{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps,.steps.three{grid-template-columns:1fr}}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.split.top{align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* figures */
+figure{margin:0}
+.fig .sheet{background:#fff;padding:clamp(10px,2vw,20px);border:1px solid var(--line-l);border-radius:3px}
+.fig figcaption{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--ink-2)}
+.fig figcaption .cap{max-width:68ch}
+.fig figcaption a{font-size:13px;white-space:nowrap}
+.dark .fig figcaption{color:rgba(244,241,234,.7)}
+.small-frame{width:auto;max-width:100%;border-radius:2px}
+.frames{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
+.frames figure{flex:0 1 auto}
+.frames figcaption{margin-top:10px;font-size:14px;color:var(--ink-2)}
+
+/* bars */
+.bars{display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 52px;gap:14px;align-items:center;font-size:14px}
+.bar-track{height:14px;background:var(--paper-3);border-radius:2px;overflow:hidden}
+.dark .bar-track{background:var(--graphite-3)}
+.bar-fill{height:100%;background:var(--signal);transition:width .5s cubic-bezier(.4,0,.2,1)}
+.dark .bar-fill{background:var(--signal-2)}
+.bar-fill.muted{background:var(--ink-3)}
+.bar-row .v{font:600 14px var(--mono);text-align:right}
+.geo-block+.geo-block{margin-top:30px}
+.geo-block h3{font:600 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+
+/* comparator */
+.compare{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;margin:8px 0 24px;flex-wrap:wrap}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:11px 14px;font:500 14px/1.2 var(--sans)}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--signal);outline-offset:-4px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.tarps{width:100%;height:auto;margin-top:10px}
+.tarps text{font:500 12px var(--mono);fill:var(--ink-3)}
+.readout{margin-top:18px;padding:16px;border-left:3px solid var(--signal);background:var(--paper);font-size:15px}
+@media (max-width:860px){.compare{grid-template-columns:1fr}}
+
+/* payload explorer */
+.explorer{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.photo{position:relative;background:var(--paper);padding:10px;border:1px solid var(--line-l);border-radius:3px}
+.photo-inner{position:relative}
+.hs{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:rgba(21,21,20,.72);color:#fff;font:600 14px/1 var(--mono);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.3)}
+.hs::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);opacity:.0;transition:opacity .2s}
+.hs:hover::after{opacity:1}
+.hs[aria-pressed="true"]{background:var(--signal-2);border-color:#fff}
+.hs[aria-pressed="true"]::after{opacity:1;border-color:var(--signal-2)}
+.hs:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.part-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.part-list button{font:500 14px/1 var(--sans);padding:10px 14px;border:1px solid var(--line-l);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+.part-list button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.part-list .num{font-family:var(--mono);margin-right:8px;color:var(--signal)}
+.part-list button[aria-pressed="true"] .num{color:#f0a38f}
+.info{min-height:280px;border-top:1px solid var(--ink);padding-top:24px}
+.info h3{font-size:30px;margin-bottom:8px}
+.info .spec{margin-bottom:18px;color:var(--signal)}
+.info p{color:var(--ink-2)}
+.info .status{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:14px;color:var(--ink-2)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line-l);border:1px solid var(--line-l);margin-top:12px}
+.specs div{background:var(--paper);padding:18px}
+.specs dt{margin-bottom:6px}
+.specs dd{margin:0;font-weight:600}
+@media (max-width:860px){.explorer{grid-template-columns:1fr}.photo{max-width:520px}}
+
+/* route demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.demo figure{background:var(--graphite);border-radius:3px;padding:14px;color:var(--paper)}
+.demo svg{width:100%;height:auto;display:block}
+.demo figcaption{display:flex;justify-content:space-between;margin-top:10px;font-size:14px}
+.demo .p-in{fill:none;stroke:rgba(244,241,234,.6);stroke-width:1.5;stroke-dasharray:4 5}
+.demo .p-op{fill:none;stroke:var(--signal-2);stroke-width:2.5;stroke-linejoin:round}
+.demo .pt{fill:var(--paper)}
+.demo .pt0{fill:var(--signal-2);stroke:var(--paper);stroke-width:2}
+.demo-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:18px}
+@media (max-width:640px){.demo{grid-template-columns:1fr}}
+
+/* page header */
+.page-head{background:var(--graphite);color:var(--paper);padding:clamp(56px,8vw,104px) 0 clamp(44px,6vw,72px);position:relative;overflow:hidden}
+.page-head h1{font-size:clamp(40px,6vw,78px);letter-spacing:-.04em;margin-bottom:20px;max-width:16ch}
+.page-head .lede{color:rgba(244,241,234,.78)}
+.page-head .rule{position:absolute;right:var(--pad);top:50%;width:min(28vw,320px);height:1px;background:var(--line-d)}
+.page-head .rule::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--signal-2)}
+@media (max-width:860px){.page-head .rule{display:none}}
+
+/* cards-free lists */
+.def{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px 48px}
+.def h3{margin-bottom:10px}
+.def p{color:var(--ink-2);margin:0}
+.dark .def p{color:rgba(244,241,234,.72)}
+.def .top{border-top:1px solid var(--ink);padding-top:16px}
+.dark .def .top{border-color:var(--paper)}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding:12px 0 12px 30px;border-bottom:1px solid var(--line-l)}
+.checks li::before{content:"";position:absolute;left:2px;top:22px;width:12px;height:2px;background:var(--signal)}
+.dark .checks li{border-color:var(--line-d)}
+.dark .checks li::before{background:var(--signal-2)}
+
+/* safety block */
+.boundary{border:2px solid var(--signal);border-radius:4px;padding:clamp(24px,4vw,44px);background:#fff}
+.boundary h2{color:var(--signal);margin-bottom:16px}
+.boundary .big{font-size:clamp(20px,2vw,26px);line-height:1.4;letter-spacing:-.01em;max-width:46ch}
+.faa{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:24px;border-top:1px solid var(--line-l)}
+
+/* table */
+.mtable{width:100%;border-collapse:collapse;font-size:15px}
+.mtable th,.mtable td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line-l)}
+.mtable th{font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.table-wrap{overflow-x:auto}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line-l)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:20px;font-weight:600;position:relative;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:30px;width:10px;height:10px;border-right:2px solid var(--signal);border-bottom:2px solid var(--signal);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:34px}
+.faq details p{margin:0 0 22px;color:var(--ink-2);max-width:70ch}
+
+/* contact */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:start}
+.field{margin-bottom:18px}
+.field label,.field .lbl{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field .hint{display:block;font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;font:400 16px/1.4 var(--sans);padding:12px 12px;border:1px solid var(--paper-3);border-radius:4px;background:#fff;color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--signal);outline-offset:1px;border-color:var(--signal)}
+.output textarea{width:100%;min-height:340px;font:400 14px/1.6 var(--mono);padding:16px;border-radius:4px;border:1px solid var(--graphite);background:var(--graphite);color:var(--paper);resize:vertical}
+.copy-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+.status-msg{font-size:14px;color:var(--ink-2)}
+.privacy{padding:14px 16px;border-left:3px solid var(--ink);background:var(--paper-2);font-size:14px;margin-bottom:26px}
+@media (max-width:860px){.builder{grid-template-columns:1fr}}
+
+/* continue + footer */
+.continue{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line-l);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
+.continue a{display:block;background:var(--paper);padding:28px var(--pad);color:var(--ink);text-decoration:none}
+.continue a:hover{background:var(--paper-2);color:var(--ink)}
+.continue .mono{color:var(--ink-3);display:block;margin-bottom:8px}
+.continue strong{font-size:22px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+.site-footer{background:var(--graphite);color:rgba(244,241,234,.7);padding:48px 0 40px;font-size:14px}
+.site-footer .f-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
+.site-footer .safety-strip{color:var(--paper)}
+.site-footer a{color:var(--paper)}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end}
+.site-footer nav a{color:rgba(244,241,234,.8);text-decoration:none}
+.site-footer nav a:hover{color:var(--paper);text-decoration:underline}
+.site-footer .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--line-d);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:760px){.site-footer .f-grid{grid-template-columns:1fr}.site-footer nav{justify-content:flex-start}}
+
+main:focus{outline:none}
+h1:focus{outline:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .study .opt{stroke-dashoffset:0}
+}
+
+/* EMBER-SCOUT-03 */
+body{overflow-x:clip}
+h1,h2,h3,p,li,summary,a,figcaption,dd{overflow-wrap:break-word}
+.hero .eyebrow,.page-head .eyebrow{color:rgba(244,241,234,.88)}
+.hero .lede,.page-head .lede{color:rgba(244,241,234,.94)}
+.hero h1 span{color:rgba(244,241,234,.8)}
+.plate figcaption{color:rgba(244,241,234,.92)}
+.hero .tag.real,.hero .tag.proposed,.hero .tag.illustrative{color:#f4f1ea}
+.hero .safety-strip span{color:#f4f1ea}
+.study-label{color:rgba(244,241,234,.74);right:var(--pad)}
+.study .opt{stroke-opacity:.55}
+.study .input{stroke:rgba(244,241,234,.18)}
+.study .wp{opacity:.55}
+.study .contour{stroke:rgba(244,241,234,.07)}
+#veil stop:nth-child(1){stop-opacity:.97}
+#veil stop:nth-child(2){stop-opacity:.72}
+#veil stop:nth-child(3){stop-opacity:.35}
+@media (max-width:1180px){.nav,.bar>.lang{display:none!important}.menu-btn{display:block}}
+@media (min-width:1181px){.mobile-panel,.menu-btn{display:none!important}}
+.mobile-panel.open{display:flex;flex-direction:column;max-height:calc(100vh - 61px);max-height:calc(100dvh - 61px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mobile-panel #lang-mobile{order:-1;margin:6px 0 10px;flex-wrap:wrap}
+.mobile-panel #lang-mobile button{font-size:14px;padding:10px 12px}
+@media (max-width:860px){
+  .study{opacity:.32}
+  .hero{align-items:flex-start;padding:24px 0 104px}
+  .hero-inner{display:flex;flex-direction:column;gap:0}
+  .hero-inner>div:first-child{display:contents}
+  .hero .eyebrow{order:1;margin-bottom:12px}
+  .hero h1{order:2;font-size:clamp(34px,10.6vw,64px);margin-bottom:18px}
+  .hero .plate{order:3;align-self:center;justify-self:auto;margin:0 0 28px;width:clamp(200px,calc((100vh - 300px)*.75),100%);width:clamp(200px,calc((100svh - 300px)*.75),100%)}
+  .hero .lede{order:4}
+  .hero .ctas{order:5}
+  .hero .safety-strip{order:6}
+}
+@media (max-width:420px){
+  .page-head h1{font-size:clamp(30px,9.5vw,40px)}
+  .tag,.mono,legend,.mtable th{font-size:12px}
+  .btn{padding:13px 16px}
+  .faq summary{font-size:18px}
+}
+
+
+/* EMBER-SCOUT-05: desktop hero headline, two fixed lines */
+@media (min-width:861px){
+  .hero-inner>div:first-child{min-width:0}
+  .hero h1{white-space:nowrap;hyphens:manual;font-size:clamp(38px,4.2vw,58px)}
+  .hero h1 span{white-space:nowrap}
+  html:lang(zh) .hero h1{font-size:clamp(40px,5.6vw,80px)}
+  @supports (container-type:inline-size){
+    .hero-inner>div:first-child{container-type:inline-size}
+    .hero h1{font-size:clamp(38px,10.2cqi,104px)}
+    html:lang(zh) .hero h1{font-size:clamp(40px,14.5cqi,112px)}
+  }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip"></a>
+
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/" id="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M2 9V2h7M23 2h7v7M30 23v7h-7M9 30H2v-7" fill="none" stroke="#f4f1ea" stroke-width="2"/>
+        <path d="M16 7v4M16 21v4M7 16h4M21 16h4" stroke="#f4f1ea" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="3.2" fill="#c00000"/>
+      </svg>
+      <span class="wordmark">Ember<b> Scout</b></span>
+    </a>
+    <nav class="nav" id="nav-desktop"></nav>
+    <div class="lang" id="lang-desktop" role="group"></div>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-panel"></button>
+  </div>
+  <div class="mobile-panel" id="mobile-panel">
+    <nav id="nav-mobile"></nav>
+    <div class="lang" id="lang-mobile" role="group"></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="safety-strip" id="footer-safety"></div>
+      <nav id="nav-footer"></nav>
+    </div>
+    <div class="base"><span id="footer-credit"></span><span id="footer-ai"></span></div>
+  </div>
+</footer>
+
+<noscript><p style="padding:24px;font-family:sans-serif">Ember Scout needs JavaScript to show its pages. The images are in the assets folder.</p></noscript>
+
+<!-- ENGLISH STRING DICTIONARY: every visible string, label and image description -->
+<script type="application/json" id="i18n-en">
+{
+  "lang.code": "en",
+  "lang.self": "English",
+  "lang.label": "Language",
+  "meta.title": "Ember Scout | Student research on preventive checks near brush",
+  "meta.titleView": "{view} | Ember Scout",
+  "a11y.skip": "Skip to content",
+  "a11y.home": "Ember Scout home",
+  "a11y.navMain": "Main",
+  "a11y.navMobile": "All pages",
+  "a11y.navFooter": "Footer",
+  "a11y.noscript": "Ember Scout needs JavaScript to show its pages. The images are in the assets folder.",
+  "nav.menuOpen": "Menu",
+  "nav.menuClose": "Close",
+  "nav.menuOpenLabel": "Open the menu",
+  "nav.menuCloseLabel": "Close the menu",
+  "nav.more": "More",
+  "nav.moreLabel": "More pages",
+  "view.home": "Home",
+  "view.payload": "Payload",
+  "view.sensing": "Sensing",
+  "view.routes": "Route Planning",
+  "view.mission": "Mission",
+  "view.team": "Our Team",
+  "view.campus": "Campus Use",
+  "view.experiments": "Experiments",
+  "view.responsibility": "Responsibility",
+  "view.research": "Research Notes",
+  "view.questions": "Questions",
+  "view.contact": "Contact",
+  "tag.measured": "Measured",
+  "tag.proposed": "Proposed",
+  "tag.illustrative": "Illustrative",
+  "tag.real": "Real photo",
+  "common.openFull": "Open full-size image",
+  "common.continue": "Continue",
+  "common.safetyLabel": "Safety",
+  "common.safety": "Preventive research only. Never fly near or over a wildfire. Drones can ground firefighting aircraft.",
+  "hero.eyebrow": "Student research · Southern California · 2026",
+  "hero.title1": "Check the brush",
+  "hero.title2": "beyond the fence.",
+  "hero.lede": "A low ridge can hide dry brush just beyond a school fence. Ember Scout is a student-built camera module for compatible drones. It helps qualified operators plan authorized, supervised checks and show staff where each image was taken.",
+  "hero.ctaPayload": "Explore the payload",
+  "hero.ctaResults": "See the tarp results",
+  "hero.studyLabel": "Background: illustrative flight-path study, not measured data",
+  "hero.plateAlt": "The Ember Scout prototype electronics on a light wood tabletop: an RGB camera at upper left, a smaller thermal module beside it, and the main computer board with cooling fans below.",
+  "hero.plateCaption": "The prototype payload on the bench",
+  "mvv.eyebrow": "Why we built it",
+  "mvv.title": "Mission, vision and values",
+  "mvv.missionLabel": "Mission",
+  "mvv.mission": "Give qualified operators a closer, organized look at dry brush near the places students live and learn, so a person can review what the camera sees before the fire season, not during a fire.",
+  "mvv.visionLabel": "Vision",
+  "mvv.vision": "Preventive checks that are planned in advance, reviewed by a person and honest about what the tools can and cannot do.",
+  "mvv.valuesLabel": "Values",
+  "mvv.value1Title": "Safety first",
+  "mvv.value1": "We stay away from fire and from the airspace that firefighters need.",
+  "mvv.value2Title": "Evidence before claims",
+  "mvv.value2": "We report what we measured and label everything else as proposed.",
+  "mvv.value3Title": "People decide",
+  "mvv.value3": "Software flags candidates. A person reviews every one.",
+  "mvv.value4Title": "Add, do not replace",
+  "mvv.value4": "Ember Scout supplements existing monitoring.",
+  "unique.eyebrow": "Unique value",
+  "unique.title": "Small parts, a careful plan, a person in charge.",
+  "unique.1Title": "A module, not an aircraft",
+  "unique.1": "The payload is designed for compatible drones flown by qualified operators. The team built the sensing and software, not a new drone.",
+  "unique.2Title": "Shorter routes through the same points",
+  "unique.2": "Operators choose where to look. A planner only changes the order, so no chosen point is skipped.",
+  "unique.3Title": "Image and location together",
+  "unique.3": "Each flagged image sits beside its location, so a person can decide whether that spot needs a ground visit or brush clearance by the site's own staff.",
+  "unique.4Title": "Results with their limits",
+  "unique.4": "Every number on this site comes with how it was measured and what it does not show.",
+  "how.eyebrow": "How it works",
+  "how.title": "Four steps, one human decision.",
+  "how.1Title": "Choose points",
+  "how.1": "A qualified operator chooses waypoints on a map in the web interface.",
+  "how.2Title": "Reorder the route",
+  "how.2": "A branch-and-bound planner finds a shorter order through the same points.",
+  "how.3Title": "Flag and compare",
+  "how.3": "The RGB camera and a YOLOv8 model flag visual candidates at 0.35 confidence or higher. In the proposed design, the thermal reading for that spot is then compared.",
+  "how.4Title": "A person reviews",
+  "how.4": "A person reviews each image and its location, then decides whether the ground needs a closer look.",
+  "how.note": "The team has mounted the payload on a drone and chosen waypoints through a web interface. End-to-end real-time RGB and thermal fusion in flight, and the thermal false-alarm benefit, have not yet been demonstrated.",
+  "problem.eyebrow": "The local problem",
+  "problem.title": "The ground you cannot see from the fence.",
+  "problem.text1": "Some Southern California schools and neighborhoods border open, dry brush. From a fence or path, a rise in the ground can hide what lies behind it, and facilities staff need to see that ground to plan clearance.",
+  "problem.text2": "Could a camera and a planned route give staff a repeat view of those hidden spots and help them decide where to look next?",
+  "problem.frameAlt": "A dry, open test site seen from above, with a red tarp target on the ground.",
+  "problem.frameCaption": "The dry, open test site with a red tarp target. Illustrative frame.",
+  "results.eyebrow": "Controlled results",
+  "results.title": "Bigger targets, closer range, more detections.",
+  "results.lede": "At 30 m above the ground, the camera picked up a larger red tarp more often. Detection fell as the horizontal distance increased from 50 m to 100 m. The study measured visual detection of tarps.",
+  "results.cta": "Compare the measurements",
+  "teaser.eyebrow": "Inside the payload",
+  "teaser.title": "Three parts carry the idea.",
+  "teaser.text": "An RGB camera, a small thermal array and a Raspberry Pi 5 make up the payload. Select each part on the real photo to see what it does.",
+  "teaser.cta": "Open the interactive photo",
+  "next.eyebrow": "Next steps",
+  "next.title": "What still has to be shown.",
+  "next.1": "Integrate the RGB and thermal sensors in real time during supervised flights.",
+  "next.2": "Measure false alarms with and without thermal readings.",
+  "next.3": "Test reordered routes in real flights, beyond path length.",
+  "next.4": "Ask qualified operators to review the web interface.",
+  "payload.lede": "A close bench photo of the payload electronics. Select a numbered marker to learn what each part does.",
+  "payload.explorerTitle": "Explore the prototype",
+  "payload.instructions": "Use Tab to reach a marker or a part name, then press Enter or Space. Arrow keys move between markers.",
+  "payload.photoAlt": "Bench photo of the Ember Scout payload prototype on a light wood tabletop, with three selectable markers on the RGB camera, the thermal module and the onboard computer.",
+  "payload.photoNote": "Bench photo for detail. The team has also mounted the payload on a drone.",
+  "payload.partsLabel": "Payload parts",
+  "payload.default": "Select a marker on the photo or a part name above to read about it.",
+  "payload.markerLabel": "Marker {n}: {name}",
+  "payload.rgbName": "RGB camera",
+  "payload.rgbSpec": "Arducam IMX708",
+  "payload.rgbBody": "A small color camera, similar to the one in a phone. It takes the pictures that the YOLOv8 model looks at to flag possible visual candidates. In the team's outdoor tests it photographed red tarps from set heights and distances.",
+  "payload.rgbStatus": "Used in the team's red tarp tests.",
+  "payload.thermalName": "Thermal module",
+  "payload.thermalSpec": "MLX90640 thermal array",
+  "payload.thermalBody": "A heat sensor that sees temperature differences as a coarse grid of points. In the proposed design, its reading for a flagged spot is compared with the camera image before a person decides.",
+  "payload.thermalStatus": "Real-time fusion with the camera in flight, and any reduction in false alarms, have not yet been demonstrated.",
+  "payload.computerName": "Onboard computer",
+  "payload.computerSpec": "Raspberry Pi 5 with cooling fans",
+  "payload.computerBody": "The Raspberry Pi is designed to run the detection model and connect to the web interface. There, operators choose observation points and review the images from each location. The fans cool the board.",
+  "payload.computerStatus": "Mounted on a drone with the payload. End-to-end real-time processing in flight has not yet been demonstrated.",
+  "payload.moduleTitle": "Built as a module",
+  "payload.moduleText": "Ember Scout attaches to compatible drones flown by qualified operators. The team has mounted it on a drone and chosen waypoints through a web interface.",
+  "payload.specsTitle": "Components",
+  "payload.specComputer": "Computer",
+  "payload.specCamera": "RGB camera",
+  "payload.specModel": "Detection model",
+  "payload.specThermal": "Thermal array",
+  "payload.specInterface": "Review",
+  "payload.specInterfaceValue": "Web interface",
+  "sensing.lede": "Camera detection was measured with safe stand-in targets. The thermal comparison is still proposed.",
+  "sensing.rgbTitle": "RGB detection with red tarp proxies",
+  "sensing.rgbText": "The YOLOv8 model flags a visual candidate when its confidence reaches or exceeds 0.35. Outdoors, red tarps of three sizes stood in for targets. The team took 15 images per tarp size at each geometry.",
+  "sensing.altAlt": "Chart from the team's research showing RGB proxy detection of red tarp targets at different drone altitudes.",
+  "sensing.altCaption": "RGB proxy detection versus altitude, from the student team's 2026 research.",
+  "sensing.distAlt": "Chart from the team's research showing RGB proxy detection of red tarp targets at different horizontal distances.",
+  "sensing.distCaption": "RGB proxy detection versus horizontal distance, from the student team's 2026 research. Detection falls as the camera moves farther from the tarp.",
+  "sensing.thermalTitle": "The thermal comparison is proposed",
+  "sensing.thermalText": "The MLX90640 thermal array is part of the payload. In the proposed design, its reading for a flagged spot is compared with the camera image. Real-time fusion in flight and any false-alarm benefit have not yet been demonstrated.",
+  "sensing.proxyTitle": "Why tarps?",
+  "sensing.proxyText": "Red tarps give us a safe, repeatable target. They cannot reproduce fire, smoke or hot ground. The results describe how often the model flagged a colored target.",
+  "sensing.reviewTitle": "A person reviews",
+  "sensing.reviewText": "A flagged image is a candidate, not a finding. A person looks at the image and its location, then decides whether the spot needs a closer look on the ground.",
+  "routes.lede": "Same points, better order.",
+  "routes.howTitle": "How the planner works",
+  "routes.how": "An operator chooses points on a map. A branch-and-bound planner searches for a shorter order through exactly the same points. It drops any partial route that is already longer than the best complete route found so far.",
+  "routes.resultTitle": "Simulation result",
+  "routes.result": "In the team's simulation, 25 waypoints in a 200 by 200 m area were visited in a different order. The mean path fell from about 2,650 m to 780 m, roughly 71% shorter. Each waypoint count ran 20 randomized trials.",
+  "routes.limit": "Same points, different order, path length only. No energy or battery savings were measured.",
+  "routes.figAlt": "Simulation figure from the team's research comparing a path flown in input order with a reordered, shorter path through the same waypoints.",
+  "routes.figCaption": "Input-order and optimized paths over the same points, from the student team's 2026 simulation.",
+  "routes.demoTitle": "Try the idea",
+  "routes.demoNote": "Illustrative demo. Eight random points are made in your browser and reordered by a small branch-and-bound search. This is not the team's simulation or data.",
+  "routes.demoShuffle": "New random points",
+  "routes.demoInput": "Input order",
+  "routes.demoOptimized": "Reordered",
+  "routes.demoLength": "{n} units",
+  "routes.demoResult": "In this example the reordered route is {pct}% shorter.",
+  "routes.demoSvgIn": "Illustrative route visiting eight points in input order, length {n} units.",
+  "routes.demoSvgOp": "Illustrative route visiting the same eight points in reordered sequence, length {n} units.",
+  "mission.lede": "A narrow, preventive purpose, stated plainly.",
+  "mission.useTitle": "Intended use",
+  "mission.use": "Ember Scout is intended for qualified operators conducting authorized, supervised preventive checks around Southern California campuses and communities near brush. It supplements existing monitoring.",
+  "mission.notTitle": "What it is not",
+  "mission.not1": "Not an emergency tool.",
+  "mission.not2": "Not a way to report incidents.",
+  "mission.not3": "Not a replacement for firefighters, patrols or official alerts.",
+  "mission.not4": "Not a verified fire detector.",
+  "team.lede": "Students in Southern California with a shared concern.",
+  "team.namesTitle": "Planned roles",
+  "team.names": "The five roles cover partnerships, embedded systems and computer vision, aircraft integration and testing, financial planning, and community outreach.",
+  "team.didTitle": "What the team did",
+  "team.did1": "Built the payload and mounted it on a drone, with waypoints chosen through a web interface.",
+  "team.did2": "Ran controlled outdoor tests with red tarp targets at set altitudes and distances.",
+  "team.did3": "Wrote and ran the route planning simulation.",
+  "team.did4": "Documented the work in a 2026 LACSEF research report, poster and slides.",
+  "team.howTitle": "How the project began",
+  "team.how": "The team came together around a shared concern that wildfires can disrupt schools. That concern became a narrow, preventive question about brush near campuses.",
+  "campus.lede": "What a preventive check could look like.",
+  "campus.flowTitle": "A proposed check",
+  "campus.flow1Title": "Plan",
+  "campus.flow1": "Before the dry season, an authorized operator and the campus agree on the brush edges to check.",
+  "campus.flow2Title": "Fly",
+  "campus.flow2": "On a planned day, far from any fire, the reordered route is flown under supervision and within the rules that apply.",
+  "campus.flow3Title": "Review",
+  "campus.flow3": "A person checks each image and its location, then decides whether the spot needs a ground visit or brush clearance. Staff share notes through the school's usual channels.",
+  "campus.flowNote": "This is a proposed use. The team has yet to report a campus pilot.",
+  "campus.whoTitle": "Who it is for",
+  "campus.who": "School and campus facilities managers who want a view of brush beyond the fence line, working with qualified operators.",
+  "campus.sameTitle": "What stays the same",
+  "campus.same": "Existing monitoring, patrols, official alerts and emergency services.",
+  "campus.cta": "Prepare a pilot inquiry",
+  "exp.lede": "Controlled outdoor tests with red tarps as visual proxies.",
+  "exp.compareTitle": "Compare tarp sizes",
+  "exp.compareText": "Choose a geometry to see how often the RGB model detected each tarp size.",
+  "exp.geoLegend": "Geometry",
+  "exp.geo50": "30 m up, 50 m away",
+  "exp.geo100": "30 m up, 100 m away",
+  "exp.geo50Long": "30 m altitude, 50 m horizontal distance",
+  "exp.geo100Long": "30 m altitude, 100 m horizontal distance",
+  "exp.selected": "Selected",
+  "exp.otherGeo": "For comparison",
+  "exp.size1": "1 × 1 m",
+  "exp.size2": "2 × 2 m",
+  "exp.size4": "4 × 4 m",
+  "exp.pct": "{n}%",
+  "exp.barLabel": "{size} tarp at {geo}: about {pct}% detected",
+  "exp.readout": "At {geo}, the RGB model detected about {a}% of 1 m tarps, {b}% of 2 m tarps and {c}% of 4 m tarps.",
+  "exp.scaleTitle": "Tarp sizes to scale",
+  "exp.scaleAlt": "Three squares drawn to scale for the 1, 2 and 4 metre red tarps.",
+  "exp.compareNote": "Approximate values read from the team's chart. 15 images per tarp size at each geometry, with candidates counted at 0.35 confidence or higher.",
+  "exp.framesTitle": "Field frames",
+  "exp.framesNote": "Frames from the dry, open test site with red tarp targets. They are not active fires and are not tied to a specific measured geometry.",
+  "exp.nearAlt": "A closer view of the dry test site with a red tarp target.",
+  "exp.nearCaption": "Closer view",
+  "exp.midAlt": "A middle-distance view of the dry test site with red tarp targets.",
+  "exp.midCaption": "Middle view",
+  "exp.wideAlt": "A wider view of the dry, open test site with small red tarp targets.",
+  "exp.wideCaption": "Wider view",
+  "exp.methodTitle": "Method",
+  "exp.method1": "Targets: red tarps of 1 × 1 m, 2 × 2 m and 4 × 4 m.",
+  "exp.method2": "Images: 15 per tarp size at each geometry.",
+  "exp.method3": "Detection: YOLOv8 visual candidate model, counted at 0.35 confidence or higher.",
+  "exp.method4": "Geometries shown here: 30 m altitude at 50 m and 100 m horizontal distance.",
+  "exp.notTitle": "Not yet demonstrated",
+  "exp.not": "Real-fire accuracy, real-time in-flight RGB and thermal fusion, the thermal false-alarm benefit, response times and energy savings.",
+  "resp.lede": "The safety boundary comes first.",
+  "resp.boundaryTitle": "Safety boundary",
+  "resp.boundary": "Ember Scout is a preventive research concept. Never fly near or over a wildfire, even where a temporary flight restriction has not yet been issued. Drones can ground firefighting aircraft.",
+  "resp.rule1": "Do not approach smoke or fire.",
+  "resp.rule2": "Do not use this site to report incidents. Contact emergency services.",
+  "resp.rule3": "This site gives no flight instructions.",
+  "resp.rule4": "Ember Scout has no FAA endorsement, and nothing here guarantees safety.",
+  "resp.faaText": "Read the FAA's own guidance on drones and wildfires.",
+  "resp.faaLink": "FAA Drones and Wildfires Toolkit (PDF)",
+  "resp.peopleTitle": "People and places",
+  "resp.people": "Any future pilot would need permission from the people responsible for the land, and images would be used only for the check they were taken for.",
+  "resp.honestTitle": "Honest limits",
+  "resp.honest": "Real-time in-flight RGB and thermal fusion, the thermal false-alarm benefit, real-fire accuracy, response times and energy savings have not yet been demonstrated.",
+  "resp.workflowTitle": "Why the photo needs a location",
+  "resp.workflow": "A photo paired with its observation point helps staff plan a ground check. Only emergency services should receive incident reports. This team does not monitor or respond to incidents.",
+  "research.lede": "Where every number, chart and photo comes from.",
+  "research.sourcesTitle": "Sources and methods",
+  "research.sourcesIntro": "All experiments, data, charts and photographs on this site come from the student research project.",
+  "research.src1": "The team's 2026 LACSEF research report",
+  "research.src2": "The team's 2026 research poster",
+  "research.src3": "The team's 2026 presentation slides",
+  "research.methodsTitle": "Methods in brief",
+  "research.method1": "Outdoor detection tests used red tarps as visual proxies, with 15 images per tarp size at each geometry. Candidates counted at 0.35 confidence or higher.",
+  "research.method2": "The route study used 20 randomized simulated trials per waypoint count over a 200 by 200 m area. It compared path length only, with no energy measurements.",
+  "research.method3": "Percentages on this site are approximate readings of the team's charts.",
+  "research.tableTitle": "Measured and proposed",
+  "research.colItem": "Item",
+  "research.colStatus": "Status",
+  "research.colDetail": "Detail",
+  "research.row1": "RGB proxy detection",
+  "research.row1d": "Red tarps photographed at set heights and horizontal distances.",
+  "research.row2": "Route reordering",
+  "research.row2d": "Same 25 points, different order: about 2,650 m to 780 m, roughly 71% shorter in simulation.",
+  "research.row3": "Real-time in-flight RGB and thermal fusion",
+  "research.row3d": "Payload mounted on a drone and waypoints chosen through a web interface. End-to-end fusion not yet demonstrated.",
+  "research.row4": "Thermal false-alarm benefit",
+  "research.row4d": "Not yet demonstrated. Listed as a next step on the poster.",
+  "research.row5": "Real-fire accuracy, response times, energy savings",
+  "research.row5d": "These outcomes still need separate testing.",
+  "research.row6": "Hero flight-path study and route demo",
+  "research.row6d": "Drawn for this site to explain ideas.",
+  "research.aiTitle": "Website credit",
+  "research.ai": "The student team conducted the research and experiments. Anthropic Claude Duet assisted with site design and development. OpenAI Codex assisted with editing, translation and verification.",
+  "faq.lede": "Short answers to common questions.",
+  "faq.q1": "Does Ember Scout detect wildfires?",
+  "faq.a1": "We have tested the camera on red tarps. We still need independent evidence of how accurately it detects real fires.",
+  "faq.q2": "Can it be used during a fire?",
+  "faq.a2": "No. Never fly near or over a wildfire. Drones can ground firefighting aircraft.",
+  "faq.q3": "Is Ember Scout a drone?",
+  "faq.a3": "No. It is a payload prototype designed for compatible drones flown by qualified operators.",
+  "faq.q4": "What did the tests show?",
+  "faq.a4": "At a height of 30 m and a horizontal distance of 50 m, the model flagged the 1, 2 and 4 m tarps in about 73%, 87% and 100% of images, respectively. At 100 m, the rates fell to about 20%, 40% and 80%.",
+  "faq.q5": "How much does route planning save?",
+  "faq.a5": "In simulation, visiting the same 25 points in a different order cut the mean path from about 2,650 m to 780 m, roughly 71% shorter. That is path length only. No energy savings were measured.",
+  "faq.q6": "What does the thermal sensor add?",
+  "faq.a6": "In the proposed design, the thermal reading for a flagged spot is compared with the camera image. Real-time fusion in flight and any false-alarm benefit have not yet been demonstrated.",
+  "faq.q7": "Who decides what a flagged image means?",
+  "faq.a7": "A person. They review each image and its location, then decide whether the spot needs a closer look on the ground.",
+  "faq.q8": "Is Ember Scout approved by the FAA?",
+  "faq.a8": "No FAA endorsement is claimed.",
+  "faq.q9": "Can I report a fire here?",
+  "faq.a9": "No. Contact emergency services.",
+  "contact.lede": "Prepare a pilot inquiry to share with the team.",
+  "contact.privacy": "This builder runs only in your browser. Nothing is sent or stored, and the team does not receive anything from this page. Copy the text and share it through a channel your organization already uses with the team.",
+  "contact.orgLabel": "Who is asking",
+  "contact.orgCampus": "A campus facilities team",
+  "contact.orgCommunity": "A community group",
+  "contact.orgTeaching": "A teacher or research group",
+  "contact.orgOther": "Another organization",
+  "contact.areaLabel": "General area",
+  "contact.areaHint": "A neighborhood or campus name. Please do not include an exact address.",
+  "contact.timingLabel": "Timing",
+  "contact.timing1": "before the next dry season",
+  "contact.timing2": "later in the year",
+  "contact.timing3": "no date yet, we are learning",
+  "contact.notesLabel": "Notes",
+  "contact.notesHint": "Optional. What would you like to understand?",
+  "contact.outputLabel": "Your inquiry text",
+  "contact.copy": "Copy text",
+  "contact.copied": "Copied. Paste it wherever you usually reach the team.",
+  "contact.copyFail": "Copying did not work. Select the text and copy it by hand.",
+  "contact.areaDefault": "our area",
+  "contact.notesDefault": "",
+  "contact.template": "Hello Ember Scout team,\n\nI am writing on behalf of {org}. We would like to learn whether a supervised, preventive pilot check near {area} could make sense, with timing {timing}.\n\n{notes}We understand that Ember Scout is a student research prototype, that it supplements existing monitoring, and that it is never flown near or over a wildfire.\n\nThank you.",
+  "contact.orgPhraseCampus": "a campus facilities team",
+  "contact.orgPhraseCommunity": "a community group",
+  "contact.orgPhraseTeaching": "a teacher or research group",
+  "contact.orgPhraseOther": "our organization",
+  "footer.credit": "Ember Scout, a student research project, 2026.",
+  "footer.ai": "Website built with AI assistance. See Research Notes."
+}
+</script>
+
+
+<script type="application/json" id="i18n-zh">
+{
+  "lang.code": "zh-Hans",
+  "lang.self": "中文",
+  "lang.label": "语言",
+  "meta.title": "Ember Scout｜校园与社区的野火预防巡查研究",
+  "meta.titleView": "{view} | Ember Scout",
+  "a11y.skip": "跳至正文",
+  "a11y.home": "Ember Scout 首页",
+  "a11y.navMain": "主导航",
+  "a11y.navMobile": "全部页面",
+  "a11y.navFooter": "页脚",
+  "a11y.noscript": "请启用 JavaScript 浏览 Ember Scout。图片位于 assets 文件夹。",
+  "nav.menuOpen": "导航栏",
+  "nav.menuClose": "关闭",
+  "nav.menuOpenLabel": "打开导航栏",
+  "nav.menuCloseLabel": "关闭导航栏",
+  "nav.more": "更多",
+  "nav.moreLabel": "更多页面",
+  "view.home": "首页",
+  "view.payload": "机载设备",
+  "view.sensing": "双传感技术",
+  "view.routes": "路线规划",
+  "view.mission": "我们的使命",
+  "view.team": "团队",
+  "view.campus": "校园应用",
+  "view.experiments": "实验结果",
+  "view.responsibility": "安全与责任",
+  "view.research": "研究记录",
+  "view.questions": "常见问题",
+  "view.contact": "联系团队",
+  "tag.measured": "已测量",
+  "tag.proposed": "设计方案",
+  "tag.illustrative": "示意",
+  "tag.real": "实物照片",
+  "common.openFull": "查看原图",
+  "common.continue": "继续",
+  "common.safetyLabel": "安全提示",
+  "common.safety": "仅用于事前预防研究。切勿在野火附近或上空飞行。无人机可能迫使消防飞机停飞。",
+  "hero.eyebrow": "学生研究 · 南加州 · 2026",
+  "hero.title1": "越过围栏，",
+  "hero.title2": "看清灌木丛。",
+  "hero.lede": "校园围栏外，一道缓坡就可能挡住背后的干燥灌木。Ember Scout 是学生团队研制的无人机相机模块。它能帮助有资质的操作员规划经许可、有人监督的巡查，让校方看到每张照片的拍摄位置。",
+  "hero.ctaPayload": "探索机载设备",
+  "hero.ctaResults": "查看红布实验",
+  "hero.studyLabel": "背景为飞行路径示意图，未使用实测数据",
+  "hero.plateAlt": "浅色木桌上的 Ember Scout 原型。左上是彩色相机，右侧为较小的热传感模块，下方是带散热风扇的主板。",
+  "hero.plateCaption": "实验台上的机载设备原型",
+  "mvv.eyebrow": "研究初衷",
+  "mvv.title": "使命、愿景与价值观",
+  "mvv.missionLabel": "使命",
+  "mvv.mission": "让有资质的操作员在火季来临前，有计划地看清学生生活和学习场所附近的干燥灌木，并由人逐张复核影像。",
+  "mvv.visionLabel": "愿景",
+  "mvv.vision": "希望每次预防巡查都有事先规划、有人复核，使用者也清楚设备能看到什么、还会漏掉什么。",
+  "mvv.valuesLabel": "价值观",
+  "mvv.value1Title": "安全第一",
+  "mvv.value1": "远离火场，把救援空域留给消防人员。",
+  "mvv.value2Title": "尊重证据",
+  "mvv.value2": "公开实测结果，清楚标明仍处于设计阶段的构想。",
+  "mvv.value3Title": "由人判断",
+  "mvv.value3": "软件标出可疑画面，逐一交给人复核。",
+  "mvv.value4Title": "补足视野",
+  "mvv.value4": "Ember Scout 配合现有监测系统使用。",
+  "unique.eyebrow": "独特价值",
+  "unique.title": "小巧的设备，周密的路线，由人把关。",
+  "unique.1Title": "可加装的模块",
+  "unique.1": "团队研发的是传感设备和软件。模块供有资质的操作员加装在适配的无人机上。",
+  "unique.2Title": "同样的观察点，更短的路线",
+  "unique.2": "操作员选定观察点。规划程序只调整访问顺序，保留每一个点。",
+  "unique.3Title": "照片与位置一同查看",
+  "unique.3": "标记的图像旁会显示拍摄位置。工作人员可以据此判断是否需要到地面查看或清理灌木。",
+  "unique.4Title": "数据有适用范围",
+  "unique.4": "每一项结果都附有测量方法和适用范围。",
+  "how.eyebrow": "工作原理",
+  "how.title": "四个步骤，最后由人判断。",
+  "how.1Title": "选点",
+  "how.1": "具备资质的操作员在网页地图上选定观察点。",
+  "how.2Title": "调整顺序",
+  "how.2": "规划程序用分支定界法重新排列相同的观察点，寻找更短的路线。",
+  "how.3Title": "标记与比对",
+  "how.3": "彩色相机拍照，YOLOv8 模型标出置信分数达到 0.35 的区域。按设计，下一步会核对相应位置的温度读数。",
+  "how.4Title": "人工复核",
+  "how.4": "复核人员根据图像和拍摄位置，判断是否需要到现场查看。",
+  "how.note": "团队已把设备装上无人机，也用网页选过观察点。彩色与热信号能否在飞行中实时联动，以及能减少多少误报，仍需验证。",
+  "problem.eyebrow": "身边的问题",
+  "problem.title": "隔着校园围栏，看不到坡背后的灌木。",
+  "problem.text1": "南加州的一些学校和社区紧邻干燥的灌木地带。即使站在围栏或小径旁，起伏的地面也会挡住视线。设施管理人员需要看清这些地方，才能安排清理。",
+  "problem.text2": "一套相机和一条事先规划的路线，能否让工作人员反复看到这些被遮挡的位置，判断下一步该去哪里检查？",
+  "problem.frameAlt": "俯瞰干燥、开阔的试验场地，地面铺着一块红色篷布。",
+  "problem.frameCaption": "试验场地实拍。地上的红布是供模型识别的目标。",
+  "results.eyebrow": "对照实验",
+  "results.title": "目标越大、距离越近，越容易识别。",
+  "results.lede": "高度固定在 30 米时，红布越大，模型越容易识别。水平距离从 50 米增至 100 米后，识别率下降。这项实验测的是对红布的视觉识别能力。",
+  "results.cta": "对比实测数据",
+  "teaser.eyebrow": "设备内部",
+  "teaser.title": "认识三个核心部件。",
+  "teaser.text": "一台彩色相机、一块热传感阵列和一台树莓派 5 组成了实验台上的原型。点击照片中的部件，了解它的作用。",
+  "teaser.cta": "打开交互实物图",
+  "next.eyebrow": "下一步",
+  "next.title": "还需要验证什么？",
+  "next.1": "在受监督的试飞中，让彩色相机与热传感器实时配合。",
+  "next.2": "对比使用和不使用热信号时的误报次数。",
+  "next.3": "实飞对比不同路线，同时记录路径长度与飞行时间。",
+  "next.4": "邀请具备资质的操作员试用网页并反馈。",
+  "payload.lede": "点击真实原型照片上的数字，查看各部件的作用。",
+  "payload.explorerTitle": "探索原型",
+  "payload.instructions": "按 Tab 键选择标记或部件名称，再按回车或空格键打开。可用方向键在标记间切换。",
+  "payload.photoAlt": "浅色木桌上的 Ember Scout 原型。点击三个标记可分别查看彩色相机、热传感模块与机载电脑。",
+  "payload.photoNote": "照片展示实验台上的部件细节。团队也已经把设备装上无人机。",
+  "payload.partsLabel": "设备部件",
+  "payload.default": "请选择照片上的标记或上方部件名称。",
+  "payload.markerLabel": "标记 {n}，{name}",
+  "payload.rgbName": "彩色相机",
+  "payload.rgbSpec": "Arducam IMX708",
+  "payload.rgbBody": "这是一台类似手机相机的小型彩色相机。YOLOv8 模型会在照片中标出可疑区域。户外实验中，团队用它从设定的高度和距离拍摄红色篷布。",
+  "payload.rgbStatus": "用于团队的红布识别实验。",
+  "payload.thermalName": "热传感模块",
+  "payload.thermalSpec": "MLX90640 热传感阵列",
+  "payload.thermalBody": "热传感器用较粗的网格记录温差。按设计，操作员复核前，可以把可疑区域的温度读数和彩色图像放在一起比较。",
+  "payload.thermalStatus": "仍需验证热信号能否在飞行中稳定配合彩色画面工作，以及它能减少多少误报。",
+  "payload.computerName": "机载电脑",
+  "payload.computerSpec": "配有散热风扇的树莓派 5",
+  "payload.computerBody": "树莓派用于运行识别模型并连接网页。操作员可以在网页上选定观察点，查看各处拍摄的图像。风扇为主板散热。",
+  "payload.computerStatus": "已随机载设备装上无人机。飞行中的完整实时处理流程仍待验证。",
+  "payload.moduleTitle": "模块化设计",
+  "payload.moduleText": "Ember Scout 供具备资质的操作员安装在适配的无人机上。团队已完成装机，并通过网页选定观察点。",
+  "payload.specsTitle": "部件清单",
+  "payload.specComputer": "电脑",
+  "payload.specCamera": "彩色相机",
+  "payload.specModel": "识别模型",
+  "payload.specThermal": "热传感阵列",
+  "payload.specInterface": "复核方式",
+  "payload.specInterfaceValue": "网页界面",
+  "sensing.lede": "我们测过彩色相机识别红布的效果，下一步要看热信号能否帮助复核。",
+  "sensing.rgbTitle": "用红布测试彩色相机",
+  "sensing.rgbText": "当模型置信分数达到 0.35 时，YOLOv8 就会标出可疑区域。我们在户外铺了三种尺寸的红布，在每组高度和距离下为每种尺寸各拍摄 15 张照片。",
+  "sensing.altAlt": "学生团队的实测图表，展示不同高度下彩色相机识别红布的效果。",
+  "sensing.altCaption": "识别率随高度的变化。数据来自团队 2026 年的研究。",
+  "sensing.distAlt": "学生团队的实测图表，展示不同水平距离下彩色相机识别红布的效果。",
+  "sensing.distCaption": "识别率随水平距离的变化。团队 2026 年的研究显示，相机离红布越远，识别率越低。",
+  "sensing.thermalTitle": "如何用热信号复核",
+  "sensing.thermalText": "原型已装入 MLX90640 热传感阵列。团队仍需测量它在飞行中与彩色画面配合的效果，以及误报能否减少。",
+  "sensing.proxyTitle": "为什么用红布？",
+  "sensing.proxyText": "红布便于安全、重复地测试。它不能模拟火焰、烟雾或发热的地面，所以实验只能说明模型对有色目标的视觉识别效果。",
+  "sensing.reviewTitle": "人工判断",
+  "sensing.reviewText": "标记只表示某幅图像值得复核。复核人员查看图像和拍摄位置，再决定是否需要到现场检查。",
+  "routes.lede": "观察点不变，重新安排顺序。",
+  "routes.howTitle": "路线怎样算出来？",
+  "routes.how": "操作员先在地图上选点。程序用分支定界法寻找经过所有点的更短顺序。某一段未完成的路线如果已经比目前最短的完整路线还长，就无需继续尝试。",
+  "routes.resultTitle": "模拟结果",
+  "routes.result": "在 200 米见方的区域内模拟经过相同的 25 个观察点。调整顺序后，平均路径从约 2,650 米降至 780 米，缩短约 71%。每种点数都做了 20 次随机试验。",
+  "routes.limit": "比较的只是模拟路径长度。飞行时间、耗电量和实际节省仍待测量。",
+  "routes.figAlt": "团队的模拟图表，对比按输入顺序和重新排序后经过同一组点的路径长度。",
+  "routes.figCaption": "团队 2026 年的模拟实验。同一批点，原始顺序与优化顺序的比较。",
+  "routes.demoTitle": "动手试一试",
+  "routes.demoNote": "此处为原理演示。浏览器随机生成八个点，再用小规模分支定界搜索重新排序。演示数据独立于团队实验。",
+  "routes.demoShuffle": "换一组随机点",
+  "routes.demoInput": "输入顺序",
+  "routes.demoOptimized": "重新排序",
+  "routes.demoLength": "{n} 个单位",
+  "routes.demoResult": "这次重新排序后，路径缩短了 {pct}%。",
+  "routes.demoSvgIn": "示意图，按输入顺序经过八个点，路径长度为 {n} 个单位。",
+  "routes.demoSvgOp": "示意图，按新顺序经过相同的八个点，路径长度为 {n} 个单位。",
+  "mission.lede": "先把预防巡查的用途说清楚。",
+  "mission.useTitle": "适用场景",
+  "mission.use": "Ember Scout 面向具备资质的操作员，供他们获准后在监督下，巡查南加州校园和社区附近的灌木地带，为现有监测补充视野。",
+  "mission.notTitle": "使用边界",
+  "mission.not1": "不能用于应急处置。",
+  "mission.not2": "不能用于报告火情。",
+  "mission.not3": "现有消防、巡查和官方预警仍然必不可少。",
+  "mission.not4": "真实野火识别能力尚未验证。",
+  "team.lede": "我们是南加州的一群学生，关注着同一个问题。",
+  "team.namesTitle": "团队分工",
+  "team.names": "五个岗位分别负责合作伙伴沟通、嵌入式系统与计算机视觉、飞行器集成与测试、财务规划和社区联络。",
+  "team.didTitle": "我们做了什么",
+  "team.did1": "搭建机载设备，安装到无人机上，并通过网页选定观察点。",
+  "team.did2": "在户外控制高度与距离，用红布开展识别实验。",
+  "team.did3": "编写并运行路线规划模拟程序。",
+  "team.did4": "把研究过程和结果整理成 2026 年 LACSEF 研究报告、海报和答辩幻灯片。",
+  "team.howTitle": "我们为什么开始这项研究",
+  "team.how": "野火会打乱学校的正常教学。出于这份共同的担忧，我们决定研究一个具体的问题，怎样在火季到来之前看清校园周围的灌木？",
+  "campus.lede": "一次预防巡查可能怎样进行？",
+  "campus.flowTitle": "拟议巡查流程",
+  "campus.flow1Title": "制定计划",
+  "campus.flow1": "旱季到来前，获准操作的人员与校方一起确定需要查看的灌木边界。",
+  "campus.flow2Title": "执行巡查",
+  "campus.flow2": "按事先约定的日期，在远离火场、有人监督且符合适用规定的情况下，沿重新规划的路线巡查。",
+  "campus.flow3Title": "复核与沟通",
+  "campus.flow3": "由人查看图像和拍摄位置，判断是否需要到现场检查或清理灌木。工作人员通过校方的日常渠道分享记录。",
+  "campus.flowNote": "以上是使用设想，暂未提供校园试点结果。",
+  "campus.whoTitle": "使用者",
+  "campus.who": "需要查看围栏外灌木的校园设施管理人员，以及与他们合作的合资格操作员。",
+  "campus.sameTitle": "哪些工作照常进行？",
+  "campus.same": "现有监测、日常巡查、官方预警与应急服务。",
+  "campus.cta": "拟一份试点咨询",
+  "exp.lede": "户外对照实验以红色篷布作为视觉目标。",
+  "exp.compareTitle": "对比不同尺寸的红布",
+  "exp.compareText": "选择高度与水平距离，查看模型对每种尺寸红布的识别率。",
+  "exp.geoLegend": "拍摄位置",
+  "exp.geo50": "高 30 米，水平距离 50 米",
+  "exp.geo100": "高 30 米，水平距离 100 米",
+  "exp.geo50Long": "高度 30 米、水平距离 50 米",
+  "exp.geo100Long": "高度 30 米、水平距离 100 米",
+  "exp.selected": "当前选择",
+  "exp.otherGeo": "对照组",
+  "exp.size1": "1 × 1 米",
+  "exp.size2": "2 × 2 米",
+  "exp.size4": "4 × 4 米",
+  "exp.pct": "{n}%",
+  "exp.barLabel": "{size} 红布，{geo}，识别率约 {pct}%",
+  "exp.readout": "在{geo}时，模型对边长 1 米、2 米和 4 米红布的识别率分别约为 {a}%、{b}% 和 {c}%。",
+  "exp.scaleTitle": "按实际比例对比尺寸",
+  "exp.scaleAlt": "三个按比例绘制的正方形，分别表示边长 1 米、2 米和 4 米的红布。",
+  "exp.compareNote": "根据原始图表读取的近似值。每个位置、每种尺寸拍摄 15 张，模型置信分数达到 0.35 即计为一次识别。",
+  "exp.framesTitle": "户外实验影像",
+  "exp.framesNote": "在干燥开阔的场地拍摄。红色目标为篷布，现场没有野火。以下图片仅作展示，未与具体测量位置一一对应。",
+  "exp.nearAlt": "较近距离拍摄的试验场地和红布目标。",
+  "exp.nearCaption": "近景",
+  "exp.midAlt": "中等距离拍摄的试验场地和红布目标。",
+  "exp.midCaption": "中景",
+  "exp.wideAlt": "较远距离俯拍的开阔试验场地，可见较小的红布目标。",
+  "exp.wideCaption": "远景",
+  "exp.methodTitle": "实验方法",
+  "exp.method1": "红色篷布的尺寸分别为 1 × 1 米、2 × 2 米和 4 × 4 米。",
+  "exp.method2": "每个拍摄位置为每种尺寸的红布各拍 15 张照片。",
+  "exp.method3": "YOLOv8 模型的置信分数达到 0.35 即计为一次识别。",
+  "exp.method4": "这里对比的两组数据都在 30 米高度拍摄，水平距离分别为 50 米和 100 米。",
+  "exp.notTitle": "仍需验证",
+  "exp.not": "真实火情识别、热传感对误报的影响、飞行中双传感实时处理、响应时间和电池节省量。",
+  "resp.lede": "安全是开展研究的前提。",
+  "resp.boundaryTitle": "安全边界",
+  "resp.boundary": "Ember Scout 用于事前预防研究。即使尚未发布临时飞行限制，也切勿在野火附近或上空放飞无人机。无人机可能迫使消防飞机停飞。",
+  "resp.rule1": "远离烟雾和火场。",
+  "resp.rule2": "如有火情，请联系当地应急部门。本网站不受理报警。",
+  "resp.rule3": "网站不提供飞行操作指导。",
+  "resp.rule4": "项目未获美国联邦航空管理局（FAA）背书，本站信息不构成安全保证。",
+  "resp.faaText": "了解 FAA 关于无人机与野火的安全指引。",
+  "resp.faaLink": "FAA 无人机与野火安全指南（PDF）",
+  "resp.peopleTitle": "保护现场与个人隐私",
+  "resp.people": "未来的试点须先获得场地负责人的许可，影像仅限用于约定的巡查目的。",
+  "resp.honestTitle": "数据的边界",
+  "resp.honest": "飞行中双传感实时处理的效果、误报能减少多少、真实火情识别率、响应时间和电池节省量仍需验证。",
+  "resp.workflowTitle": "照片为什么要带拍摄位置？",
+  "resp.workflow": "照片与观察点配对，方便工作人员安排地面巡查。如遇火情，请联系当地应急部门。团队不监控或处置突发事件。",
+  "research.lede": "这里记录每组数据、图表和照片的来源。",
+  "research.sourcesTitle": "来源与方法",
+  "research.sourcesIntro": "本站展示的实验、研究数据、图表和实拍照片均来自学生团队。",
+  "research.src1": "团队的 2026 年 LACSEF 研究报告",
+  "research.src2": "团队的 2026 年研究海报",
+  "research.src3": "团队的 2026 年答辩幻灯片",
+  "research.methodsTitle": "方法简述",
+  "research.method1": "户外识别实验用红布作为视觉目标。每个位置、每种尺寸拍摄 15 张照片，模型置信分数阈值为 0.35。",
+  "research.method2": "在 200 米见方的模拟区域内，每种观察点数量都进行 20 次随机试验，只比较路径长度。",
+  "research.method3": "页面上的百分比为根据团队图表读取的近似值。",
+  "research.tableTitle": "实测结果与后续设计",
+  "research.colItem": "研究项目",
+  "research.colStatus": "状态",
+  "research.colDetail": "说明",
+  "research.row1": "彩色图像识别",
+  "research.row1d": "采用不同高度和水平距离拍摄的红布作为目标。",
+  "research.row2": "观察点重新排序",
+  "research.row2d": "同样的 25 个点重新排序后，模拟平均路径从约 2,650 米降至 780 米，缩短约 71%。",
+  "research.row3": "飞行中彩色与热信号联动",
+  "research.row3d": "团队已把设备装上无人机，也已通过网页选点。完整的实时联动流程仍需验证。",
+  "research.row4": "热传感减少误报的效果",
+  "research.row4d": "尚无结论。研究海报将其列为下一步测试。",
+  "research.row5": "真实火情识别率、响应时间和电池节省量",
+  "research.row5d": "暂无结论。",
+  "research.row6": "首页的航线图和路线演示",
+  "research.row6d": "为解释研究思路而制作的示意图。",
+  "research.aiTitle": "网站制作说明",
+  "research.ai": "研究与实验由学生团队完成。Anthropic Claude Duet 协助网站设计与开发，OpenAI Codex 协助编辑、翻译和核验。",
+  "faq.lede": "关于设备、研究和使用场景的常见问题。",
+  "faq.q1": "Ember Scout 能识别野火吗？",
+  "faq.a1": "目前还无法确定。实验用红布作为视觉目标，尚未测量真实火情识别率。",
+  "faq.q2": "发生火灾时能使用吗？",
+  "faq.a2": "不能。切勿在野火附近或上空飞行，无人机可能迫使消防飞机停飞。",
+  "faq.q3": "Ember Scout 是一架无人机吗？",
+  "faq.a3": "它是可安装在适配无人机上的设备原型，供具备资质的操作员使用。",
+  "faq.q4": "实验发现了什么？",
+  "faq.a4": "高度为 30 米、水平距离为 50 米时，边长 1 米、2 米和 4 米红布的识别率依次约为 73%、87% 和 100%。水平距离增至 100 米后，分别约为 20%、40% 和 80%。",
+  "faq.q5": "规划路线能节省多少？",
+  "faq.a5": "模拟中，重新排列相同的 25 个观察点，平均路径从约 2,650 米降至 780 米，缩短约 71%。实验只测了距离，没有测量能省多少电。",
+  "faq.q6": "热传感器有什么用？",
+  "faq.a6": "我们计划用它核对可疑区域的温度。能否减少误报还需要对照测试。",
+  "faq.q7": "谁来判断标记的画面意味着什么？",
+  "faq.a7": "由人判断。复核人员查看图像和拍摄位置，再决定是否需要到现场查看。",
+  "faq.q8": "Ember Scout 获得 FAA 认可了吗？",
+  "faq.a8": "项目未获得美国联邦航空管理局背书。",
+  "faq.q9": "能在这里报告火情吗？",
+  "faq.a9": "不能。请直接联系当地应急部门。",
+  "contact.lede": "准备一段可以发给团队的试点咨询文字。",
+  "contact.privacy": "文字只在本机浏览器内生成，页面不会发送或保存你的输入，团队也不会自动收到信息。请复制后通过贵方已有的沟通渠道联系团队。",
+  "contact.orgLabel": "咨询方",
+  "contact.orgCampus": "校园设施管理团队",
+  "contact.orgCommunity": "社区组织",
+  "contact.orgTeaching": "教师或研究团队",
+  "contact.orgOther": "其他机构",
+  "contact.areaLabel": "大致区域",
+  "contact.areaHint": "可填写社区或校园名称，请勿输入详细地址。",
+  "contact.timingLabel": "时间安排",
+  "contact.timing1": "下一次旱季之前",
+  "contact.timing2": "今年稍晚",
+  "contact.timing3": "尚未确定，希望先了解情况",
+  "contact.notesLabel": "补充说明",
+  "contact.notesHint": "选填。希望进一步了解什么？",
+  "contact.outputLabel": "咨询内容",
+  "contact.copy": "复制文字",
+  "contact.copied": "已复制。可粘贴到平时联系团队的渠道。",
+  "contact.copyFail": "复制未成功，请手动选中文字并复制。",
+  "contact.areaDefault": "我们所在的区域",
+  "contact.notesDefault": "",
+  "contact.template": "Ember Scout 团队，你们好！\n\n我代表{org}，想了解能否在{area}附近开展一次有人监督的预防巡查试点。时间安排为{timing}。\n\n{notes}我们了解 Ember Scout 是学生研究原型，用于补充现有监测，绝不可在野火附近或上空飞行。\n\n谢谢！",
+  "contact.orgPhraseCampus": "校园设施管理团队",
+  "contact.orgPhraseCommunity": "社区组织",
+  "contact.orgPhraseTeaching": "教师或研究团队",
+  "contact.orgPhraseOther": "我们的机构",
+  "footer.credit": "Ember Scout 学生研究项目，2026 年。",
+  "footer.ai": "本站制作使用了 AI 辅助，详情见研究记录。"
+}
+</script>
+
+<script>
+(function(){
+'use strict';
+
+var EN = JSON.parse(document.getElementById('i18n-en').textContent);
+var LOCALES = { en: EN };
+(function loadLocal(){
+  var zh = null, el = document.getElementById('i18n-zh');
+  if (el && el.textContent.trim()) {
+    try { zh = JSON.parse(el.textContent); } catch (e) { console.warn('Ember Scout: the i18n-zh block is not valid JSON.'); }
+  }
+  if (!zh && window.EMBER_SCOUT_I18N && window.EMBER_SCOUT_I18N.zh) zh = window.EMBER_SCOUT_I18N.zh;
+  if (!zh) return;
+  var missing = Object.keys(EN).filter(function(k){
+    if (EN[k] === '') return typeof zh[k] !== 'string';
+    return typeof zh[k] !== 'string' || !zh[k].trim();
+  });
+  if (missing.length) { console.warn('Ember Scout: local dictionary kept hidden. Missing keys:', missing); return; }
+  LOCALES.zh = zh;
+})();
+
+var lang = 'en';
+try { var saved = localStorage.getItem('emberScoutLang'); if (saved && LOCALES[saved]) lang = saved; } catch (e) {}
+
+function t(key, vars){
+  var s = (LOCALES[lang] && typeof LOCALES[lang][key] === 'string') ? LOCALES[lang][key] : EN[key];
+  if (typeof s !== 'string') { console.warn('Ember Scout: missing string', key); return ''; }
+  if (vars) s = s.replace(/\{(\w+)\}/g, function(m, k){ return vars[k] != null ? vars[k] : m; });
+  return s;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function T(key, vars){ return esc(t(key, vars)); }
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var ROUTES = ['home','payload','sensing','routes','mission','team','campus','experiments','responsibility','research','questions','contact'];
+var SLUG = { home:'', payload:'payload', sensing:'sensing', routes:'route-planning', mission:'mission', team:'team', campus:'campus-use', experiments:'experiments', responsibility:'responsibility', research:'research-notes', questions:'questions', contact:'contact' };
+var PRIMARY = ['payload','sensing','routes','experiments','responsibility','research'];
+var MORE = ['mission','team','campus','questions','contact'];
+function href(r, sub){ return '#/' + SLUG[r] + (sub ? '/' + sub : ''); }
+function parse(){
+  var h = location.hash || '';
+  if (h.indexOf('#/') !== 0) return { view:'home', sub:'' };
+  var parts = h.slice(2).split('/');
+  var view = 'home';
+  for (var r in SLUG) if (SLUG[r] === parts[0]) view = r;
+  return { view: view, sub: parts[1] || '' };
+}
+
+/* ---------- shared pieces ---------- */
+function tag(type){ return '<span class="tag ' + type + '">' + T('tag.' + type) + '</span>'; }
+function arrow(){ return '<span class="arr" aria-hidden="true"></span>'; }
+function pageHead(view, ledeKey){
+  return '<section class="page-head"><div class="rule" aria-hidden="true"></div><div class="wrap">' +
+    '<p class="eyebrow mono">' + T('view.' + view) + '</p>' +
+    '<h1 tabindex="-1">' + T('view.' + view) + '</h1>' +
+    '<p class="lede">' + T(ledeKey) + '</p></div></section>';
+}
+function fig(src, w, h, altKey, capKey, tagType){
+  return '<figure class="fig"><div class="sheet"><img src="' + src + '" alt="' + T(altKey) + '" loading="lazy"' + (w ? ' width="' + w + '" height="' + h + '"' : '') + '></div>' +
+    '<figcaption><span class="cap">' + (tagType ? tag(tagType) + ' ' : '') + T(capKey) + '</span><a href="' + src + '">' + T('common.openFull') + '</a></figcaption></figure>';
+}
+function cont(list){
+  return '<nav class="continue" aria-label="' + T('common.continue') + '">' + list.map(function(r){
+    return '<a href="' + href(r) + '"><span class="mono">' + T('common.continue') + '</span><strong>' + T('view.' + r) + ' ' + arrow() + '</strong></a>';
+  }).join('') + '</nav>';
+}
+function checks(keys){ return '<ul class="checks">' + keys.map(function(k){ return '<li>' + T(k) + '</li>'; }).join('') + '</ul>'; }
+
+var DATA = { g50:[73,87,100], g100:[20,40,80] };
+function barsBlock(geo, selected){
+  var vals = DATA[geo], sizes = ['exp.size1','exp.size2','exp.size4'];
+  var geoTxt = t(geo === 'g50' ? 'exp.geo50Long' : 'exp.geo100Long');
+  return '<div class="geo-block"><h3>' + esc(geoTxt) + '</h3><div class="bars">' + vals.map(function(v, i){
+    var lbl = t('exp.barLabel', { size: t(sizes[i]), geo: geoTxt, pct: v });
+    return '<div class="bar-row"><span>' + T(sizes[i]) + '</span><div class="bar-track" role="img" aria-label="' + esc(lbl) + '"><div class="bar-fill' + (selected === false ? ' muted' : '') + '" style="width:' + v + '%"></div></div><span class="v">' + T('exp.pct', { n: v }) + '</span></div>';
+  }).join('') + '</div></div>';
+}
+
+/* ---------- hero study (illustrative vector) ---------- */
+function heroStudy(){
+  var pts = [[250,640],[1190,250],[430,300],[1330,650],[700,740],[950,390],[560,510],[1080,570],[820,210]];
+  var opt = [0,6,2,8,5,1,3,7,4];
+  var grid = '';
+  for (var x = 0; x <= 1600; x += 80) grid += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="900"/>';
+  for (var y = 0; y <= 900; y += 80) grid += '<line x1="0" y1="' + y + '" x2="1600" y2="' + y + '"/>';
+  var contours = [
+    'M-20 760 C 260 690 420 820 700 770 S 1180 650 1620 720',
+    'M-20 690 C 240 610 470 740 720 690 S 1160 560 1620 640',
+    'M-20 610 C 300 540 480 650 760 600 S 1150 470 1620 560',
+    'M-20 520 C 330 470 520 560 800 520 S 1180 380 1620 470',
+    'M-20 420 C 360 390 560 470 840 430 S 1200 300 1620 380',
+    'M-20 310 C 400 300 600 360 880 330 S 1240 220 1620 290',
+    'M-20 200 C 420 210 640 250 920 230 S 1280 140 1620 200',
+    'M1080 470 C 1140 420 1260 430 1270 490 S 1160 560 1080 470Z',
+    'M1120 480 C 1160 455 1220 460 1225 490 S 1170 520 1120 480Z'
+  ].map(function(d){ return '<path class="contour" d="' + d + '"/>'; }).join('');
+  var inD = 'M' + pts.map(function(p){ return p.join(' '); }).join(' L');
+  var opD = 'M' + opt.map(function(i){ return pts[i].join(' '); }).join(' L');
+  var wps = pts.map(function(p, i){
+    return '<g class="wp"><circle class="o" cx="' + p[0] + '" cy="' + p[1] + '" r="9"/><circle class="i" cx="' + p[0] + '" cy="' + p[1] + '" r="2.5"/><text x="' + (p[0] + 14) + '" y="' + (p[1] - 12) + '">' + (i < 9 ? '0' : '') + (i + 1) + '</text></g>';
+  }).join('');
+  return '<svg class="study" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+    '<defs><linearGradient id="veil" x1="0" x2="1"><stop offset="0" stop-color="#151514" stop-opacity=".92"/><stop offset=".55" stop-color="#151514" stop-opacity=".55"/><stop offset="1" stop-color="#151514" stop-opacity=".2"/></linearGradient></defs>' +
+    '<g class="grid">' + grid + '</g>' + contours +
+    '<path class="input" d="' + inD + '"/><path class="opt" d="' + opD + '"/>' + wps +
+    '<rect class="veil" x="0" y="0" width="1600" height="900"/></svg>';
+}
+
+/* ---------- views ---------- */
+var V = {};
+
+V.home = function(){
+  return '<section class="hero">' + heroStudy() +
+    '<div class="wrap hero-inner"><div>' +
+      '<p class="eyebrow mono">' + T('hero.eyebrow') + '</p>' +
+      '<h1 tabindex="-1">' + T('hero.title1') + '<span>' + T('hero.title2') + '</span></h1>' +
+      '<p class="lede">' + T('hero.lede') + '</p>' +
+      '<div class="ctas"><a class="btn primary" href="' + href('payload','explore') + '">' + T('hero.ctaPayload') + ' ' + arrow() + '</a>' +
+      '<a class="btn ghost" href="' + href('experiments','compare') + '">' + T('hero.ctaResults') + '</a></div>' +
+      '<p class="safety-strip"><strong>' + T('common.safetyLabel') + '</strong><span>' + T('common.safety') + '</span></p>' +
+    '</div>' +
+    '<figure class="plate"><div class="frame"><div class="ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
+      '<img src="assets/payload.png" width="1280" height="1707" alt="' + T('hero.plateAlt') + '"></div>' +
+      '<figcaption><span>' + T('hero.plateCaption') + '</span>' + tag('real') + '</figcaption></figure>' +
+    '</div><p class="study-label mono">' + T('hero.studyLabel') + '</p></section>' +
+
+    '<section class="band" id="mvv"><div class="wrap"><div class="head"><p class="eyebrow mono">' + T('mvv.eyebrow') + '</p><h2>' + T('mvv.title') + '</h2></div>' +
+      '<div class="mvv"><div><h3>' + T('mvv.missionLabel') + '</h3><p>' + T('mvv.mission') + '</p></div>' +
+      '<div><h3>' + T('mvv.visionLabel') + '</h3><p>' + T('mvv.vision') + '</p></div>' +
+      '<div><h3>' + T('mvv.valuesLabel') + '</h3><ul class="values">' + [1,2,3,4].map(function(n){ return '<li><b>' + T('mvv.value' + n + 'Title') + '</b>' + T('mvv.value' + n) + '</li>'; }).join('') + '</ul></div></div>' +
+    '</div></section>' +
+
+    '<section class="band dark"><div class="wrap"><div class="head"><p class="eyebrow mono">' + T('unique.eyebrow') + '</p><h2>' + T('unique.title') + '</h2></div>' +
+      '<ol class="rows">' + [1,2,3,4].map(function(n){ return '<li><span class="n">0' + n + '</span><h3>' + T('unique.' + n + 'Title') + '</h3><p>' + T('unique.' + n) + '</p></li>'; }).join('') + '</ol>' +
+    '</div></section>' +
+
+    '<section class="band paper2"><div class="wrap"><div class="head"><p class="eyebrow mono">' + T('how.eyebrow') + '</p><h2>' + T('how.title') + '</h2></div>' +
+      '<ol class="steps">' + [1,2,3,4].map(function(n){ return '<li><div class="k"><span>0' + n + '</span>' + tag('proposed') + '</div><h3>' + T('how.' + n + 'Title') + '</h3><p>' + T('how.' + n) + '</p></li>'; }).join('') + '</ol>' +
+      '<p class="note">' + T('how.note') + '</p>' +
+    '</div></section>' +
+
+    '<section class="band"><div class="wrap split"><div><p class="eyebrow mono">' + T('problem.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('problem.title') + '</h2><p class="lede">' + T('problem.text1') + '</p><p class="lede">' + T('problem.text2') + '</p></div>' +
+      '<figure class="fig"><img class="small-frame" src="assets/field-near.png" width="450" height="350" alt="' + T('problem.frameAlt') + '" loading="lazy"><figcaption><span class="cap">' + tag('illustrative') + ' ' + T('problem.frameCaption') + '</span></figcaption></figure>' +
+    '</div></section>' +
+
+    '<section class="band dark"><div class="wrap split top"><div><p class="eyebrow mono">' + T('results.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('results.title') + '</h2><p class="lede">' + T('results.lede') + '</p>' +
+      '<p class="note">' + T('exp.compareNote') + '</p><p style="margin-top:26px"><a class="btn ghost" href="' + href('experiments','compare') + '">' + T('results.cta') + ' ' + arrow() + '</a></p></div>' +
+      '<div>' + tag('measured') + '<div style="margin-top:22px">' + barsBlock('g50', true) + barsBlock('g100', true) + '</div></div>' +
+    '</div></section>' +
+
+    '<section class="band"><div class="wrap split"><figure class="fig" style="max-width:420px"><div class="sheet"><img src="assets/payload.png" width="1280" height="1707" alt="' + T('hero.plateAlt') + '" loading="lazy"></div><figcaption><span class="cap">' + tag('real') + ' ' + T('payload.photoNote') + '</span></figcaption></figure>' +
+      '<div><p class="eyebrow mono">' + T('teaser.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('teaser.title') + '</h2><p class="lede">' + T('teaser.text') + '</p><p style="margin-top:28px"><a class="btn ink" href="' + href('payload','explore') + '">' + T('teaser.cta') + ' ' + arrow() + '</a></p></div>' +
+    '</div></section>' +
+
+    '<section class="band paper2"><div class="wrap"><div class="head"><p class="eyebrow mono">' + T('next.eyebrow') + '</p><h2>' + T('next.title') + '</h2></div>' +
+      '<ol class="rows">' + [1,2,3,4].map(function(n){ return '<li><span class="n">0' + n + '</span><p style="grid-column:2 / -1;font-size:19px;color:var(--ink)">' + T('next.' + n) + '</p></li>'; }).join('') + '</ol>' +
+    '</div></section>' + cont(['payload','experiments','responsibility']);
+};
+
+var PARTS = [
+  { id:'rgb', x:28, y:15 },
+  { id:'thermal', x:46, y:14 },
+  { id:'computer', x:44, y:71 }
+];
+V.payload = function(){
+  return pageHead('payload','payload.lede') +
+    '<section class="band" id="explore" aria-labelledby="explore-h"><div class="wrap">' +
+      '<div class="head"><h2 id="explore-h">' + T('payload.explorerTitle') + '</h2><p class="muted">' + T('payload.instructions') + '</p></div>' +
+      '<div class="explorer"><figure class="photo"><div class="photo-inner">' +
+        '<img src="assets/payload.png" width="1280" height="1707" alt="' + T('payload.photoAlt') + '">' +
+        PARTS.map(function(p, i){ return '<button type="button" class="hs" data-part="' + p.id + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-pressed="false" aria-label="' + T('payload.markerLabel', { n: i + 1, name: t('payload.' + p.id + 'Name') }) + '">' + (i + 1) + '</button>'; }).join('') +
+        '</div><figcaption class="note" style="margin-top:12px">' + tag('real') + ' ' + T('payload.photoNote') + '</figcaption></figure>' +
+        '<div><ul class="part-list" aria-label="' + T('payload.partsLabel') + '">' + PARTS.map(function(p, i){ return '<li><button type="button" data-part="' + p.id + '" aria-pressed="false"><span class="num">' + (i + 1) + '</span>' + T('payload.' + p.id + 'Name') + '</button></li>'; }).join('') + '</ul>' +
+        '<div class="info" id="part-info" aria-live="polite"><p class="muted">' + T('payload.default') + '</p></div></div>' +
+      '</div></div></section>' +
+    '<section class="band paper2"><div class="wrap split top"><div><h2 style="margin-bottom:18px">' + T('payload.moduleTitle') + '</h2><p class="lede">' + T('payload.moduleText') + '</p></div>' +
+      '<div><h3 class="mono" style="color:var(--ink-3)">' + T('payload.specsTitle') + '</h3><dl class="specs">' +
+        [['payload.specComputer','Raspberry Pi 5'],['payload.specCamera','Arducam IMX708'],['payload.specModel','YOLOv8'],['payload.specThermal','MLX90640']].map(function(r){ return '<div><dt class="mono muted">' + T(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') +
+        '<div><dt class="mono muted">' + T('payload.specInterface') + '</dt><dd>' + T('payload.specInterfaceValue') + '</dd></div>' +
+      '</dl></div></div></section>' + cont(['sensing','experiments','routes']);
+};
+
+V.sensing = function(){
+  return pageHead('sensing','sensing.lede') +
+    '<section class="band"><div class="wrap"><div class="head">' + tag('measured') + '<h2 style="margin:16px 0 18px">' + T('sensing.rgbTitle') + '</h2><p class="lede">' + T('sensing.rgbText') + '</p></div>' +
+      '<div class="split top">' + fig('assets/altitude.png', 0, 0, 'sensing.altAlt', 'sensing.altCaption') + fig('assets/distance.png', 0, 0, 'sensing.distAlt', 'sensing.distCaption') + '</div>' +
+    '</div></section>' +
+    '<section class="band paper2"><div class="wrap def">' +
+      '<div class="top">' + tag('proposed') + '<h3 style="margin:14px 0 10px">' + T('sensing.thermalTitle') + '</h3><p>' + T('sensing.thermalText') + '</p></div>' +
+      '<div class="top"><h3>' + T('sensing.proxyTitle') + '</h3><p>' + T('sensing.proxyText') + '</p></div>' +
+      '<div class="top"><h3>' + T('sensing.reviewTitle') + '</h3><p>' + T('sensing.reviewText') + '</p></div>' +
+    '</div></section>' + cont(['experiments','payload','research']);
+};
+
+V.routes = function(){
+  return pageHead('routes','routes.lede') +
+    '<section class="band"><div class="wrap split top"><div>' +
+      '<h2 style="margin-bottom:18px">' + T('routes.howTitle') + '</h2><p class="lede">' + T('routes.how') + '</p>' +
+      '<div style="margin-top:36px">' + tag('measured') + '<h3 style="margin:14px 0 10px">' + T('routes.resultTitle') + '</h3><p>' + T('routes.result') + '</p><p class="note">' + T('routes.limit') + '</p></div></div>' +
+      fig('assets/routes.png', 0, 0, 'routes.figAlt', 'routes.figCaption') +
+    '</div></section>' +
+    '<section class="band paper2" aria-labelledby="demo-h"><div class="wrap"><div class="head">' + tag('illustrative') + '<h2 id="demo-h" style="margin:16px 0 14px">' + T('routes.demoTitle') + '</h2><p class="muted">' + T('routes.demoNote') + '</p></div>' +
+      '<div class="demo" id="demo"></div>' +
+      '<div class="demo-bar"><p id="demo-result" aria-live="polite" style="margin:0;font-weight:600"></p><button type="button" class="btn line" id="demo-shuffle">' + T('routes.demoShuffle') + '</button></div>' +
+    '</div></section>' + cont(['campus','sensing','research']);
+};
+
+V.mission = function(){
+  return pageHead('mission','mission.lede') +
+    '<section class="band"><div class="wrap"><div class="mvv">' +
+      '<div><h3>' + T('mvv.missionLabel') + '</h3><p>' + T('mvv.mission') + '</p></div>' +
+      '<div><h3>' + T('mvv.visionLabel') + '</h3><p>' + T('mvv.vision') + '</p></div>' +
+      '<div><h3>' + T('mvv.valuesLabel') + '</h3><ul class="values">' + [1,2,3,4].map(function(n){ return '<li><b>' + T('mvv.value' + n + 'Title') + '</b>' + T('mvv.value' + n) + '</li>'; }).join('') + '</ul></div>' +
+    '</div></div></section>' +
+    '<section class="band dark"><div class="wrap split top"><div><h2 style="margin-bottom:18px">' + T('mission.useTitle') + '</h2><p class="lede">' + T('mission.use') + '</p></div>' +
+      '<div><h2 style="margin-bottom:18px">' + T('mission.notTitle') + '</h2>' + checks(['mission.not1','mission.not2','mission.not3','mission.not4']) + '</div></div></section>' +
+    cont(['campus','responsibility','team']);
+};
+
+V.team = function(){
+  return pageHead('team','team.lede') +
+    '<section class="band"><div class="wrap split top"><div><h2 style="margin-bottom:18px">' + T('team.didTitle') + '</h2>' + checks(['team.did1','team.did2','team.did3','team.did4']) + '</div>' +
+      '<div class="def" style="grid-template-columns:1fr"><div class="top"><h3>' + T('team.howTitle') + '</h3><p>' + T('team.how') + '</p></div><div class="top"><h3>' + T('team.namesTitle') + '</h3><p>' + T('team.names') + '</p></div></div>' +
+    '</div></section>' +
+    '<section class="band paper2"><div class="wrap"><div class="frames">' +
+      '<figure><img class="small-frame" src="assets/field-mid.png" width="380" height="288" alt="' + T('exp.midAlt') + '" loading="lazy"><figcaption>' + tag('illustrative') + ' ' + T('exp.midCaption') + '</figcaption></figure>' +
+      '<figure style="max-width:300px"><img class="small-frame" src="assets/payload.png" width="1280" height="1707" alt="' + T('hero.plateAlt') + '" loading="lazy" style="max-height:288px;width:auto"><figcaption>' + tag('real') + ' ' + T('hero.plateCaption') + '</figcaption></figure>' +
+    '</div></div></section>' + cont(['research','experiments','contact']);
+};
+
+V.campus = function(){
+  return pageHead('campus','campus.lede') +
+    '<section class="band"><div class="wrap"><div class="head">' + tag('proposed') + '<h2 style="margin-top:16px">' + T('campus.flowTitle') + '</h2></div>' +
+      '<ol class="steps three">' + [1,2,3].map(function(n){ return '<li><div class="k"><span>0' + n + '</span></div><h3>' + T('campus.flow' + n + 'Title') + '</h3><p>' + T('campus.flow' + n) + '</p></li>'; }).join('') + '</ol>' +
+      '<p class="note">' + T('campus.flowNote') + '</p>' +
+    '</div></section>' +
+    '<section class="band dark"><div class="wrap split top"><div class="def" style="grid-template-columns:1fr"><div class="top"><h3>' + T('campus.whoTitle') + '</h3><p>' + T('campus.who') + '</p></div><div class="top"><h3>' + T('campus.sameTitle') + '</h3><p>' + T('campus.same') + '</p></div>' +
+      '<p><a class="btn primary" href="' + href('contact') + '">' + T('campus.cta') + ' ' + arrow() + '</a></p></div>' +
+      '<figure class="fig"><img class="small-frame" src="assets/field-wide.png" width="378" height="286" alt="' + T('exp.wideAlt') + '" loading="lazy"><figcaption><span class="cap">' + tag('illustrative') + ' ' + T('exp.framesNote') + '</span></figcaption></figure>' +
+    '</div></section>' +
+    '<section class="band"><div class="wrap"><p class="safety-strip" style="background:#fff;color:var(--ink)"><strong style="color:var(--signal)">' + T('common.safetyLabel') + '</strong><span>' + T('common.safety') + ' <a href="' + href('responsibility') + '">' + T('view.responsibility') + '</a></span></p></div></section>' +
+    cont(['routes','responsibility','contact']);
+};
+
+V.experiments = function(){
+  return pageHead('experiments','exp.lede') +
+    '<section class="band" id="compare" aria-labelledby="cmp-h"><div class="wrap compare">' +
+      '<div>' + tag('measured') + '<h2 id="cmp-h" style="margin:16px 0 14px">' + T('exp.compareTitle') + '</h2><p class="lede">' + T('exp.compareText') + '</p>' +
+        '<fieldset><legend>' + T('exp.geoLegend') + '</legend><div class="seg">' +
+          '<label><input type="radio" name="geo" value="g50" checked><span>' + T('exp.geo50') + '</span></label>' +
+          '<label><input type="radio" name="geo" value="g100"><span>' + T('exp.geo100') + '</span></label>' +
+        '</div></fieldset>' +
+        '<h3 class="mono" style="color:var(--ink-3);margin-top:8px">' + T('exp.scaleTitle') + '</h3>' +
+        '<svg class="tarps" viewBox="0 0 330 150" role="img" aria-label="' + T('exp.scaleAlt') + '">' +
+          '<rect x="10" y="110" width="24" height="24" fill="#ab1500"/><text x="10" y="148" dy="0">1 m</text>' +
+          '<rect x="60" y="86" width="48" height="48" fill="#ab1500"/><text x="60" y="148">2 m</text>' +
+          '<rect x="140" y="38" width="96" height="96" fill="#ab1500"/><text x="140" y="148">4 m</text>' +
+          '<line x1="0" y1="134.5" x2="330" y2="134.5" stroke="rgba(26,25,24,.3)"/>' +
+        '</svg></div>' +
+      '<div><div id="cmp-bars"></div><p class="readout" id="cmp-readout" aria-live="polite"></p><p class="note">' + T('exp.compareNote') + '</p></div>' +
+    '</div></section>' +
+    '<section class="band paper2"><div class="wrap"><div class="head">' + tag('illustrative') + '<h2 style="margin:16px 0 14px">' + T('exp.framesTitle') + '</h2><p class="muted">' + T('exp.framesNote') + '</p></div>' +
+      '<div class="frames">' +
+        [['field-near',450,350,'near'],['field-mid',380,288,'mid'],['field-wide',378,286,'wide']].map(function(f){
+          return '<figure><img class="small-frame" src="assets/' + f[0] + '.png" width="' + f[1] + '" height="' + f[2] + '" alt="' + T('exp.' + f[3] + 'Alt') + '" loading="lazy"><figcaption>' + T('exp.' + f[3] + 'Caption') + '</figcaption></figure>';
+        }).join('') +
+      '</div></div></section>' +
+    '<section class="band"><div class="wrap split top"><div><h2 style="margin-bottom:18px">' + T('exp.methodTitle') + '</h2>' + checks(['exp.method1','exp.method2','exp.method3','exp.method4']) + '</div>' +
+      '<div class="def" style="grid-template-columns:1fr"><div class="top">' + tag('proposed') + '<h3 style="margin:14px 0 10px">' + T('exp.notTitle') + '</h3><p>' + T('exp.not') + '</p></div></div></div></section>' +
+    cont(['sensing','research','questions']);
+};
+
+V.responsibility = function(){
+  return pageHead('responsibility','resp.lede') +
+    '<section class="band"><div class="wrap"><div class="boundary" role="note" aria-labelledby="b-h">' +
+      '<h2 id="b-h">' + T('resp.boundaryTitle') + '</h2><p class="big">' + T('resp.boundary') + '</p>' +
+      checks(['resp.rule1','resp.rule2','resp.rule3','resp.rule4']) +
+      '<div class="faa"><p style="margin:0">' + T('resp.faaText') + '</p><a class="btn ink" href="https://www.faa.gov/sites/faa.gov/files/air_traffic/flight_info/hurricane_season/FAA_drones_wildfires_toolkit.pdf" rel="noopener">' + T('resp.faaLink') + ' ' + arrow() + '</a></div>' +
+    '</div></div></section>' +
+    '<section class="band paper2"><div class="wrap def">' +
+      '<div class="top"><h3>' + T('resp.peopleTitle') + '</h3><p>' + T('resp.people') + '</p></div>' +
+      '<div class="top"><h3>' + T('resp.honestTitle') + '</h3><p>' + T('resp.honest') + '</p></div>' +
+      '<div class="top"><h3>' + T('resp.workflowTitle') + '</h3><p>' + T('resp.workflow') + '</p></div>' +
+    '</div></section>' + cont(['mission','research','questions']);
+};
+
+V.research = function(){
+  var rows = [['row1','measured'],['row2','measured'],['row3','proposed'],['row4','proposed'],['row5','proposed'],['row6','illustrative']];
+  return pageHead('research','research.lede') +
+    '<section class="band" id="sources" aria-labelledby="src-h"><div class="wrap split top"><div>' +
+      '<h2 id="src-h" style="margin-bottom:18px">' + T('research.sourcesTitle') + '</h2><p class="lede">' + T('research.sourcesIntro') + '</p>' + checks(['research.src1','research.src2','research.src3']) + '</div>' +
+      '<div><h3 style="margin-bottom:14px">' + T('research.methodsTitle') + '</h3>' + checks(['research.method1','research.method2','research.method3']) + '</div>' +
+    '</div></section>' +
+    '<section class="band paper2"><div class="wrap"><h2 style="margin-bottom:28px">' + T('research.tableTitle') + '</h2><div class="table-wrap"><table class="mtable"><thead><tr><th scope="col">' + T('research.colItem') + '</th><th scope="col">' + T('research.colStatus') + '</th><th scope="col">' + T('research.colDetail') + '</th></tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr><th scope="row" style="font:600 15px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)">' + T('research.' + r[0]) + '</th><td>' + tag(r[1]) + '</td><td>' + T('research.' + r[0] + 'd') + '</td></tr>'; }).join('') +
+    '</tbody></table></div></div></section>' +
+    '<section class="band"><div class="wrap" style="max-width:860px"><h2 style="margin-bottom:16px">' + T('research.aiTitle') + '</h2><p class="lede">' + T('research.ai') + '</p></div></section>' +
+    cont(['experiments','responsibility','questions']);
+};
+
+V.questions = function(){
+  return pageHead('questions','faq.lede') +
+    '<section class="band"><div class="wrap faq" style="max-width:900px">' +
+      [1,2,3,4,5,6,7,8,9].map(function(n){ return '<details><summary>' + T('faq.q' + n) + '</summary><p>' + T('faq.a' + n) + '</p></details>'; }).join('') +
+    '</div></section>' + cont(['research','responsibility','contact']);
+};
+
+V.contact = function(){
+  return pageHead('contact','contact.lede') +
+    '<section class="band"><div class="wrap"><p class="privacy">' + T('contact.privacy') + '</p><div class="builder">' +
+      '<div>' +
+        '<div class="field"><label for="c-org">' + T('contact.orgLabel') + '</label><select id="c-org">' +
+          [['campus','Campus'],['community','Community'],['teaching','Teaching'],['other','Other']].map(function(o){ return '<option value="' + o[0] + '">' + T('contact.org' + o[1]) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label for="c-area">' + T('contact.areaLabel') + '</label><span class="hint" id="c-area-hint">' + T('contact.areaHint') + '</span><input id="c-area" type="text" autocomplete="off" aria-describedby="c-area-hint"></div>' +
+        '<div class="field"><label for="c-timing">' + T('contact.timingLabel') + '</label><select id="c-timing">' + [1,2,3].map(function(n){ return '<option value="' + n + '">' + T('contact.timing' + n) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label for="c-notes">' + T('contact.notesLabel') + '</label><span class="hint" id="c-notes-hint">' + T('contact.notesHint') + '</span><textarea id="c-notes" aria-describedby="c-notes-hint"></textarea></div>' +
+      '</div>' +
+      '<div class="output"><div class="field"><label for="c-out">' + T('contact.outputLabel') + '</label><textarea id="c-out" readonly></textarea></div>' +
+        '<div class="copy-row"><button type="button" class="btn ink" id="c-copy">' + T('contact.copy') + '</button><span class="status-msg" id="c-status" role="status"></span></div></div>' +
+    '</div></div></section>' + cont(['campus','responsibility','questions']);
+};
+
+/* ---------- interactions ---------- */
+var INIT = {};
+INIT.payload = function(sub){
+  var info = document.getElementById('part-info');
+  var all = Array.prototype.slice.call(document.querySelectorAll('[data-part]'));
+  var markers = all.filter(function(b){ return b.classList.contains('hs'); });
+  function select(id){
+    all.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-part') === id ? 'true' : 'false'); });
+    var stat = id === 'rgb' ? 'measured' : 'proposed';
+    info.innerHTML = '<h3>' + T('payload.' + id + 'Name') + '</h3><p class="spec mono">' + T('payload.' + id + 'Spec') + '</p><p>' + T('payload.' + id + 'Body') + '</p><p class="status">' + tag(stat) + '<span>' + T('payload.' + id + 'Status') + '</span></p>';
+  }
+  all.forEach(function(b){ b.addEventListener('click', function(){ select(b.getAttribute('data-part')); }); });
+  markers.forEach(function(b, i){
+    b.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % markers.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + markers.length) % markers.length;
+      else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = markers.length - 1;
+      if (n !== null) { e.preventDefault(); markers[n].focus(); }
+    });
+  });
+  if (sub === 'explore') {
+    var sec = document.getElementById('explore');
+    sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    markers[0].focus({ preventScroll: true });
+    return true;
+  }
+};
+INIT.experiments = function(sub){
+  var box = document.getElementById('cmp-bars'), out = document.getElementById('cmp-readout');
+  function draw(geo){
+    var other = geo === 'g50' ? 'g100' : 'g50';
+    box.innerHTML = '<p class="mono muted" style="margin-bottom:8px">' + T('exp.selected') + '</p>' + barsBlock(geo, true) +
+      '<p class="mono muted" style="margin:30px 0 8px">' + T('exp.otherGeo') + '</p>' + barsBlock(other, false);
+    var d = DATA[geo];
+    out.textContent = t('exp.readout', { geo: t(geo === 'g50' ? 'exp.geo50Long' : 'exp.geo100Long'), a: d[0], b: d[1], c: d[2] });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="geo"]'), function(r){ r.addEventListener('change', function(){ draw(r.value); }); });
+  draw('g50');
+  if (sub === 'compare') {
+    document.getElementById('compare').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    document.querySelector('input[name="geo"]:checked').focus({ preventScroll: true });
+    return true;
+  }
+};
+INIT.routes = function(){
+  var seed = 11;
+  function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function dist(a, b){ return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  function len(pts, order){ var s = 0; for (var i = 1; i < order.length; i++) s += dist(pts[order[i - 1]], pts[order[i]]); return s; }
+  function solve(pts){
+    var n = pts.length, best = Infinity, bestOrder = null, used = [true];
+    for (var i = 1; i < n; i++) used.push(false);
+    (function dfs(path, cost){
+      if (cost >= best) return;
+      if (path.length === n) { best = cost; bestOrder = path.slice(); return; }
+      var last = path[path.length - 1];
+      for (var j = 1; j < n; j++) if (!used[j]) {
+        used[j] = true; path.push(j);
+        dfs(path, cost + dist(pts[last], pts[j]));
+        path.pop(); used[j] = false;
+      }
+    })([0], 0);
+    return bestOrder;
+  }
+  function svg(pts, order, cls, label){
+    var d = 'M' + order.map(function(i){ return pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1); }).join(' L');
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + esc(label) + '"><rect x="0" y="0" width="200" height="200" fill="none" stroke="rgba(244,241,234,.15)"/>' +
+      '<path class="' + cls + '" d="' + d + '"/>' +
+      pts.map(function(p, i){ return i === 0 ? '<circle class="pt0" cx="' + p[0] + '" cy="' + p[1] + '" r="5"/>' : '<circle class="pt" cx="' + p[0] + '" cy="' + p[1] + '" r="3.2"/>'; }).join('') + '</svg>';
+  }
+  function run(){
+    var pts = []; for (var i = 0; i < 8; i++) pts.push([12 + rnd() * 176, 12 + rnd() * 176]);
+    var inOrder = pts.map(function(_, i){ return i; });
+    var op = solve(pts);
+    var a = len(pts, inOrder), b = len(pts, op);
+    var A = Math.round(a), B = Math.round(b), pct = Math.round((1 - b / a) * 100);
+    document.getElementById('demo').innerHTML =
+      '<figure>' + svg(pts, inOrder, 'p-in', t('routes.demoSvgIn', { n: A })) + '<figcaption><span>' + T('routes.demoInput') + '</span><span class="mono">' + T('routes.demoLength', { n: A }) + '</span></figcaption></figure>' +
+      '<figure>' + svg(pts, op, 'p-op', t('routes.demoSvgOp', { n: B })) + '<figcaption><span>' + T('routes.demoOptimized') + '</span><span class="mono">' + T('routes.demoLength', { n: B }) + '</span></figcaption></figure>';
+    document.getElementById('demo-result').textContent = t('routes.demoResult', { pct: pct });
+  }
+  document.getElementById('demo-shuffle').addEventListener('click', run);
+  run();
+};
+INIT.contact = function(){
+  var org = document.getElementById('c-org'), area = document.getElementById('c-area'), timing = document.getElementById('c-timing'), notes = document.getElementById('c-notes'), out = document.getElementById('c-out'), status = document.getElementById('c-status');
+  var phrase = { campus:'contact.orgPhraseCampus', community:'contact.orgPhraseCommunity', teaching:'contact.orgPhraseTeaching', other:'contact.orgPhraseOther' };
+  function build(){
+    var n = notes.value.trim();
+    out.value = t('contact.template', { org: t(phrase[org.value]), area: area.value.trim() || t('contact.areaDefault'), timing: t('contact.timing' + timing.value), notes: n ? n + '\n\n' : t('contact.notesDefault') });
+    status.textContent = '';
+  }
+  [org, area, timing, notes].forEach(function(el){ el.addEventListener('input', build); el.addEventListener('change', build); });
+  build();
+  document.getElementById('c-copy').addEventListener('click', function(){
+    function ok(){ status.textContent = t('contact.copied'); }
+    function fallback(){ out.focus(); out.select(); try { document.execCommand('copy') ? ok() : (status.textContent = t('contact.copyFail')); } catch (e) { status.textContent = t('contact.copyFail'); } }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(out.value).then(ok, fallback); else fallback();
+  });
+};
+
+/* ---------- chrome: nav, language, menu ---------- */
+var navDesk = document.getElementById('nav-desktop'), navMob = document.getElementById('nav-mobile'), navFoot = document.getElementById('nav-footer');
+var menuBtn = document.getElementById('menu-btn'), panel = document.getElementById('mobile-panel');
+
+function setMenu(open){
+  panel.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.textContent = t(open ? 'nav.menuClose' : 'nav.menuOpen');
+  menuBtn.setAttribute('aria-label', t(open ? 'nav.menuCloseLabel' : 'nav.menuOpenLabel'));
+}
+function link(r, cur){ return '<a href="' + href(r) + '"' + (r === cur ? ' aria-current="page"' : '') + '>' + T('view.' + r) + '</a>'; }
+function renderChrome(cur){
+  
+  document.getElementById('skip').textContent = t('a11y.skip');
+  document.getElementById('brand').setAttribute('aria-label', t('a11y.home'));
+  navDesk.setAttribute('aria-label', t('a11y.navMain'));
+  navMob.setAttribute('aria-label', t('a11y.navMobile'));
+  navFoot.setAttribute('aria-label', t('a11y.navFooter'));
+  var moreActive = MORE.indexOf(cur) > -1;
+  navDesk.innerHTML = PRIMARY.map(function(r){ return link(r, cur); }).join('') +
+    '<div class="more"><button type="button" class="more-btn" id="more-btn" aria-expanded="false" aria-controls="more-panel" aria-label="' + T('nav.moreLabel') + '"' + (moreActive ? ' style="color:var(--paper);box-shadow:inset 0 -2px 0 var(--signal-2)"' : '') + '>' + T('nav.more') + '</button>' +
+    '<div class="more-panel" id="more-panel">' + MORE.map(function(r){ return link(r, cur); }).join('') + '</div></div>';
+  navMob.innerHTML = ROUTES.map(function(r){ return link(r, cur); }).join('');
+  navFoot.innerHTML = ROUTES.map(function(r){ return link(r, cur); }).join('');
+  document.getElementById('footer-safety').innerHTML = '<strong>' + T('common.safetyLabel') + '</strong><span>' + T('common.safety') + ' <a href="' + href('responsibility') + '">' + T('view.responsibility') + '</a></span>';
+  document.getElementById('footer-credit').textContent = t('footer.credit');
+  document.getElementById('footer-ai').innerHTML = '<a href="' + href('research','sources') + '" style="color:inherit">' + T('footer.ai') + '</a>';
+  setMenu(panel.classList.contains('open'));
+
+  var moreBtn = document.getElementById('more-btn'), morePanel = document.getElementById('more-panel');
+  function setMore(o){ morePanel.classList.toggle('open', o); moreBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  moreBtn.addEventListener('click', function(e){ e.stopPropagation(); setMore(!morePanel.classList.contains('open')); if (morePanel.classList.contains('open')) morePanel.querySelector('a').focus(); });
+  morePanel.addEventListener('keydown', function(e){ if (e.key === 'Escape') { setMore(false); moreBtn.focus(); } });
+
+  ['lang-desktop','lang-mobile'].forEach(function(id){
+    var box = document.getElementById(id), codes = Object.keys(LOCALES);
+    if (codes.length < 2) { box.classList.remove('ready'); box.innerHTML = ''; return; }
+    box.classList.add('ready');
+    box.setAttribute('aria-label', t('lang.label'));
+    box.innerHTML = codes.map(function(c){
+      return '<button type="button" data-lang="' + c + '" lang="' + esc(LOCALES[c]['lang.code']) + '" aria-pressed="' + (c === lang ? 'true' : 'false') + '">' + esc(LOCALES[c]['lang.self']) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){
+        var c = b.getAttribute('data-lang'); if (c === lang) return;
+        lang = c; try { localStorage.setItem('emberScoutLang', c); } catch (e) {}
+        render(false);
+        var again = document.querySelector('#' + id + ' [data-lang="' + c + '"]'); if (again) again.focus();
+      });
+    });
+  });
+}
+
+document.addEventListener('click', function(e){
+  var mp = document.getElementById('more-panel'), mb = document.getElementById('more-btn');
+  if (mp && mp.classList.contains('open') && !mp.parentNode.contains(e.target)) { mp.classList.remove('open'); mb.setAttribute('aria-expanded','false'); }
+});
+menuBtn.addEventListener('click', function(){ setMenu(!panel.classList.contains('open')); if (panel.classList.contains('open')) { var a = navMob.querySelector('a'); if (a) a.focus(); } });
+panel.addEventListener('keydown', function(e){ if (e.key === 'Escape') { setMenu(false); menuBtn.focus(); } });
+document.getElementById('skip').addEventListener('click', function(e){ e.preventDefault(); document.getElementById('main').focus(); });
+
+var main = document.getElementById('main');
+function render(moveFocus){
+var curCode = (LOCALES[lang] && LOCALES[lang]['lang.code']) || EN['lang.code'] || 'en';
+document.documentElement.lang = curCode;
+if (!moveFocus) { var keepY = window.pageYOffset || 0; if (keepY && window.requestAnimationFrame) window.requestAnimationFrame(function(){ window.scrollTo(0, keepY); }); }
+if (!render.wideMq && window.matchMedia) {
+  render.wideMq = window.matchMedia('(min-width: 1181px)');
+  var closeWide = function(){ if (render.wideMq.matches) setMenu(false); };
+  if (render.wideMq.addEventListener) render.wideMq.addEventListener('change', closeWide);
+  else if (render.wideMq.addListener) render.wideMq.addListener(closeWide);
+}
+
+
+  var r = parse();
+  renderChrome(r.view);
+  main.innerHTML = V[r.view]();
+  document.title = r.view === 'home' ? t('meta.title') : t('meta.titleView', { view: t('view.' + r.view) });
+  var handled = INIT[r.view] ? INIT[r.view](r.sub) : false;
+  if (!handled && r.sub) {
+    var target = document.getElementById(r.sub);
+    if (target) { target.scrollIntoView({ block: 'start' }); handled = true; }
+  }
+  if (moveFocus && !handled) {
+    window.scrollTo(0, 0);
+    var h1 = main.querySelector('h1'); if (h1) h1.focus({ preventScroll: true });
+  }
+}
+window.addEventListener('hashchange', function(){ setMenu(false); render(true); });
+render(!!parse().sub);
+})();
+</script>
+</body>
+</html>
