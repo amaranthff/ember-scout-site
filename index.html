@@ -1194,7 +1194,7 @@ V.home = function(){
       '<p class="safety-strip"><strong>' + T('common.safetyLabel') + '</strong><span>' + T('common.safety') + '</span></p>' +
     '</div>' +
     '<figure class="plate"><div class="frame"><div class="ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
-      '<img src="assets/payload.png" width="1280" height="1707" alt="' + T('hero.plateAlt') + '"></div>' +
+      '<img src="assets/payload.jpg" width="1280" height="1707" alt="' + T('hero.plateAlt') + '"></div>' +
       '<figcaption><span>' + T('hero.plateCaption') + '</span>' + tag('real') + '</figcaption></figure>' +
     '</div><p class="study-label mono">' + T('hero.studyLabel') + '</p></section>' +
 
@@ -1222,7 +1222,7 @@ V.home = function(){
       '<div>' + tag('measured') + '<div style="margin-top:22px">' + barsBlock('g50', true) + barsBlock('g100', true) + '</div></div>' +
     '</div></section>' +
 
-    '<section class="band"><div class="wrap split"><figure class="fig" style="max-width:420px"><div class="sheet"><img src="assets/payload.png" width="1280" height="1707" alt="' + T('hero.plateAlt') + '" loading="lazy"></div><figcaption><span class="cap">' + tag('real') + ' ' + T('payload.photoNote') + '</span></figcaption></figure>' +
+    '<section class="band"><div class="wrap split"><figure class="fig" style="max-width:420px"><div class="sheet"><img src="assets/payload.jpg" width="1280" height="1707" alt="' + T('hero.plateAlt') + '" loading="lazy"></div><figcaption><span class="cap">' + tag('real') + ' ' + T('payload.photoNote') + '</span></figcaption></figure>' +
       '<div><p class="eyebrow mono">' + T('teaser.eyebrow') + '</p><h2 style="margin-bottom:22px">' + T('teaser.title') + '</h2><p class="lede">' + T('teaser.text') + '</p><p style="margin-top:28px"><a class="btn ink" href="' + href('payload','explore') + '">' + T('teaser.cta') + ' ' + arrow() + '</a></p></div>' +
     '</div></section>' +
 
@@ -1241,7 +1241,7 @@ V.payload = function(){
     '<section class="band" id="explore" aria-labelledby="explore-h"><div class="wrap">' +
       '<div class="head"><h2 id="explore-h">' + T('payload.explorerTitle') + '</h2><p class="muted">' + T('payload.instructions') + '</p></div>' +
       '<div class="explorer"><figure class="photo"><div class="photo-inner">' +
-        '<img src="assets/payload.png" width="1280" height="1707" alt="' + T('payload.photoAlt') + '">' +
+        '<img src="assets/payload.jpg" width="1280" height="1707" alt="' + T('payload.photoAlt') + '">' +
         PARTS.map(function(p, i){ return '<button type="button" class="hs" data-part="' + p.id + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-pressed="false" aria-label="' + T('payload.markerLabel', { n: i + 1, name: t('payload.' + p.id + 'Name') }) + '">' + (i + 1) + '</button>'; }).join('') +
         '</div><figcaption class="note" style="margin-top:12px">' + tag('real') + ' ' + T('payload.photoNote') + '</figcaption></figure>' +
         '<div><ul class="part-list" aria-label="' + T('payload.partsLabel') + '">' + PARTS.map(function(p, i){ return '<li><button type="button" data-part="' + p.id + '" aria-pressed="false"><span class="num">' + (i + 1) + '</span>' + T('payload.' + p.id + 'Name') + '</button></li>'; }).join('') + '</ul>' +
@@ -1298,7 +1298,7 @@ V.team = function(){
     '</div></section>' +
     '<section class="band paper2"><div class="wrap"><div class="frames">' +
       '<figure><img class="small-frame" src="assets/field-mid.png" width="380" height="288" alt="' + T('exp.midAlt') + '" loading="lazy"><figcaption>' + tag('illustrative') + ' ' + T('exp.midCaption') + '</figcaption></figure>' +
-      '<figure style="max-width:300px"><img class="small-frame" src="assets/payload.png" width="1280" height="1707" alt="' + T('hero.plateAlt') + '" loading="lazy" style="max-height:288px;width:auto"><figcaption>' + tag('real') + ' ' + T('hero.plateCaption') + '</figcaption></figure>' +
+      '<figure style="max-width:300px"><img class="small-frame" src="assets/payload.jpg" width="1280" height="1707" alt="' + T('hero.plateAlt') + '" loading="lazy" style="max-height:288px;width:auto"><figcaption>' + tag('real') + ' ' + T('hero.plateCaption') + '</figcaption></figure>' +
     '</div></div></section>' + cont(['research','experiments','contact']);
 };
 
