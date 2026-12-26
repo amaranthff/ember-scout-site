@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%231a211e%22%2F%3E%3Cpath%20d%3D%22M6%2014V6h8m12%200h8v8m0%2012v8h-8m-12%200H6v-8%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%225%22%20fill%3D%22%23ff713d%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="ember-editorial.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="ember-italic.woff2">
-<style>
+<style id="local-faces">
 /* Embedded local faces, commercial web use under the SIL OFL 1.1. */
 @font-face{font-family:Editorial;src:url(ember-editorial.woff2) format('woff2');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Editorial;src:url(ember-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
@@ -23,7 +23,59 @@
 @font-face{font-family:Han;src:url(ember-sc.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+3000-9FFF,U+F900-FAFF,U+FF00-FFEF}
 @font-face{font-family:Song;src:url(ember-song.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+3000-9FFF,U+F900-FAFF,U+FF00-FFEF}
 @font-face{font-family:LanguageIndicator;src:url(data:font/woff2;base64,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) format('woff2');font-weight:400;font-display:swap;unicode-range:U+4E2D,U+6587}
-:root{
+</style>
+<script id="asset-recovery">
+// The two published copies are identical. Only retry known public artwork and fonts.
+(function(){
+  'use strict';
+  const origins=['https://ember-scout.pages.dev/','https://amaranthff.github.io/ember-scout-site/'];
+  const index=origins.findIndex(url=>location.href.startsWith(url));
+  if(index<0)return;
+  const local=origins[index],alternate=origins[1-index];
+  const faces=document.getElementById('local-faces');
+  // The browser walks each source list in order. No remote fonts on a normal load.
+  faces.textContent=faces.textContent.replace(/url\((ember-(?:editorial|italic|sans|mono|sc|song)\.woff2)\) format\('woff2'\)/g,
+    (match,name)=>match+',url("'+alternate+name+'") format("woff2")');
+  const artwork=/^assets\/(?:hero-(?:wide|mobile)|field-(?:near|mid|wide)|altitude|distance|routes|payload)\.webp$/;
+  function localImage(img){
+    if(!(img instanceof HTMLImageElement)||!img.isConnected)return;
+    const source=img.closest('picture')?.querySelector('source[media]');
+    const narrow=source&&matchMedia(source.media).matches;
+    const el=narrow?source:img,key=narrow?'srcset':'src',name=el.getAttribute(key);
+    if(!artwork.test(name)||new URL(name,document.baseURI).href!==local+name)return;
+    return {el,key,name};
+  }
+  function tryMirror(img,expected){
+    const target=localImage(img);
+    if(!target||expected&&expected!==target.name)return;
+    // An absolute fallback URL cannot match the relative-file whitelist a second time.
+    const {el,key,name}=target;
+    img.referrerPolicy='no-referrer';
+    el.setAttribute(key,alternate+name);
+    const link=img.closest('figure,.route-chart')?.querySelector('a');
+    if(link?.getAttribute('href')===name)link.href=alternate+name;
+  }
+  document.addEventListener('error',e=>tryMirror(e.target),true);
+  // If the hero stalls, retain its original request until the alternate has decoded.
+  document.addEventListener('DOMContentLoaded',()=>{
+    const img=document.querySelector('.sky img');
+    if(!img||img.complete||navigator.connection?.saveData)return;
+    const timer=setTimeout(()=>{
+      if(img.complete||!img.isConnected||document.hidden||navigator.onLine===false)return;
+      const active=localImage(img);
+      if(!active)return;
+      const other=new Image();
+      other.referrerPolicy='no-referrer';
+      other.onload=()=>{if(!img.complete)tryMirror(img,active.name)};
+      other.src=alternate+active.name;
+    },6500);
+    img.addEventListener('load',()=>clearTimeout(timer),{once:true});
+    img.addEventListener('error',()=>clearTimeout(timer),{once:true});
+  },{once:true});
+})();
+
+</script>
+<style>:root{
   --ink:#20211e;--sub:#565650;--rule:#cfcfc5;--cream:#f9f8f3;--paper:#eeece4;--dark:#191b19;
   --rust:#a43615;--signal:#ff713d;--pale:#ffa576;
   --serif:Editorial,Song,serif;--body:Scout,Han,sans-serif;--mono:Gauge,Han,monospace;
