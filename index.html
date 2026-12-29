@@ -36,7 +36,7 @@
   // The browser walks each source list in order. No remote fonts on a normal load.
   faces.textContent=faces.textContent.replace(/url\((ember-(?:editorial|italic|sans|mono|sc|song)\.woff2)\) format\('woff2'\)/g,
     (match,name)=>match+',url("'+alternate+name+'") format("woff2")');
-  const artwork=/^assets\/(?:hero-(?:wide|mobile)|field-(?:near|mid|wide)|altitude|distance|routes|payload)\.webp$/;
+  const artwork=/^(?:patrol-(?:start|open|camera)|assets\/(?:hero-(?:wide|mobile)|field-(?:near|mid|wide)|altitude|distance|routes|payload))\.webp$/;
   function localImage(img){
     if(!(img instanceof HTMLImageElement)||!img.isConnected)return;
     const source=img.closest('picture')?.querySelector('source[media]');
@@ -727,34 +727,470 @@ footer a:hover,footer button:hover{color:var(--pale)}
   .hero .breakdown .mini-desc+.cta{margin-top:6px}
 }
 
+/* Opening plate and the first fold. The mission follows the single hero viewport. */
+.hero{height:var(--screen);--travel:0}
+.scene{position:relative}
+.stage{transition:transform .72s cubic-bezier(.2,.72,.18,1);animation:negative-in 1.8s var(--out) both}
+@keyframes negative-in{0%{filter:brightness(.46) saturate(.72)}100%{filter:none}}
+.sun-wash,.light-trace{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.sun-wash{background:radial-gradient(ellipse at 92% 61%,#ffad5c66,transparent 34%);animation:spill 4.8s ease-out both}
+.light-trace{background:linear-gradient(106deg,transparent 29%,#fed79b11 40%,#ffe9bf42 46%,#ffc49020 48%,transparent 55%);mask-image:radial-gradient(ellipse 42% 58% at 70% 40%,black 26%,transparent 84%);animation:glow-track 3.1s .12s ease-in-out both;background-size:270% 100%;opacity:0}
+@keyframes glow-track{0%{background-position:99% center;opacity:0}25%,68%{opacity:1}100%{background-position:0 center;opacity:0}}
+@keyframes spill{0%{opacity:0}41%{opacity:.92}100%{opacity:.12}}
+.hero .pitch h1#welcome{font-size:min(11.6vw,18.4svh,202px);line-height:.81;letter-spacing:-.069em;text-wrap:nowrap;margin-left:-.034em}
+.pitch h1 em{margin-left:.03em}
+.hero .pitch .kicker{margin-bottom:clamp(24px,3.45vw,52px)}
+.stage .sight{z-index:3}
+.pitch p{max-width:38ch;width:min(35vw,38ch);margin-top:clamp(22px,2.8vw,42px)}
+.pitch .actions{gap:clamp(18px,2.3vw,40px)}
+.pitch .cta .icon{transform:rotate(90deg)}
+.pitch .action{gap:21px}
+.scene-nav>span{width:44px}
+.scene-nav button{font:500 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;opacity:.85;margin:0!important;min-width:0;text-shadow:0 1px 5px #141722}
+.scene-nav button:lang(zh-Hans){font-size:13px}
+.scene-nav i{transition:left .52s var(--out)}
+.pitch,.breakdown{translate:0 calc(-42px * var(--travel))}
+.hero .footbar{bottom:clamp(14px,2.2svh,31px)}
+.bar,.solid{transition:background-color .48s,box-shadow .38s}
+#header.solid{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background-color:#171a18f5}
+.footer-brand .foot-mission{font:400 clamp(20px,1.85vw,31px)/1.26 var(--serif);color:var(--cream);max-width:19ch;letter-spacing:-.025em}
+.footer-brand .foot-mission:lang(zh-Hans){line-height:1.5;max-width:14em}
+.purpose .phrase{display:inline-block;max-width:100%;vertical-align:top;text-wrap:balance}
+.purpose .purpose-top p:lang(zh-Hans),.purpose .beliefs p:lang(zh-Hans){text-wrap:wrap}
+.purpose{position:relative;background:var(--cream)}
+.purpose-top,.process .intro,.model-intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end;gap:7vw}
+.purpose-top h2{max-width:14ch}
+.purpose-top h2:lang(zh-Hans){max-width:14em}
+.purpose-top .meta{color:var(--rust)}
+.purpose-top p{margin-top:9px;text-wrap:balance;color:var(--ink);max-width:38ch}
+.purpose .section{padding-block:clamp(56px,7.2vw,116px)}
+.beliefs,.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,4.5vw,82px)}
+.beliefs{margin-top:clamp(42px,5vw,77px)}
+.beliefs article{border-top:1px solid var(--rule);padding-top:clamp(19px,2vw,33px)}
+.statement{display:flex;align-items:center;justify-content:space-between;min-height:42px;color:var(--ink);margin-bottom:13px}
+.statement .icon,.readouts .icon{margin-right:7px;color:var(--rust);transition:transform .45s var(--out);transform:rotate(-39deg)}
+.statement:hover .icon,.readouts a:hover .icon{transform:translate(3px,-3px) rotate(-39deg)}
+.statement:hover,.principles a:hover{color:var(--rust)}
+.statement h3{font-size:clamp(19px,1.6vw,26px)}
+.beliefs p{font:400 clamp(26px,2.34vw,40px)/1.22 var(--serif);color:var(--ink);letter-spacing:-.032em;text-wrap:pretty}
+.beliefs p:lang(zh-Hans){text-wrap:balance;font-size:clamp(20px,1.83vw,32px);line-height:1.58;letter-spacing:0}
+.principles{padding:0;list-style:none}
+.principles a{display:block;width:fit-content;font-size:clamp(15px,1.15vw,19px);color:var(--sub);padding-block:3px;line-height:1.4;text-decoration:underline;text-underline-offset:.23em;text-decoration-color:transparent;transition:text-decoration-color .35s}
+.principles a:hover{text-decoration-color:currentColor;color:var(--rust)}
+.results-band{background:#232e29;color:#fcfcf3}
+.results-band .frame{padding-block:clamp(56px,5.7vw,90px)}
+.results-band .label{color:var(--pale)}
+.readouts a{color:inherit;display:block}
+.numeral{display:flex;align-items:baseline;font:400 clamp(68px,7.24vw,130px)/1.08 var(--serif);letter-spacing:-.063em;font-variant-numeric:lining-nums;min-height:1.08em;color:#ffb38b}
+.numeral small{font-size:.53em;letter-spacing:-.04em}
+.numeral small:first-child{align-self:center;margin-right:6px}
+.numeral small:last-child{margin-left:4px}
+.readouts h3{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(17px,1.53vw,25px);letter-spacing:-.022em}
+.readouts .icon{color:var(--pale);width:18px}
+.readouts p,.close-kit p{font-size:clamp(15px,1.12vw,18px);color:#d1d9d3}
+.different h2{max-width:21ch}
+.different h2:lang(zh-Hans){max-width:none}
+.value{margin-top:clamp(35px,4.4vw,70px);padding-bottom:0}
+.process .intro{margin-bottom:clamp(32px,5vw,75px)}
+.process .intro h2{max-width:15ch}
+.process ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,3vw,58px)}
+.process li{position:relative}
+.process li:before{content:"";display:block;position:absolute;top:15px;left:44px;right:calc(-1 * clamp(22px,3vw,58px) + 9px);height:1px;background:var(--rule);transform-origin:left}
+.process li:last-child:before{right:0}
+.process .index{display:inline-flex;align-items:center;height:30px;color:var(--rust)}
+.process h3{font-size:clamp(19px,1.55vw,25px);margin-top:15px}
+.process li p{font-size:clamp(15px,1.12vw,18px)}
+.process+.gap{border-top:1px solid var(--rule);padding-bottom:clamp(36px,5vw,78px)}
+.incident .frame{display:grid;grid-template-columns:.79fr 2fr;align-items:start;gap:5vw;border-top:1px solid var(--rule);padding:40px 0 var(--space)}
+.incident .label{margin-bottom:6px}
+.incident p,.outreach p{font-size:clamp(15px,1.15vw,18px)}
+.close-kit,.studio,.cinema{background:#0f1413;color:#fffaf3}
+.close-kit .section{gap:4vw;padding-block:clamp(45px,5vw,85px)}
+.close-kit :is(.label,figcaption),.studio .label{color:var(--pale)}
+.close-kit .actions{margin-top:29px}
+.close-kit figcaption{text-align:center;color:#c9ccc6}
+.close-kit img{max-height:64svh;width:auto;object-fit:contain;margin:auto}
+.outreach{display:grid;grid-template-columns:1fr 1fr;gap:9vw;padding-top:clamp(56px,6.4vw,100px)}
+.outreach h2,.outreach h3,.outreach :is(h2,h3):lang(zh-Hans){font:600 clamp(22px,1.86vw,30px)/1.32 var(--body);letter-spacing:-.025em}
+.outreach p{margin-top:13px}
+.outreach+.inquiry{padding-top:clamp(24px,4vw,65px)}
+.bts h2{max-width:21ch}
+.bts>div:not(.label){display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,44px);margin-top:40px}
+.bts figure{margin:0}
+.bts figure img{width:100%;height:auto;aspect-ratio:1.32;object-fit:cover}
+.bts figure:first-child img{object-fit:contain;background:#e6e2d9}
+.bts figcaption,.bts .qual{margin-top:16px;font-size:15px;color:var(--sub)}
+.bts .qual{max-width:72ch}
+.bar-est{width:min(100%,34ch);height:7px;background:#58635c;margin:38px 0 21px}
+.bar-est i{height:100%;width:53%;background:var(--signal);display:block;transform-origin:left}
+.compare-chart .measure{grid-template-columns:68px minmax(0,1fr) 66px}
+#mission,#vision,#values,[id^="value-"]{scroll-margin-top:12px}
+#patrol{scroll-margin-top:calc(-1 * var(--header))}
+@media(min-width:761px)and (max-width:1050px){
+ .beliefs,.readouts{gap:30px}.beliefs p{font-size:24px}.principles a{font-size:15px}.numeral{font-size:72px}
+ .purpose-top,.process .intro{grid-template-columns:1.35fr 1fr;gap:44px}
+ .process ol{grid-template-columns:1fr 1fr;gap:32px}.process li:nth-child(2):before{right:0}
+ .action{gap:12px;padding-inline:16px}.pitch .actions{gap:16px}
+}
+@media(max-aspect-ratio:11/10){
+ .hero .pitch h1#welcome{font-size:min(16.4vw,9.2svh,126px);white-space:nowrap;line-height:.96}
+ .hero .pitch h1 span,.hero .pitch h1 em{display:inline}
+ .hero .pitch .kicker{margin-bottom:18px}
+ .pitch p{margin-top:14px;width:auto;max-width:min(43ch,96%)}.pitch .actions{margin-top:18px;gap:21px}
+ .pitch .action{gap:12px;padding-inline:17px}
+ .pitch .cta{gap:8px}
+ .sun-wash{background:radial-gradient(ellipse at 93% 78%,#ffac5d64,transparent 38%)}
+ .light-trace{mask-image:radial-gradient(ellipse 42% 26% at 50% 66%,black 32%,transparent 88%)}
+}
+@media(max-width:760px){
+ .purpose .section{padding-block:52px 45px}
+ .purpose-top,.model-intro,.process .intro,.incident .frame,.outreach{display:block}
+ .purpose-top>div+div{margin-top:26px}.purpose-top .meta{font-size:12px}
+ .purpose-top p{max-width:44ch}.purpose-top h2,.purpose-top h2:lang(zh-Hans){max-width:none}
+ .purpose-top h2{font-size:clamp(38px,10.2vw,59px)}.purpose-top h2:lang(zh-Hans){font-size:clamp(25px,6.7vw,46px)}
+ .beliefs,.readouts{grid-template-columns:1fr;gap:24px}
+ .beliefs{margin-top:27px}.beliefs article{padding-top:13px}
+ .beliefs p{font-size:clamp(23px,6.3vw,32px)}.beliefs p:lang(zh-Hans){font-size:clamp(18px,4.8vw,25px);line-height:1.54}
+ .statement{margin-bottom:3px}.principles{display:flex;flex-wrap:wrap;gap:0 14px}
+ .principles a{font-size:15px;padding-block:5px}.principles a:lang(zh-Hans){font-size:16px}
+ .readouts a{display:grid;grid-template-columns:clamp(92px,27vw,128px) minmax(0,1fr);gap:7px 16px;align-items:start}
+ .numeral{grid-row:1/3;font-size:clamp(41px,10.7vw,58px);align-items:baseline}
+ .readouts p{margin:0;font-size:14px;max-width:44ch}
+ .numeral small:first-child{margin-right:3px}.readouts h3{gap:7px;font-size:17px}
+ .readouts .icon{width:16px}.value{margin-top:32px}
+ .process ol{display:block}.process li{padding-left:46px;padding-bottom:24px}
+ .process .index{position:absolute;left:0;top:-1px}
+ .process li:before{left:9px;top:33px;bottom:8px;width:1px;height:auto;right:auto}
+ .process li:last-child:before{display:none}.process h3{margin:0}
+ .process .intro p,.incident p,.model-intro p{margin-top:16px}
+ .incident .frame{padding-top:29px}.outreach>div+div{margin-top:22px}
+ .bts>div:not(.label){grid-template-columns:repeat(2,1fr);gap:20px 12px}
+ .bts figure:first-child{grid-column:1/-1}.bts figure:first-child img{max-height:380px}
+ .bts figcaption{margin-top:10px;font-size:14px}
+ .compare-chart .measure{grid-template-columns:58px minmax(0,1fr) 49px;gap:10px}
+ .hero .footbar{bottom:max(env(safe-area-inset-bottom),10px)}
+ .scene-nav{gap:6px}.scene-nav>span{width:32px}
+}
+@media(max-width:378px){.pitch .actions{gap:11px}.pitch .action{padding-inline:13px;gap:7px}.pitch .cta .icon{display:none}
+ .hero .pitch .kicker{margin-bottom:13px}.hero .pitch h1#welcome{font-size:15.9vw}.scene-nav>span{width:23px}}
+@media(max-height:695px)and (max-aspect-ratio:11/10){.pitch p{margin-top:10px}.pitch .actions{margin-top:12px}}
+@media(max-height:590px)and (min-aspect-ratio:11/10){
+ .hero .pitch h1#welcome{font-size:min(9.35vw,14.68svh);line-height:.82}
+ .hero .pitch .kicker{margin-bottom:15px}.pitch p{margin-top:12px}.pitch .actions{margin-top:12px;gap:12px}
+ .pitch .action{gap:6px}.pitch .cta .icon{display:none}.hero .footbar{bottom:3px}
+}
+@media(min-width:761px)and (max-height:820px)and (min-aspect-ratio:11/10){
+ .hero .pitch h1#welcome{font-size:min(10.4vw,16.2svh)}
+ .hero .pitch .kicker{margin-bottom:27px}.pitch p{margin-top:22px}
+}
+
+
+/* The opening gleam follows the real lens position in each crop. */
+.iris{position:absolute;opacity:0;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle at 43% 40%,#ffe4af8a 0%,#ffa76724 22%,transparent 50%)}
+.iris i,.iris b,.iris:before,.iris:after{position:absolute;display:block;content:"";border-radius:50%;inset:0}
+.iris i{border:1px solid #ffd3a9a1}
+.iris b{inset:-18%;border:1px dashed #ffc294b5}
+.iris:before{inset:33%;background:radial-gradient(#fff,#ffd79540 40%,transparent 67%)}
+.iris:after{inset:48.5% -65%;background:linear-gradient(90deg,transparent,#ffd6b167 40%,#fff8dc,#ffd6b167 60%,transparent);transform:rotate(-6deg)}
+.hero.inspecting .iris{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .iris.registered{animation:optic .2s 1.18s linear forwards,optic-out 1.7s 1.4s ease-out forwards}
+ .iris.registered i{animation:focus-ring 1.2s 1.08s var(--out) both}
+ .iris.registered b{animation:focus-ring 1.5s .85s var(--out) both}
+ @keyframes optic{from{opacity:0}to{opacity:.92}}
+ @keyframes optic-out{0%{opacity:.92}50%{opacity:.4}100%{opacity:0}}
+ @keyframes focus-ring{from{transform:rotate(-32deg) scale(2.45)}to{transform:none}}
+}
+html:not(.menu) #header.solid.paper{background:#f9f8f3f5;color:var(--ink);box-shadow:0 1px 0 #1e241f24}
+html:not(.menu) #header.paper .switch:hover{color:var(--rust)}
+html:not(.menu) #header.paper :focus-visible{outline-color:var(--rust)}
+.map-still,.map-plane.print-map .contour{display:none}
+.map-plane.print-map .map-still{display:block;width:88%;max-height:76%;object-fit:contain}
+@media(print){.cinema,.tools,.inspector button,.inspector .help{display:none}}
+
+
+/* Motion study. No scroll snapping, no wheel interception. */
+.cinema,.studio,.close-kit{--film:#0f1413;--film-text:#dde0d9;--film-rule:#52605c;--film-key:#ffb28a;background:var(--film);position:relative}
+.cinema{height:620svh;isolation:isolate;overflow:visible}
+.theater{height:100svh;position:sticky;top:0;overflow:hidden}
+.film-layout{height:100%;padding:calc(var(--header) + clamp(14px,3svh,45px)) 0 max(14px,4.8svh);display:grid;grid-template-rows:40px minmax(0,1fr) auto}
+.film-top,.play-row,.model-intro,.tools,.model-index summary{z-index:1}
+.film-top,.play-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.film-top button,.shuttle button,[data-cine=play]{display:flex;align-items:center;gap:11px;font:500 14px/1.3 var(--body);min-height:44px}
+.film-top button .icon{width:16px;height:16px}
+.film-top button:hover,.shuttle button:hover{color:var(--film-key)}
+.cinema :focus-visible,.studio :focus-visible,.readouts :focus-visible,.close-kit :focus-visible{outline-color:#ffdea8}
+.film-body{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,2vw,45px);align-items:stretch;min-height:0}
+.captions{position:relative;z-index:2;min-height:0}
+.scene-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:absolute;inset:0;will-change:opacity,transform}
+.scene-copy[inert]{opacity:0;pointer-events:none}
+.scene-copy .meta{color:var(--film-key);display:flex;gap:20px;align-items:center;margin-bottom:clamp(15px,3.75svh,48px)}
+.scene-copy .meta span{font-family:var(--mono);letter-spacing:.04em}
+.scene-copy h3{font:400 clamp(42px,min(5.22vw,8.9svh),91px)/.99 var(--serif);letter-spacing:-.048em;max-width:13.9ch;text-wrap:balance}
+.scene-copy h3:lang(zh-Hans){font-size:clamp(36px,min(4.1vw,7.9svh),68px);line-height:1.27;letter-spacing:-.012em}
+.scene-copy p{max-width:min(39ch,100%);color:var(--film-text);margin-top:clamp(16px,3.4svh,39px);font-size:clamp(15px,1.29vw,20px);line-height:1.53}
+.scene-copy p:lang(zh-Hans){line-height:1.75}
+.scene-copy .cta{margin-top:clamp(9px,2.5svh,32px);color:var(--film-key)}
+.film-visual{position:relative;width:100%;height:100%;min-height:0;align-self:center}
+.film-visual figcaption{position:absolute;bottom:1.7%;right:0;color:#ced4cb;letter-spacing:.07em;font-size:11px}
+.render-plane,.map-plane,.review-plane{position:absolute;width:100%;max-height:100%;height:auto;aspect-ratio:6/5;inset:0;margin:auto}
+.render-plane,.map-plane{container-type:size;display:grid;place-items:center}
+.render-plane>img,.render-plane>canvas,.map-plane canvas{display:block;grid-area:1/1;width:auto;height:100%;max-width:100%;object-fit:contain;max-height:100%;min-height:0;min-width:0}
+.render-plane>canvas{position:relative;opacity:0}
+.render-plane.show>canvas{opacity:1}
+.render-plane.show>img{visibility:hidden}
+.map-plane,.review-plane{opacity:0;pointer-events:none}
+.map-plane .meta{position:absolute;left:7%;bottom:8%;color:#f2c097;font-size:11px}
+.lens-pin{position:absolute;width:13%;aspect-ratio:1;border:1px solid #ffb67c;border-radius:50%;opacity:0;transform:translate(-50%,-50%)}
+.lens-pin i{position:absolute;inset:-10%;border:1px solid #f6ad6a80;border-radius:50%}
+.lens-pin:after,.lens-pin:before{content:"";width:1px;height:14%;position:absolute;bottom:93%;left:50%;background:var(--film-key)}
+.lens-pin:after{top:93%}
+.review-plane{width:min(94%,61svh);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:visible}
+.review-image{position:relative;min-height:0;max-height:90%;aspect-ratio:450/350;width:auto;max-width:100%;height:82%;flex:0 0 auto;isolation:isolate}
+.review-image img{width:100%;height:100%;object-fit:cover}
+.field-focus{position:absolute;width:21%;aspect-ratio:1;left:62.2%;top:50.3%;transform:translate(-50%,-50%);border:2px solid #ffcf85;outline:1px solid #49271255;box-shadow:0 0 0 160vh rgba(0,0,0,.12);clip-path:polygon(0 0,30% 0,30% 10%,70% 10%,70% 0,100% 0,100% 30%,90% 30%,90% 70%,100% 70%,100% 100%,70% 100%,70% 90%,30% 90%,30% 100%,0 100%,0 70%,10% 70%,10% 30%,0 30%)}
+.review-fields{position:absolute;bottom:8%;width:min(100%,48svh);display:grid;margin:0;padding:0;background:var(--film)}
+.review-fields>div{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--film-rule);padding:8px 0;font-size:clamp(13px,1.1vw,17px)}
+.review-fields>div:first-child{border-top:1px solid var(--film-rule)}
+.review-fields dt{color:var(--film-text)}
+.review-fields dd{margin:0;color:var(--film-key)}
+.film-controls{z-index:2;position:relative}
+.play-row{gap:clamp(16px,3.5vw,74px)}
+[data-cine=play]{color:#fff;min-width:82px}
+[data-cine=play] svg{background:var(--signal);border-radius:50%;fill:#1d211e;width:36px;height:36px;padding:10px;transition:background .3s,transform .3s}
+[data-cine=play]:hover svg{transform:scale(1.06);background:var(--film-key)}
+.shots,.shuttle{display:flex;align-items:center}
+.shots{flex:1;gap:10px;justify-content:space-between}
+.shots button{display:flex;gap:8px;min-height:44px;align-items:center;font-size:14px;color:#c7d0c6;transition:color .3s}
+.shots button span:first-child{font:500 11px/1.3 var(--mono)}
+.shots button:is([aria-pressed=true],:hover){color:var(--film-key)}
+.shuttle button{width:40px;justify-content:center}
+.shuttle button:first-child svg{transform:rotate(180deg)}
+.shuttle button:disabled{opacity:.35;cursor:default}
+.timebar{--played:0%;display:block;cursor:pointer;width:100%;height:27px;margin:4px 0 0;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,var(--signal) var(--played),#586861 var(--played)) left center/100% 2px no-repeat}
+.timebar::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#ffb78e;box-shadow:0 0 0 5px #ffb78e1a}
+.timebar::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#ffb78e}
+.cinema.simple{height:auto}.cinema.simple .theater{min-height:760px;position:relative}
+.model-intro{margin-bottom:36px}.model-intro p,.model-index p{color:var(--film-text)}
+.model-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(36px,6vw,110px)}
+.inspector{min-width:0;border:1px solid #3f4843;background:var(--film);color:#fbf8f1;padding:0 22px 18px;position:relative;display:flex;flex-direction:column}
+.viewport{position:relative;isolation:isolate;flex:1;display:grid;place-items:center;aspect-ratio:6/5;min-height:0;width:100%}
+.viewport canvas,.viewport img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.viewport canvas{cursor:grab;touch-action:pan-y;outline-offset:-1px}
+.viewport canvas.pan{cursor:move}
+.viewport canvas:active{cursor:grabbing}
+.model-badge{z-index:1;align-self:start;justify-self:start;padding-block:24px;pointer-events:none;color:#ced7cb;font-size:11px}
+[data-rig=full]{position:absolute;top:11px;right:-7px;display:grid;place-items:center;width:44px;height:44px}
+.inspector .help{font-size:13px;line-height:1.5;color:#ced8d1;max-width:none;margin-top:13px}
+.tools{border-top:1px solid #3e4944;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tools>div{display:flex;align-items:center}
+.tools button{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;font-size:14px;padding:0 8px}
+.tools button[aria-pressed=true]{color:var(--film-key);box-shadow:0 1px currentColor}
+.tools button:hover,[data-rig=full]:hover{color:var(--film-key)}
+.tools [data-rig=explode]{background:var(--signal);border-radius:25px;color:#111a15;padding-inline:15px;font-weight:600}
+.tools [data-rig=explode]:hover{background:var(--film-key);color:#111a15}
+.inspector.is-full{position:fixed;inset:0;z-index:200;margin:0;width:100%;height:100dvh;background:var(--film);padding:clamp(8px,2vh,32px) max(6vw,20px) max(env(safe-area-inset-bottom),16px)}
+.inspector.is-full .viewport{aspect-ratio:auto}
+.inspector.is-full canvas,.inspector.is-full canvas.pan{touch-action:none}
+html.showing-model,html.showing-model body{overflow:hidden}
+.showing-model #header{visibility:hidden}
+.model-index>h3{font-size:clamp(22px,2vw,31px);margin-bottom:24px}
+.model-index details{border-top:1px solid #4a5750}
+.model-index details:last-of-type{border-bottom:1px solid #4a5750}
+.model-index summary{display:flex;align-items:center;list-style:none;gap:20px;font-size:clamp(17px,1.34vw,21px);padding-block:20px}
+.model-index summary::-webkit-details-marker{display:none}
+.model-index summary .index,.model-index details[open] summary,.model-index summary:hover,.model-index summary .icon{color:var(--film-key)}
+.model-index summary .icon{margin-left:auto;transition:transform .4s var(--out)}
+.model-index details[open] .icon{transform:rotate(45deg)}
+.model-index details p{font-size:16px;line-height:1.64;padding-bottom:25px}
+.model-index .cta{margin-top:25px}
+@media(max-width:1050px){
+ .shots button{font-size:12px;gap:4px}.play-row{gap:20px}
+ .model-grid{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:32px}
+ .model-index summary{gap:13px}
+ .shuttle button{width:34px}
+}
+@media(max-width:940px){.shots button span:last-child{display:none}.shots button span:first-child{font-size:13px}.shots button{justify-content:center;min-width:30px}}
+@media(max-width:860px),(max-aspect-ratio:10/11){
+ .model-grid{grid-template-columns:1fr;gap:42px}.model-index summary{font-size:18px}
+ .model-intro{grid-template-columns:1fr;gap:18px}
+ .film-layout{padding:calc(var(--header) + 12px) 0 max(12px,2svh);grid-template-rows:38px minmax(0,1fr) auto}
+ .film-body{display:flex;flex-direction:column-reverse;gap:12px}
+ .film-visual{flex:1;height:auto;min-height:0}
+ .captions{height:clamp(213px,28svh,290px)}
+ .scene-copy{display:flex;justify-content:center}
+ .scene-copy h3{font-size:clamp(33px,min(8.6vw,5.45svh),56px);line-height:1.02;max-width:100%;text-wrap:pretty}
+ .scene-copy h3:lang(zh-Hans){font-size:clamp(29px,min(7.7vw,5.2svh),51px);line-height:1.21}
+ .scene-copy p,.scene-copy p:lang(zh-Hans){font-size:clamp(14px,1.87svh,18px);line-height:1.49;margin-top:10px;max-width:50ch}
+ .scene-copy p:lang(zh-Hans){line-height:1.63}
+ .scene-copy .meta{font-size:11px;gap:12px;margin-bottom:10px}
+ .scene-copy .cta{margin-top:5px;min-height:35px;font-size:13px}
+ .film-visual figcaption{font-size:10px;right:0;bottom:0}
+ .review-fields{width:min(100%,40svh);bottom:5%}.review-fields>div{font-size:13px;padding:4px 0}
+ .map-plane .meta{font-size:10px;left:0;bottom:0}
+}
+@media(max-width:560px){
+ .play-row{gap:14px}[data-cine=play]{min-width:0}[data-cine=play] span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .shots{gap:0}.shots button{min-width:25px}.shots button span:first-child{font-size:12px}
+ [data-cine=play] svg{width:32px;height:32px;padding:8px}.shuttle button{width:30px}.shuttle .icon{width:19px}
+ .inspector{padding:0 14px 14px}.tools button{font-size:13px;min-width:32px;padding:0 6px;min-height:38px}
+ .tools button .icon{width:19px;height:19px}
+ .tools [data-rig=explode]{width:100%;margin-top:6px}.inspector .help{font-size:13px}
+ .model-badge{font-size:10px;letter-spacing:.02em;padding-block:15px}
+ [data-rig=full]{top:0}
+ .film-top button{font-size:13px}
+ .timebar{margin:0}.cinema{height:555svh}
+}
+@media(max-width:370px){
+ .play-row{gap:6px}.shots button{min-width:23px}.shuttle button{width:27px}
+ .scene-copy h3,.scene-copy h3:lang(zh-Hans){font-size:28px}
+}
+@media(max-height:725px)and (max-aspect-ratio:11/10){
+ .film-layout{padding-top:calc(var(--header) + 4px);padding-bottom:8px}
+ .film-body{gap:4px}
+ .captions{height:198px}.scene-copy p{font-size:14px}.scene-copy .meta{margin-bottom:7px}
+ .scene-copy h3{font-size:29px}.scene-copy h3:lang(zh-Hans){font-size:27px}
+ .scene-copy .cta{margin-top:0}.film-visual figcaption{font-size:9px}
+ .review-fields>div{font-size:12px;padding:2px 0}.review-fields{bottom:6%;width:min(100%,36svh)}
+ .review-image{height:69%}
+}
+@media(max-height:615px)and (min-aspect-ratio:11/10){
+ .cinema{height:auto}.theater,.cinema.simple .theater{min-height:440px;height:100svh;position:relative}
+ .film-layout{padding:calc(var(--header) + 6px) 0 6px;grid-template-rows:32px minmax(0,1fr) auto}
+ .film-body{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.18fr)}
+ .film-visual,.captions{height:100%}
+ .scene-copy .meta{margin-bottom:8px}.scene-copy h3,.scene-copy h3:lang(zh-Hans){font-size:clamp(22px,5.6svh,33px)}
+ .scene-copy p,.scene-copy p:lang(zh-Hans){margin-top:8px;font-size:13px;line-height:1.4}.scene-copy .cta{margin-top:5px;min-height:32px;font-size:12px}
+ .timebar{height:17px;margin:0}.film-visual figcaption{font-size:9px}
+ .review-fields>div{font-size:11px;padding:3px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinema,.cinema.simple{height:auto}
+ .cinema .theater{height:max(100svh,700px);position:relative}
+ .light-trace,.sun-wash{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .observe.seen :is(.beliefs article,.readouts a,.value article,.process li,.bts figure,.row,.model-index details){animation:unfold .93s cubic-bezier(.16,1,.3,1) backwards}
+ .observe.seen :is(article,a,li,figure,details):nth-child(2){animation-delay:.085s}
+ .observe.seen :is(article,a,li,figure,details):nth-child(3){animation-delay:.17s}
+ .observe.seen :is(article,a,li,figure,details):nth-child(n+4){animation-delay:.245s}
+ .observe.seen .bar-est i,.observe.seen.process li:before{animation:scale-rule 1.2s .12s var(--out) backwards}
+ @keyframes unfold{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes scale-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* Split the six chapters into equipment and operation. */
+.film-phases{display:flex;align-items:center;gap:clamp(12px,2vw,36px)}
+.film-phases button{color:#b4bdb5;position:relative;gap:10px;transition:color .25s}
+.film-phases button span{font:500 11px/1.15 var(--mono);letter-spacing:.035em}
+.film-phases button:before{content:"";width:7px;height:7px;background:transparent;border-radius:100%;border:1px solid;box-sizing:border-box}
+.film-phases button[aria-pressed=true]{color:var(--film-key)}
+.film-phases button[aria-pressed=true]:before{background:var(--signal);border-color:var(--signal)}
+.scene-copy .meta em{font-style:normal;padding-left:14px;color:#e6e5db;border-left:1px solid #747e73}
+.film-visual figcaption{font-size:clamp(11px,.91vw,13px);color:#dbe0d7}
+.review-image{overflow:hidden}
+.review-image img{display:block;transform-origin:62.2% 50.3%}
+.shots [data-shot="3"]{position:relative}
+.shots [data-shot="3"]:before{content:"";position:absolute;right:calc(100% + 1.32vw);height:15px;width:1px;background:var(--film-rule)}
+@media(max-width:1050px){
+ .shots [data-shot="3"]:before{display:none}
+ .film-visual figcaption{letter-spacing:.02em;font-size:11px}
+}
+@media(max-width:640px){
+ .film-top{gap:6px}.film-phases{gap:15px}.film-phases button{gap:6px}
+ .film-phases button span{font-size:10px;letter-spacing:0}
+ .scene-copy .meta{letter-spacing:.07em}.scene-copy .meta em{padding-left:10px}
+ .film-visual figcaption{font-size:10px;max-width:100%}
+}
+@media(max-width:485px){
+ .film-phases{gap:12px}.film-phases button{font-size:12px}.film-top>button{white-space:nowrap;gap:6px}
+ .film-phases button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:360px),(max-height:520px){
+ .scene-copy .meta{gap:8px;letter-spacing:.035em}
+ .scene-copy .meta em{padding-left:8px}
+ .film-visual figcaption{font-size:9px;letter-spacing:0}
+}
+
 </style>
-<noscript><style>.hero{height:var(--screen)}.pitch .actions,.breakdown,.footbar,.burger,.desktop,.switch,.switch+*,.nav-actions,.seg,.locate,.hotspot,.sim-top,footer nav,.footer-end{display:none!important}.part-info[hidden]{display:block!important}</style></noscript>
+<noscript><style>.cinema,.tools,.model-badge,.inspector button,.help{display:none!important}.purpose .beliefs *{opacity:1!important;transform:none!important}.hero{height:var(--screen)}.pitch .actions,.breakdown,.footbar,.burger,.desktop,.switch,.switch+*,.nav-actions,.seg,.locate,.hotspot,.sim-top,footer nav,.footer-end{display:none!important}.part-info[hidden]{display:block!important}</style></noscript>
 </head>
 <body>
 <header id="header"><a class="skip" href="#main">Skip to content</a><div class="bar frame"><a class="brand" href="#/" aria-label="Ember Scout · Home"><svg class="mark" viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12V3h10m14 0h10v9m0 14v9H26m-14 0H2v-9"/><path d="M19 7v4m0 16v4M7 19h4m16 0h4" stroke-width="1.5"/><circle cx="19" cy="19" r="4.4" fill="var(--signal)" stroke="none"/></svg><span>Ember <b>Scout</b></span></a>
-    <nav class="desktop" aria-label="Main navigation"><a class="" href="#/" aria-current="page">Home</a><div class="navgroup"><button class="drop " data-do="dropdown" data-panel="tech" aria-controls="panel-tech" aria-expanded="false">Our Technology<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div id="panel-tech" class="dropdown" hidden><a class="" href="#/payload">The Payload</a><a class="" href="#/sensing">Sensors</a><a class="" href="#/route-planning">Route Planning</a><a class="" href="#/experiments">Field Tests</a></div></div><div class="navgroup"><button class="drop " data-do="dropdown" data-panel="about" aria-controls="panel-about" aria-expanded="false">About Us<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div id="panel-about" class="dropdown" hidden><a class="" href="#/mission">Mission & Vision</a><a class="" href="#/team">Our Team</a><a class="" href="#/campus-use">Who It’s For</a></div></div><a class="" href="#/contact">Contact Us</a></nav>
+    <nav class="desktop" aria-label="Main navigation"><a class="" href="#/" aria-current="page">Home</a><div class="navgroup"><button class="drop " data-do="dropdown" data-panel="tech" aria-controls="panel-tech" aria-expanded="false">Our Technology<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div id="panel-tech" class="dropdown" hidden><a class="" href="#/payload">The Payload</a><a class="" href="#/sensing">Sensors</a><a class="" href="#/module">Mount & Connections</a><a class="" href="#/route-planning">Route Planning</a><a class="" href="#/experiments">Field Tests</a></div></div><div class="navgroup"><button class="drop " data-do="dropdown" data-panel="about" aria-controls="panel-about" aria-expanded="false">About Us<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div id="panel-about" class="dropdown" hidden><a class="" href="#/team">Our Team</a><a class="" href="#/mission">Mission, Vision & Values</a><a class="" href="#/campus-use">Who It’s For</a></div></div><a class="" href="#/contact">Contact Us</a></nav>
     <div class="nav-actions"><button class="switch" data-do="language" aria-label="Switch to Simplified Chinese" lang="zh-Hans"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg><span>中文</span></button><button class="burger" data-do="menu" aria-expanded="false" aria-controls="tray" aria-label="Menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div>
     <nav id="tray" hidden aria-label="Main navigation"><div class="frame"><a class="big-link" href="#/" aria-current="page">Home</a>
-      <div class="moblinks"><span class="meta">Our Technology</span><a class="" href="#/payload">The Payload</a><a class="" href="#/sensing">Sensors</a><a class="" href="#/route-planning">Route Planning</a><a class="" href="#/experiments">Field Tests</a></div><div class="moblinks"><span class="meta">About Us</span><a class="" href="#/mission">Mission & Vision</a><a class="" href="#/team">Our Team</a><a class="" href="#/campus-use">Who It’s For</a></div><div class="moblinks"><span class="meta">Resources</span><a class="" href="#/research-notes">Research Notes</a><a class="" href="#/questions">Questions</a><a class="" href="#/responsibility">Flight Safety</a></div>
+      <div class="moblinks"><span class="meta">Our Technology</span><a class="" href="#/payload">The Payload</a><a class="" href="#/sensing">Sensors</a><a class="" href="#/module">Mount & Connections</a><a class="" href="#/route-planning">Route Planning</a><a class="" href="#/experiments">Field Tests</a></div><div class="moblinks"><span class="meta">About Us</span><a class="" href="#/team">Our Team</a><a class="" href="#/mission">Mission, Vision & Values</a><a class="" href="#/campus-use">Who It’s For</a></div><div class="moblinks"><span class="meta">Resources</span><a class="" href="#/research-notes">Research Notes</a><a class="" href="#/questions">Questions</a><a class="" href="#/responsibility">Flight Safety</a></div>
       <a class="big-link" href="#/contact">Contact Us</a><button class="switch" data-do="language" aria-label="Switch to Simplified Chinese" lang="zh-Hans"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg><span>中文</span></button></div></nav></header>
 <main id="main" tabindex="-1"><section class="hero" id="opening" aria-labelledby="welcome"><div class="scene">
-      <div class="stage"><picture class="sky"><source media="(max-aspect-ratio: 11/10)" srcset="assets/hero-mobile.webp" width="1122" height="1402"><img src="assets/hero-wide.webp" width="1913" height="822" alt="A concept illustration shows the camera, thermal array and onboard computer mounted beneath a drone at sunset." fetchpriority="high"></picture><div class="shade"></div><div class="sight" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div class="stage"><picture class="sky"><source media="(max-aspect-ratio: 11/10)" srcset="assets/hero-mobile.webp" width="1122" height="1402"><img src="assets/hero-wide.webp" width="1913" height="822" alt="A concept illustration shows the camera, thermal array and onboard computer mounted beneath a drone at sunset." fetchpriority="high"></picture><div class="shade"></div><div class="sun-wash" aria-hidden="true"></div><div class="light-trace" aria-hidden="true"></div><div class="iris" aria-hidden="true"><i></i><b></b></div><div class="sight" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
       <div class="frame scene-content">
         <div class="pitch">
           <div class="meta kicker"><i class="live-mark"></i><span>Wildfire monitoring</span><span class="concept-label">Concept image</span></div>
-          <h1 id="welcome"><span>Turn existing</span> <span>drones into</span> <em>wildfire lookouts.</em></h1>
-          <p>We’re building a sensor kit for compatible drones already used by schools, neighborhoods and parks.</p>
-          <div class="actions"><button class="action" data-do="stage" data-i="1">Explore the kit<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button><a class="cta light" href="#/experiments/compare"><span>See the tests</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          <h1 id="welcome" lang="en"><span>Ember</span> <em>Scout</em></h1>
+          <p>We’re developing a wildfire patrol kit for drones already used by schools, neighborhoods and parks.</p>
+          <div class="actions"><button class="action" data-do="film-link">Explore a patrol<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button><button class="cta light" data-do="purpose">Our mission<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
         </div>
-        <div class="breakdown" inert aria-hidden="true"><div class="meta kicker"><i class="live-mark"></i><span>Inside the mount</span><span class="concept-label">Concept image</span></div>
-        <h2>One kit, three parts to explore.</h2><div class="component-list" role="group" aria-label="Choose a component"><button data-do="part" data-i="1" aria-pressed="true"><b>01</b>RGB camera<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button data-do="part" data-i="2" aria-pressed="false"><b>02</b>Thermal array<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button data-do="part" data-i="3" aria-pressed="false"><b>03</b>Onboard computer<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+        <div class="breakdown" inert aria-hidden="true"><div class="meta kicker"><i class="live-mark"></i><span>Under the aircraft</span><span class="concept-label">Concept image</span></div>
+        <h2>Inside the sensor kit.</h2><div class="component-list" role="group" aria-label="Choose a component"><button data-do="part" data-i="1" aria-pressed="true"><b>01</b>RGB camera<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button data-do="part" data-i="2" aria-pressed="false"><b>02</b>Thermal array<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button data-do="part" data-i="3" aria-pressed="false"><b>03</b>Onboard computer<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
         <p class="mini-desc" aria-live="polite">The camera takes color photos. In our tests, a model searched each frame for a red tarp.</p><a class="cta light" href="#/payload/explore"><span>See the prototype</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
       </div>
       <div class="footbar frame"><div role="group" aria-label="Opening views" class="scene-nav">
-        <button data-do="stage" data-i="0" aria-label="Overview" aria-pressed="true">01</button><span><i></i></span><button data-do="stage" data-i="1" aria-label="Components" aria-pressed="false">02</button></div>
-        <button class="scroll-note" data-do="advance"><i></i><span>Explore</span></button>
+        <button data-do="stage" data-i="0" aria-label="Opening image" aria-pressed="true">Intro</button><span><i></i></span><button data-do="stage" data-i="1" aria-label="Inspect the components" aria-pressed="false">Inspect</button></div>
+        <button class="scroll-note" data-do="advance"><i></i><span>Mission & vision</span></button>
         <a class="concept" href="#/research-notes/credits">About this image <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      </div></div></section><section class="section frame duo gap" id="gap"><div class="prose"><div class="label"><span>01</span><i></i>The local gap</div><h2>Who sees around the bend?</h2><p>A camera at the school gate can watch the trailhead all day. A bend behind a ridge can still be out of sight.</p><p>Satellites show a much wider area. We want a trained pilot to be able to check that one bend on a routine patrol, using a compatible drone already on hand.</p><a class="cta " href="#/campus-use"><span>Who could use it</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><figure class="terrain ">
+      </div></div></section><section class="purpose" id="purpose" aria-labelledby="purpose-title"><div class="frame section">
+      <div class="purpose-top"><div><div class="label"><i></i>Our purpose</div><h2 id="purpose-title">Mission, Vision & Values</h2></div>
+       <div><h3 class="meta">Our task</h3><p>Help a trained pilot check the ground beyond a ridge, where a fixed camera can’t see.</p></div></div>
+      <div class="beliefs"><article><a href="#/mission/mission" class="statement"><h3>Our mission</h3><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><p>Turn existing drones into wildfire lookouts.</p></article><article><a href="#/mission/vision" class="statement"><h3>Our vision</h3><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><p>A world where existing drones can do more, last longer, and contribute to a more sustainable future.</p></article>
+      <article><a href="#/mission/values" class="statement"><h3>Our values</h3><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <ol class="principles"><li><a href="#/mission/value-1">Sustainable Innovation</a></li><li><a href="#/mission/value-2">Protection Through Prevention</a></li><li><a href="#/mission/value-3">Accessible Technology</a></li><li><a href="#/mission/value-4">Environmental Responsibility</a></li><li><a href="#/mission/value-5">Responsible Innovation</a></li></ol></article></div>
+    </div></section><section class="results-band" id="results"><div class="frame section">
+      <h2 class="sr">What we’ve tested</h2><div class="label"><i></i>Prototype results</div>
+      <div class="readouts"><a href="#/experiments/compare"><span class="numeral"><small>≈</small><span data-counter="53">53</span><small>%</small></span>
+      <h3>Tarp detections <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>A 1 × 1 m red tarp at 40 m altitude and 50 m horizontal distance. Wildfire accuracy is unknown.</p></a><a href="#/route-planning/simulation"><span class="numeral"><span data-counter="25">25</span></span>
+      <h3>Stops kept on the route <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Our largest simulated patrol kept all 25 locations and changed the order of the visits.</p></a><a href="#/route-planning"><span class="numeral"><small>≈</small><span data-counter="71">71</span><small>%</small></span>
+      <h3>Shorter simulated route <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Across 20 trials with 25 stops, the mean fell from about 2,650 m to 780 m. Energy use still needs a flight test.</p></a></div>
+    </div></section><section class="different frame section"><div class="label"><i></i>What makes it different</div><h2>One more use for an existing drone.</h2><div class="value"><article><div class="value-symbol"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12q11-16 22 0-11 16-22 0Z"/><circle cx="12" cy="12" r="3.6"/></svg></div><h3>See past a blind spot.</h3><p>A pilot can choose a second angle for a trail or hillside that a fixed camera misses. The pilot reviews the images.</p></article><article><div class="value-symbol"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6 10 12M17 6 7 18"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg></div><h3>Use a drone on hand.</h3><p>The drone could belong to a school or its service provider. Each model needs its own checks for fit, weight and power.</p></article><article><div class="value-symbol"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></div><h3>Keep equipment in use</h3><p>A removable kit could postpone a replacement. We’ll need to compare service life, repairs and discarded parts to find out.</p></article></div></section><section class="cinema" id="patrol" aria-labelledby="cinema-label">
+      <div class="theater"><div class="film-layout frame">
+       <div class="film-top"><h2 class="sr" id="cinema-label">The kit and a proposed patrol</h2>
+        <div class="film-phases" role="group" aria-labelledby="cinema-label">
+          <button type="button" data-phase="0" aria-pressed="true">The kit<span>01–03</span></button>
+          <button type="button" data-phase="1" aria-pressed="false">Proposed patrol<span>04–06</span></button>
+        </div><button data-cine="skip">Skip tour<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button></div>
+       <div class="film-body"><div class="captions">
+       <article class="scene-copy" data-caption="0" ><div class="meta"><span>01 / 06</span> Aircraft<em>3D concept</em></div>
+         <h3>A drone already on site.</h3><p>A school wants a second view of a trail beyond the ridge. First, the crew would check whether its aircraft can carry the kit.</p>
+         <a class="cta light" href="#/payload/model"><span>Rotate the model</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article><article class="scene-copy" data-caption="1" inert aria-hidden="true"><div class="meta"><span>02 / 06</span> Sensors<em>3D concept</em></div>
+         <h3>Look under the airframe.</h3><p>The color camera would take the picture. The thermal array could add a reading if the target is close enough and both sensors face the same spot.</p>
+         <a class="cta light" href="#/payload/model"><span>Rotate the model</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article><article class="scene-copy" data-caption="2" inert aria-hidden="true"><div class="meta"><span>03 / 06</span> Assembly<em>3D concept</em></div>
+         <h3>Separate the layers.</h3><p>The mount sits above the computer. A lower tray protects the wiring. The proposed bracket holds the two sensors together.</p>
+         <a class="cta light" href="#/payload/model"><span>Rotate the model</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article><article class="scene-copy" data-caption="3" inert aria-hidden="true"><div class="meta"><span>04 / 06</span> Route</div>
+         <h3>Same stops. A new order.</h3><p>A pilot picks the stops. The planner suggests a shorter path for review. The aircraft’s flight controller still manages the flight.</p>
+         <a class="cta light" href="#/route-planning/simulation"><span>See the simulation</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article><article class="scene-copy" data-caption="4" inert aria-hidden="true"><div class="meta"><span>05 / 06</span> Image</div>
+         <h3>A small patch of red.</h3><p>This field photo shows the kind of target we used. We marked the tarp by hand. A model can miss even this bright color.</p>
+         <a class="cta light" href="#/experiments/compare"><span>Compare the field results</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article><article class="scene-copy" data-caption="5" inert aria-hidden="true"><div class="meta"><span>06 / 06</span> Review</div>
+         <h3>The pilot makes the call.</h3><p>The close-up shows the tarp. There’s no paired heat reading, and the drone’s GPS alone can’t locate the target. A person decides what to report.</p>
+         <a class="cta light" href="#/experiments/compare"><span>Compare the field results</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article></div>
+        <figure class="film-visual" role="img" aria-label="The 3D layout differs from the opening image. The kit separates into a mount, computer, tray and two sensors. A route and an enlarged view of the red tarp illustrate the pilot’s review.">
+         <div class="render-plane"><img class="concept-hold" alt="Concept model of an existing drone with a removable sensor module beneath it." loading="lazy" width="1152" height="960" src="patrol-start.webp">
+           <canvas aria-hidden="true" class="assembly-reel" width="1008" height="840"></canvas>
+           <div class="lens-pin" aria-hidden="true"><i></i></div></div>
+         <div class="map-plane"><canvas aria-hidden="true" width="1008" height="840" class="contour"></canvas><img class="map-still" src="assets/routes.webp" alt="The team’s chart compares average distances for original and reordered routes, with five to twenty-five stops and twenty trials per group." width="1800" height="1000" loading="lazy"><span class="meta">25 stops · Illustration</span></div>
+         <div class="review-plane"><div class="review-image"><img width="450" height="350" alt="A small red tarp in an open field, with white frames nearby." src="assets/field-near.webp" loading="lazy">
+          <i class="field-focus" aria-hidden="true"></i></div>
+          <dl class="review-fields"><div><dt>Review example</dt><dd>Red tarp</dd></div><div><dt>Thermal reading</dt><dd>Unavailable</dd></div>
+           <div><dt>Ground position</dt><dd>Unknown</dd></div></dl></div>
+         <figcaption class="meta">Layout differs from the opening image</figcaption>
+        </figure>
+       </div>
+       <div class="film-controls"><div class="play-row"><button data-cine="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5Z"></path></svg><span>Play</span></button>
+        <div role="group" class="shots" aria-label="Select a scene"><button type="button" data-shot="0" aria-pressed="true" aria-label="01 Aircraft"><span>01</span> <span>Aircraft</span></button><button type="button" data-shot="1" aria-pressed="false" aria-label="02 Sensors"><span>02</span> <span>Sensors</span></button><button type="button" data-shot="2" aria-pressed="false" aria-label="03 Assembly"><span>03</span> <span>Assembly</span></button><button type="button" data-shot="3" aria-pressed="false" aria-label="04 Route"><span>04</span> <span>Route</span></button><button type="button" data-shot="4" aria-pressed="false" aria-label="05 Image"><span>05</span> <span>Image</span></button><button type="button" data-shot="5" aria-pressed="false" aria-label="06 Review"><span>06</span> <span>Review</span></button></div>
+        <div class="shuttle"><button data-cine="back" aria-label="Previous scene"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button data-cine="next" aria-label="Next scene"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></div>
+        <input type="range" step="1" min="0" max="1000" value="0" aria-label="Move through the patrol" class="timebar">
+       </div></div></div>
+    </section><section class="process frame section"><div class="intro"><div><div class="label"><i></i>How it works</div><h2>Where the pilot steps in.</h2></div><p>The planner recommends an order. The pilot approves the route, examines the photos and decides whether to report a concern.</p></div>
+       <ol><li><span class="index">01</span><h3>Choose the stops</h3><p>The operator marks the locations to check on a web map. The route planner keeps every stop and reorders the visit.</p></li><li><span class="index">02</span><h3>Screen the images</h3><p>The color camera supplies images. A vision model flags frames that may warrant a closer look from a person.</p></li><li><span class="index">03</span><h3>Add context</h3><p>A review screen would pair the photo with its time, the aircraft’s GPS position and any usable heat reading. Aircraft coordinates alone can’t locate the object on the ground.</p></li><li><span class="index">04</span><h3>Review the evidence</h3><p>The pilot checks the image and any supporting information. A person decides whether to report a concern through established channels.</p></li></ol></section><section class="section frame duo gap" id="gap"><div class="prose"><div class="label"><span>01</span><i></i>The local gap</div><h2>What’s behind the ridge?</h2><p>A fixed camera at a school gate can watch the entrance all day. The ridge still hides the next bend in the trail.</p><p>Compare the two views. The proposed patrol would give a trained pilot a second angle during an authorized inspection.</p><a class="cta " href="#/campus-use"><span>Who could use it</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><figure class="terrain ">
       <div class="map-header"><span class="meta">Illustration</span><div class="seg " role="group" aria-label="Compare viewpoints"><button data-do="gap" data-i="0" aria-pressed="true" type="button">Gate camera</button><button data-do="gap" data-i="1" aria-pressed="false" type="button">Drone view</button></div></div>
       <div class="map"><svg viewBox="0 0 600 350" role="img" aria-label="Two ways to view a hillside trail">
         <defs><pattern id="gr" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#495539" opacity=".11"/></pattern>
@@ -770,18 +1206,19 @@ footer a:hover,footer button:hover{color:var(--pale)}
         <text x="77" y="281" text-anchor="middle">Gate</text><text x="275" y="155" text-anchor="middle">Ridge</text>
         <circle class="ring" cx="484" cy="177" r="15" fill="none" stroke="#a63811" stroke-width="1.5"/><circle cx="484" cy="177" r="6" fill="#b63c1a"/>
         <text x="495" y="211" text-anchor="middle">Trail bend</text></g></svg></div>
-      <figcaption aria-live="polite">The ridge blocks the fixed camera’s view of the bend.</figcaption></figure></section><section class="value frame"><h2 class="sr">What changes</h2><article><div class="value-symbol"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12q11-16 22 0-11 16-22 0Z"/><circle cx="12" cy="12" r="3.6"/></svg></div><h3>See past a blind spot.</h3><p>A pilot can choose a second angle for a trail or hillside that a fixed camera misses. The pilot reviews the images.</p></article><article><div class="value-symbol"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6 10 12M17 6 7 18"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg></div><h3>Use a drone on hand.</h3><p>The drone could belong to a school or its service provider. Each model needs its own checks for fit, weight and power.</p></article><article><div class="value-symbol"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></div><h3>Keep it useful for longer.</h3><p>An upgrade could delay a replacement. We still need to compare equipment lifespans and electronic waste to find out how much it helps.</p></article></section><section class="sheet" id="explore"><div class="frame section bench">
+      <figcaption aria-live="polite">The ridge blocks the fixed camera’s view of the bend.</figcaption></figure></section><div class="incident"><div class="frame"><div><div class="label"><i></i>Why this matters here</div><a class="cta" href="https://www.fire.ca.gov/incidents/2025/1/7/eaton-fire" rel="noopener noreferrer" target="_blank">CAL FIRE incident record <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      <p>In January 2025, the Eaton Fire burned 14,021 acres in Los Angeles County. Our first question for a school near dry brush is much smaller. Which stretch of ground is hidden from view?</p></div></div><section class="sheet" id="explore"><div class="frame section bench">
       <div class="intro"><div class="label"><span>02</span><i></i>On the bench</div><h2>Inside the payload.</h2><p>We connected a color camera and a thermal array to a small computer. Select a component to inspect it.</p></div>
       <figure class="hardware"><div class="photo" role="group" aria-label="Choose a component"><img src="assets/payload.webp" alt="Two sensors connected by a ribbon cable and wires to a Raspberry Pi with twin fans, on a wooden bench." width="800" height="1067" loading="lazy"><button class="hotspot hp1" data-do="part" data-i="1" aria-label="RGB camera Arducam IMX708" aria-pressed="true"><span>1</span></button><button class="hotspot hp2" data-do="part" data-i="2" aria-label="Thermal array MLX90640" aria-pressed="false"><span>2</span></button><button class="hotspot hp3" data-do="part" data-i="3" aria-label="Onboard computer Raspberry Pi 5" aria-pressed="false"><span>3</span></button></div>
       <figcaption class="meta"><span>Prototype photograph</span><span>ES &nbsp; / &nbsp; 2026</span></figcaption></figure>
       <div class="instruments"><div class="part"><button data-do="part" data-i="1" aria-expanded="true" aria-controls="info-1"><span class="index">01</span><span>RGB camera</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
         <div id="info-1" class="part-info" ><span class="meta">Arducam IMX708</span><p>It captures the color images that our YOLOv8 model screens. We tested how often it picked up a red tarp as the view changed.</p></div></div><div class="part"><button data-do="part" data-i="2" aria-expanded="false" aria-controls="info-2"><span class="index">02</span><span>Thermal array</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
         <div id="info-2" class="part-info" hidden><span class="meta">MLX90640</span><p>It measures heat across a small grid. Its low resolution limits what it can pick up at a distance. We plan to show usable readings alongside the photo.</p></div></div><div class="part"><button data-do="part" data-i="3" aria-expanded="false" aria-controls="info-3"><span class="index">03</span><span>Onboard computer</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
-        <div id="info-3" class="part-info" hidden><span class="meta">Raspberry Pi 5</span><p>It connects the two sensors. We’re working on running the model in flight and bringing the image, location and heat readings into one review screen.</p></div></div>
-        <a class="cta " href="#/payload"><span>See how it fits together</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></section><section class="obs"><div class="frame section duo"><div class="prose"><div class="label"><span>03</span><i></i>Field experiment</div><h2>The tarp was in every photo.</h2>
-    <p>Our model found it in just 8 of 15. The 1 × 1 m tarp was 50 m away horizontally, with the camera 40 m above the ground.</p><div class="fifteen" aria-hidden="true"><i class="found" style="--i:1"></i><i class="found" style="--i:2"></i><i class="found" style="--i:3"></i><i class="found" style="--i:4"></i><i class="found" style="--i:5"></i><i class="found" style="--i:6"></i><i class="found" style="--i:7"></i><i class="found" style="--i:8"></i><i class="" style="--i:9"></i><i class="" style="--i:10"></i><i class="" style="--i:11"></i><i class="" style="--i:12"></i><i class="" style="--i:13"></i><i class="" style="--i:14"></i><i class="" style="--i:15"></i></div>
-    <div class="big-data"><strong>8 <i>/</i> 15</strong><span>≈ 53% &nbsp; of photos</span></div>
-    <p class="qual">We used red fabric as a safe target. Its detection rate cannot predict how well a model will recognize wildfires.</p><a class="cta light" href="#/experiments/compare"><span>Compare all test conditions</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        <div id="info-3" class="part-info" hidden><span class="meta">Raspberry Pi 5</span><p>The Pi connects to both sensors. We have streamed color video to a web interface. Running the model on the Pi throughout a flight is still in development.</p></div></div>
+        <a class="cta " href="#/payload"><span>See how it fits together</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></section><section class="obs"><div class="frame section duo"><div class="prose"><div class="label"><span>03</span><i></i>Field experiment</div><h2>Can you find the tarp?</h2>
+    <p>At 40 m above the ground and 50 m away horizontally, the model flagged the 1 × 1 m tarp in just over half the photos. The team’s report describes 15 images per condition.</p><div class="bar-est" aria-hidden="true"><i></i></div>
+    <div class="big-data"><strong>≈ 53%</strong><span>of images flagged</span></div>
+    <p class="qual">Red fabric let us test visibility safely. The result cannot predict wildfire detection accuracy or verify a thermal response.</p><a class="cta light" href="#/experiments/compare"><span>Compare all test conditions</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     <figure class="viewfinder"><div class="meta vf-head"><span>Field photograph</span><span class="image-no">01 / 03</span></div>
       <div class="field-image"><div class="field-frame"><img src="assets/field-near.webp" width="450" height="350" alt="A small red tarp in an open field, with white frames nearby." loading="lazy">
     <span class="hit" aria-hidden="true" style="left:62.2%;top:50.3%" hidden></span></div></div><div class="field-switch"><div class="seg " role="group" aria-label="Select field photograph"><button data-do="photo" data-i="0" aria-pressed="true" type="button">View A</button><button data-do="photo" data-i="1" aria-pressed="false" type="button">View B</button><button data-do="photo" data-i="2" aria-pressed="false" type="button">View C</button></div>
@@ -800,12 +1237,10 @@ footer a:hover,footer button:hover{color:var(--pale)}
     <polyline class="trace" points="32,70 71,46 133,58 196,35 238,77 289,59 358,28 392,84 444,55 502,94 474,169 516,243 463,299 408,271 375,160 344,218 293,154 264,253 218,296 170,260 207,158 142,133 84,174 52,242 106,299" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.1" pathLength="1"/>
     <circle cx="32" cy="70" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="71" cy="46" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="133" cy="58" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="196" cy="35" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="238" cy="77" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="289" cy="59" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="358" cy="28" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="392" cy="84" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="444" cy="55" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="502" cy="94" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="474" cy="169" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="516" cy="243" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="463" cy="299" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="408" cy="271" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="375" cy="160" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="344" cy="218" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="293" cy="154" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="264" cy="253" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="218" cy="296" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="170" cy="260" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="207" cy="158" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="142" cy="133" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="84" cy="174" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="52" cy="242" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/><circle cx="106" cy="299" r="4.5" stroke="#242d2a" stroke-width="2" fill="#fff7e9"/>
     <circle cx="32" cy="70" r="10" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></div><div class="meta sim-source">Illustrative route · 25 stops</div>
-     <figcaption>Example only. The mean distances come from the team’s trials, not this drawing.</figcaption></figure></section><section class="outlook"><div class="frame section"><div><div class="label"><i></i>Our vision</div><h2>A world where every drone can do more, last longer, and contribute to a more sustainable future.</h2></div>
-     <div class="actions"><a class="cta light" href="#/mission"><span>Mission & Vision</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="cta light" href="#/contact"><span>Contact Us</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-     <svg viewBox="0 0 1240 400" aria-hidden="true" preserveAspectRatio="none"><path d="M-90 136c312 -13 316 164 646 151s351 -100 764 -64" stroke="currentColor" stroke-opacity="0.134" stroke-width=".7" fill="none"/><path d="M-90 144c312 -13 316 164 646 151s351 -108 764 -64" stroke="currentColor" stroke-opacity="0.138" stroke-width=".7" fill="none"/><path d="M-90 152c312 -13 316 164 646 151s351 -116 764 -64" stroke="currentColor" stroke-opacity="0.14200000000000002" stroke-width=".7" fill="none"/><path d="M-90 160c312 -13 316 164 646 151s351 -124 764 -64" stroke="currentColor" stroke-opacity="0.14600000000000002" stroke-width=".7" fill="none"/><path d="M-90 168c312 -13 316 164 646 151s351 -132 764 -64" stroke="currentColor" stroke-opacity="0.15" stroke-width=".7" fill="none"/><path d="M-90 176c312 -13 316 164 646 151s351 -140 764 -64" stroke="currentColor" stroke-opacity="0.154" stroke-width=".7" fill="none"/><path d="M-90 184c312 -13 316 164 646 151s351 -148 764 -64" stroke="currentColor" stroke-opacity="0.158" stroke-width=".7" fill="none"/><path d="M-90 192c312 -13 316 164 646 151s351 -156 764 -64" stroke="currentColor" stroke-opacity="0.162" stroke-width=".7" fill="none"/><path d="M-90 200c312 -13 316 164 646 151s351 -164 764 -64" stroke="currentColor" stroke-opacity="0.166" stroke-width=".7" fill="none"/><path d="M-90 208c312 -13 316 164 646 151s351 -172 764 -64" stroke="currentColor" stroke-opacity="0.17" stroke-width=".7" fill="none"/><path d="M-90 216c312 -13 316 164 646 151s351 -180 764 -64" stroke="currentColor" stroke-opacity="0.174" stroke-width=".7" fill="none"/><path d="M-90 224c312 -13 316 164 646 151s351 -188 764 -64" stroke="currentColor" stroke-opacity="0.178" stroke-width=".7" fill="none"/><path d="M-90 232c312 -13 316 164 646 151s351 -196 764 -64" stroke="currentColor" stroke-opacity="0.182" stroke-width=".7" fill="none"/><path d="M-90 240c312 -13 316 164 646 151s351 -204 764 -64" stroke="currentColor" stroke-opacity="0.186" stroke-width=".7" fill="none"/><path d="M-90 248c312 -13 316 164 646 151s351 -212 764 -64" stroke="currentColor" stroke-opacity="0.19" stroke-width=".7" fill="none"/><path d="M-90 256c312 -13 316 164 646 151s351 -220 764 -64" stroke="currentColor" stroke-opacity="0.194" stroke-width=".7" fill="none"/><path d="M-90 264c312 -13 316 164 646 151s351 -228 764 -64" stroke="currentColor" stroke-opacity="0.198" stroke-width=".7" fill="none"/><path d="M-90 272c312 -13 316 164 646 151s351 -236 764 -64" stroke="currentColor" stroke-opacity="0.202" stroke-width=".7" fill="none"/><path d="M-90 280c312 -13 316 164 646 151s351 -244 764 -64" stroke="currentColor" stroke-opacity="0.20600000000000002" stroke-width=".7" fill="none"/><path d="M-90 288c312 -13 316 164 646 151s351 -252 764 -64" stroke="currentColor" stroke-opacity="0.21000000000000002" stroke-width=".7" fill="none"/><path d="M-90 296c312 -13 316 164 646 151s351 -260 764 -64" stroke="currentColor" stroke-opacity="0.21400000000000002" stroke-width=".7" fill="none"/><path d="M-90 304c312 -13 316 164 646 151s351 -268 764 -64" stroke="currentColor" stroke-opacity="0.218" stroke-width=".7" fill="none"/><path d="M-90 312c312 -13 316 164 646 151s351 -276 764 -64" stroke="currentColor" stroke-opacity="0.222" stroke-width=".7" fill="none"/><path d="M-90 320c312 -13 316 164 646 151s351 -284 764 -64" stroke="currentColor" stroke-opacity="0.226" stroke-width=".7" fill="none"/><path d="M-90 328c312 -13 316 164 646 151s351 -292 764 -64" stroke="currentColor" stroke-opacity="0.23" stroke-width=".7" fill="none"/><path d="M-90 336c312 -13 316 164 646 151s351 -300 764 -64" stroke="currentColor" stroke-opacity="0.234" stroke-width=".7" fill="none"/><path d="M-90 344c312 -13 316 164 646 151s351 -308 764 -64" stroke="currentColor" stroke-opacity="0.238" stroke-width=".7" fill="none"/><path d="M-90 352c312 -13 316 164 646 151s351 -316 764 -64" stroke="currentColor" stroke-opacity="0.242" stroke-width=".7" fill="none"/><path d="M-90 360c312 -13 316 164 646 151s351 -324 764 -64" stroke="currentColor" stroke-opacity="0.246" stroke-width=".7" fill="none"/><path d="M-90 368c312 -13 316 164 646 151s351 -332 764 -64" stroke="currentColor" stroke-opacity="0.25" stroke-width=".7" fill="none"/><path d="M-90 376c312 -13 316 164 646 151s351 -340 764 -64" stroke="currentColor" stroke-opacity="0.254" stroke-width=".7" fill="none"/><path d="M-90 384c312 -13 316 164 646 151s351 -348 764 -64" stroke="currentColor" stroke-opacity="0.258" stroke-width=".7" fill="none"/></svg>
-    </div></section><aside class="caution"><div class="frame"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 1.8 21h20.4zM12 9v5M12 17v.5"/></svg><strong>Never fly near or over a wildfire.</strong><a class="cta " href="#/responsibility"><span>Flight Safety</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></aside></main>
-<footer id="footer"><div class="frame"><div class="footer-core"><div class="footer-brand"><a class="brand" href="#/" aria-label="Ember Scout · Home"><svg class="mark" viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12V3h10m14 0h10v9m0 14v9H26m-14 0H2v-9"/><path d="M19 7v4m0 16v4M7 19h4m16 0h4" stroke-width="1.5"/><circle cx="19" cy="19" r="4.4" fill="var(--signal)" stroke="none"/></svg><span>Ember <b>Scout</b></span></a><p>For supervised, preventive research only. Never fly near or over a wildfire.</p></div>
-      <nav aria-label="Our Technology"><span class="meta">Our Technology</span><a class="" href="#/payload">The Payload</a><a class="" href="#/sensing">Sensors</a><a class="" href="#/route-planning">Route Planning</a><a class="" href="#/experiments">Field Tests</a></nav><nav aria-label="About Us"><span class="meta">About Us</span><a class="" href="#/mission">Mission & Vision</a><a class="" href="#/team">Our Team</a><a class="" href="#/campus-use">Who It’s For</a><a class="" href="#/contact">Contact Us</a></nav><nav aria-label="Resources"><span class="meta">Resources</span><a class="" href="#/research-notes">Research Notes</a><a class="" href="#/questions">Questions</a><a class="" href="#/responsibility">Flight Safety</a></nav>
+     <figcaption>Example only. The mean distances come from the team’s trials, not this drawing.</figcaption></figure></section><section class="close-kit"><div class="frame section duo"><div><div class="label"><i></i>The Ember Scout kit</div><h2>Give a familiar drone a new view.</h2><p>Explore the cameras, mounting concept and onboard computer behind the proposed upgrade.</p><div class="actions"><a class="cta light" href="#/payload/model"><span>Explore in 3D</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="cta light" href="#/team"><span>Meet the team</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+      <figure><img src="patrol-open.webp" width="1152" height="960" alt="Exploded view showing the mount, computer, wire tray and RGB and thermal boards." loading="lazy"><figcaption class="meta">Assembly concept</figcaption></figure></div></section><aside class="caution"><div class="frame"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 1.8 21h20.4zM12 9v5M12 17v.5"/></svg><strong>Never fly near or over a wildfire.</strong><a class="cta " href="#/responsibility"><span>Flight Safety</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></aside></main>
+<footer id="footer"><div class="frame"><div class="footer-core"><div class="footer-brand"><a class="brand" href="#/" aria-label="Ember Scout · Home"><svg class="mark" viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12V3h10m14 0h10v9m0 14v9H26m-14 0H2v-9"/><path d="M19 7v4m0 16v4M7 19h4m16 0h4" stroke-width="1.5"/><circle cx="19" cy="19" r="4.4" fill="var(--signal)" stroke="none"/></svg><span>Ember <b>Scout</b></span></a><p class="foot-mission">Turn existing drones into wildfire lookouts.</p><p>For supervised, preventive research only. Never fly near or over a wildfire.</p></div>
+      <nav aria-label="Our Technology"><span class="meta">Our Technology</span><a class="" href="#/payload">The Payload</a><a class="" href="#/sensing">Sensors</a><a class="" href="#/module">Mount & Connections</a><a class="" href="#/route-planning">Route Planning</a><a class="" href="#/experiments">Field Tests</a></nav><nav aria-label="About Us"><span class="meta">About Us</span><a class="" href="#/team">Our Team</a><a class="" href="#/mission">Mission, Vision & Values</a><a class="" href="#/campus-use">Who It’s For</a><a class="" href="#/contact">Contact Us</a></nav><nav aria-label="Resources"><span class="meta">Resources</span><a class="" href="#/research-notes">Research Notes</a><a class="" href="#/questions">Questions</a><a class="" href="#/responsibility">Flight Safety</a></nav>
     </div><div class="footer-end"><span>© 2026 Ember Scout</span><a href="#/research-notes/sources">Sources & site credits</a>
     <button data-do="top">Back to top<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button></div></div></footer>
 <script type="application/json" id="i18n-en">{
@@ -823,7 +1258,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "sensing": "Sensors",
  "routes": "Route Planning",
  "experiments": "Field Tests",
- "mission": "Mission & Vision",
+ "mission": "Mission, Vision & Values",
  "team": "Our Team",
  "campus": "Who It’s For",
  "responsibility": "Flight Safety",
@@ -837,28 +1272,27 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "footer.credit": "Sources & site credits",
  "hero.alt": "A concept illustration shows the camera, thermal array and onboard computer mounted beneath a drone at sunset.",
  "hero.tag": "Wildfire monitoring",
- "hero.h1": "Turn existing",
- "hero.h2": "drones into",
- "hero.h3": "wildfire lookouts.",
- "hero.text": "We’re building a sensor kit for compatible drones already used by schools, neighborhoods and parks.",
- "hero.explore": "Explore the kit",
+ "hero.h1": "Ember",
+ "hero.h2": "Scout",
+ "hero.text": "We’re developing a wildfire patrol kit for drones already used by schools, neighborhoods and parks.",
+ "hero.explore": "Explore a patrol",
  "hero.results": "See the tests",
- "hero.open": "Explore",
+ "hero.open": "Mission & vision",
  "hero.concept": "Concept image",
  "hero.credit": "About this image",
  "hero.inspect": "See the prototype",
- "hero.inspectLabel": "Inside the mount",
- "hero.step": "One kit, three parts to explore.",
+ "hero.inspectLabel": "Under the aircraft",
+ "hero.step": "Inside the sensor kit.",
  "hero.detail": "Select a marker to see what each part does.",
  "hero.previous": "Return to overview",
  "hero.details": "See how it fits together",
  "hero.nav": "Opening views",
- "hero.overview": "Overview",
- "hero.components": "Components",
+ "hero.overview": "Opening image",
+ "hero.components": "Inspect the components",
  "gap.label": "The local gap",
- "gap.title": "Who sees around the bend?",
- "gap.text": "A camera at the school gate can watch the trailhead all day. A bend behind a ridge can still be out of sight.",
- "gap.text2": "Satellites show a much wider area. We want a trained pilot to be able to check that one bend on a routine patrol, using a compatible drone already on hand.",
+ "gap.title": "What’s behind the ridge?",
+ "gap.text": "A fixed camera at a school gate can watch the entrance all day. The ridge still hides the next bend in the trail.",
+ "gap.text2": "Compare the two views. The proposed patrol would give a trained pilot a second angle during an authorized inspection.",
  "gap.more": "Who could use it",
  "gap.name": "Two ways to view a hillside trail",
  "gap.fixed": "Gate camera",
@@ -871,14 +1305,14 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "gap.ftext": "The ridge blocks the fixed camera’s view of the bend.",
  "gap.atext": "A second viewpoint could reveal the hidden stretch.",
  "gap.hint": "Compare viewpoints",
- "value.label": "What changes",
- "value.title": "A new job for the same drone.",
+ "value.label": "What makes it different",
+ "value.title": "One more use for an existing drone.",
  "value.1": "See past a blind spot.",
  "value.1b": "A pilot can choose a second angle for a trail or hillside that a fixed camera misses. The pilot reviews the images.",
  "value.2": "Use a drone on hand.",
  "value.2b": "The drone could belong to a school or its service provider. Each model needs its own checks for fit, weight and power.",
- "value.3": "Keep it useful for longer.",
- "value.3b": "An upgrade could delay a replacement. We still need to compare equipment lifespans and electronic waste to find out how much it helps.",
+ "value.3": "Keep equipment in use",
+ "value.3b": "A removable kit could postpone a replacement. We’ll need to compare service life, repairs and discarded parts to find out.",
  "kit.label": "On the bench",
  "kit.title": "Inside the payload.",
  "kit.caption": "Prototype photograph",
@@ -889,7 +1323,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "kit.1": "RGB camera",
  "kit.1mini": "The camera takes color photos. In our tests, a model searched each frame for a red tarp.",
  "kit.2mini": "The thermal array measures heat. Small, distant heat sources are hard to distinguish on its grid.",
- "kit.3mini": "It links both sensors. We’re testing how to pair a photo with its location and heat reading.",
+ "kit.3mini": "The computer connects both sensors. Live screening on board is a next step.",
  "kit.1s": "Arducam IMX708",
  "kit.1b": "It captures the color images that our YOLOv8 model screens. We tested how often it picked up a red tarp as the view changed.",
  "kit.2": "Thermal array",
@@ -897,11 +1331,11 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "kit.2b": "It measures heat across a small grid. Its low resolution limits what it can pick up at a distance. We plan to show usable readings alongside the photo.",
  "kit.3": "Onboard computer",
  "kit.3s": "Raspberry Pi 5",
- "kit.3b": "It connects the two sensors. We’re working on running the model in flight and bringing the image, location and heat readings into one review screen.",
- "payload.lead": "A removable sensor kit for selected drones. The flight controller stays with the aircraft, and the kit handles sensing and image processing.",
+ "kit.3b": "The Pi connects to both sensors. We have streamed color video to a web interface. Running the model on the Pi throughout a flight is still in development.",
+ "payload.lead": "A removable kit would pair a color camera with a thermal array on a compatible drone. The aircraft keeps its own flight controller. No specific aircraft has passed integration tests yet.",
  "mount.label": "From bench to aircraft",
  "mount.title": "What has to fit?",
- "mount.body": "A protective enclosure, power regulation and wiring complete the design. Each aircraft needs a separate check for mounting, weight, power and camera clearance before supervised tests.",
+ "mount.body": "The proposed case would hold the wiring and regulated power supply. Each airframe needs checks for load, clearance, power and a supported data link. No host model has been validated.",
  "mount.caption": "AI-generated mounting concept based on the prototype. Flight integration is still in development.",
  "workflow.label": "Proposed workflow",
  "workflow.title": "From a pin on a map to a pilot’s decision.",
@@ -910,13 +1344,13 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "workflow.2": "Screen the images",
  "workflow.2b": "The color camera supplies images. A vision model flags frames that may warrant a closer look from a person.",
  "workflow.3": "Add context",
- "workflow.3b": "The planned review screen pairs the flagged image with its GPS location and any usable close-range heat reading. We still need to test this in flight.",
+ "workflow.3b": "A review screen would pair the photo with its time, the aircraft’s GPS position and any usable heat reading. Aircraft coordinates alone can’t locate the object on the ground.",
  "workflow.4": "Review the evidence",
- "workflow.4b": "The operator reviews the information and decides whether to report a concern through existing procedures.",
+ "workflow.4b": "The pilot checks the image and any supporting information. A person decides whether to report a concern through established channels.",
  "test.label": "Field experiment",
- "test.title": "The tarp was in every photo.",
- "test.text": "Our model found it in just 8 of 15. The 1 × 1 m tarp was 50 m away horizontally, with the camera 40 m above the ground.",
- "test.limit": "We used red fabric as a safe target. Its detection rate cannot predict how well a model will recognize wildfires.",
+ "test.title": "Can you find the tarp?",
+ "test.text": "At 40 m above the ground and 50 m away horizontally, the model flagged the 1 × 1 m tarp in just over half the photos. The team’s report describes 15 images per condition.",
+ "test.limit": "Red fabric let us test visibility safely. The result cannot predict wildfire detection accuracy or verify a thermal response.",
  "test.more": "Compare all test conditions",
  "test.spot": "Find the tarp",
  "test.hide": "Hide marker",
@@ -929,12 +1363,12 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "test.a": "View A",
  "test.b": "View B",
  "test.c": "View C",
- "test.n": "of photos",
+ "test.n": "of images flagged",
  "test.h": "Altitude",
  "test.d": "Horizontal distance",
  "test.size": "Tarp size",
  "test.approx": "approx.",
- "test.method": "Each setting has 15 photos per size. We counted an image when the model’s confidence reached 0.35. Counts are reconstructed from the team’s rounded chart values.",
+ "test.method": "The study reports 15 photos per size and setting. A detection required a confidence score of 0.35 or higher. Percentages are approximate readings from the original charts.",
  "test.graphTitle": "What changes with the view?",
  "test.graphIntro": "Change one variable at a time. Compare all three tarp sizes at each measured setting.",
  "test.altMode": "Vary altitude",
@@ -951,7 +1385,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "sense.rgb": "What we tested",
  "sense.rgbText": "The IMX708 supplies color images. Our YOLOv8 model can flag a red target, but its appearance alone cannot tell a pilot what caused it.",
  "sense.heat": "What we’re testing next",
- "sense.heatText": "The MLX90640 can add close-range temperature information. We still need to test whether it helps distinguish hot objects from glare, red surfaces and other look-alikes.",
+ "sense.heatText": "The MLX90640 measures a 32 × 24 grid. A distant object may occupy too little of that grid. We need to align both sensors and check whether nearby heat readings help a pilot interpret an image.",
  "sense.limit": "The combined alert is still in development. No sensor reading here confirms a fire.",
  "route.label": "Route simulation",
  "route.title": "Same stops. Shorter route.",
@@ -994,15 +1428,15 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "mvv.v": "Our vision",
  "mvv.values": "Our values",
  "mvv.m1": "Turn existing drones into wildfire lookouts.",
- "mvv.v1": "A world where every drone can do more, last longer, and contribute to a more sustainable future.",
- "mvv.1": "Innovation",
- "mvv.1b": "Bring the patrol plan, camera image and available heat readings into one view that a pilot can assess.",
- "mvv.2": "Accessibility",
- "mvv.2b": "Design for organizations that use a drone service as well as those with their own aircraft.",
- "mvv.3": "Sustainability",
- "mvv.3b": "Compare an upgrade with replacing the aircraft. Track service life, parts used and retired equipment before claiming any environmental savings.",
- "mvv.4": "Resourcefulness",
- "mvv.4b": "Use simple, repeatable tests. A red tarp lets us study visibility without lighting a fire.",
+ "mvv.v1": "A world where existing drones can do more, last longer, and contribute to a more sustainable future.",
+ "mvv.1": "Sustainable Innovation",
+ "mvv.1b": "Start with the aircraft a team already flies. Check whether adding a removable kit can give it a useful second job.",
+ "mvv.2": "Protection Through Prevention",
+ "mvv.2b": "Plan routine inspections with local crews. Keep drones away from active wildfires so emergency aircraft can work safely.",
+ "mvv.3": "Accessible Technology",
+ "mvv.3b": "A school may use a drone service only a few times a year. Make the plan and the review screen clear to the people who will use them.",
+ "mvv.4": "Environmental Responsibility",
+ "mvv.4b": "Count the parts an upgrade adds, the purchases it avoids and the years a drone stays in service. We have yet to measure any reduction in electronic waste.",
  "campus.lead": "Our starting point is Southern California. We’re looking at organizations near fire-prone hillsides with access to a compatible drone and a qualified operator.",
  "campus.title": "One hillside, three different needs.",
  "campus.1": "Schools",
@@ -1012,26 +1446,26 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "campus.3": "Parks and open land",
  "campus.3b": "Land managers could mark several trail junctions for a routine check. A trained pilot would review the images and decide what needs to be reported.",
  "campus.pilot": "What a pilot study would ask",
- "campus.body": "Can staff trace a flagged image back to a place on the patrol map? How long does review take? We want to learn from demonstrations and supervised trials before exploring wider use with drone service providers.",
+ "campus.body": "Could a pilot find the place shown in a flagged photo, and how long would a review take? We would start with demonstrations and supervised trials, then evaluate installation, training and optional site reports with local drone services.",
  "campus.note": "These are proposed uses. No deployment or partnership is implied.",
  "research.lead": "Our outdoor photographs and route simulations answer two different questions. Here is what we counted and what we still need to learn.",
  "research.caption": "Sources & methods",
  "research.1": "Seeing a target",
- "research.1b": "We varied altitude at a fixed 50 m horizontal distance, then varied horizontal distance at a fixed 30 m altitude. Each size and position had 15 photographs. Detection rate is the share flagged at a model confidence of at least 0.35.",
+ "research.1b": "One chart fixes horizontal distance at 50 m. The other fixes altitude at 30 m. They share one setting. The report describes 15 images per size and setting and a 0.35 confidence threshold. The archived photos lack a frame-by-frame match to the chart, so we report approximate percentages.",
  "research.2": "Comparing the same points",
  "research.2b": "We divided the difference in average distance by the input-order average. At 25 stops, (2,650 − 780) ÷ 2,650 gives approximately 71%. These are rounded values from the simulation.",
  "research.3": "Original work",
  "research.3b": "The student team conducted the experiments. The photographs, hardware description and plots come from its 2026 LACSEF report, poster and slides, “Autonomous Wildfire Detection Using a Modular RGB–Thermal Drone Payload.”",
  "research.4": "Website credits",
- "research.4b": "The opening illustration was generated with OpenAI using the team’s prototype photo. Claude Duet helped design the original site. OpenAI Codex developed and tested this edition and prepared both language versions. Claude reviewed the English page layouts. The trail and route drawings are explanatory illustrations.",
+ "research.4b": "OpenAI generated the opening image from the team’s prototype photo. The 3D concept, terrain and routes illustrate the design. The students supplied the bench and outdoor photos. Claude Duet assisted with the original site. OpenAI Codex developed the bilingual pages, models and interactions. Claude reviewed the English design.",
  "research.fonts": "Font licenses",
  "roadmap": "Where the work stands",
  "plan.1": "Component tests",
- "plan.1b": "We built a sensor prototype, a web interface and a route planner. We photographed red tarps outdoors and compared routes in simulation.",
+ "plan.1b": "We built a bench prototype and sent color video to a web page. We also tested red tarps outdoors and compared routes in separate simulations.",
  "plan.2": "Integration and validation",
- "plan.2b": "We plan to test live onboard processing with fire and non-fire images. Supervised flights will measure false alerts per hour, missed detections, alert delay, pilot workload and energy use.",
+ "plan.2b": "Next we’ll test live processing, align the two sensors and compare fire and non-fire images. Supervised flights would measure false alerts per hour, missed detections, alert delay, route completion, pilot workload and energy use.",
  "plan.3": "Proposed pilot studies",
- "plan.3b": "If the integrated system proves reliable, we’ll invite local teams to evaluate installation, training and reporting on selected aircraft.",
+ "plan.3b": "If the system proves reliable, we’ll invite local schools, communities and land managers to evaluate installation, training and reporting with a compatible aircraft.",
  "safety.main": "Never fly near or over a wildfire.",
  "safety.sub": "A drone can force firefighting aircraft to stay on the ground, even when no temporary flight restriction has been issued.",
  "safety.more": "Read the FAA guidance",
@@ -1040,7 +1474,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "safety.body": "Ember Scout is a research prototype for authorized, supervised checks by qualified operators. It cannot replace official warnings or professional responders. Do not send a drone to investigate smoke or fire.",
  "questions.lead": "What operators and local teams may want to know before discussing a pilot study.",
  "faq.1": "Do we need to buy another drone?",
- "faq.1b": "The idea is to use an aircraft you already operate or access through a service provider. Mounting, weight and power still need to be checked for each model.",
+ "faq.1b": "We want to work with aircraft organizations already use, including those supplied by drone services. No aircraft model has completed our checks for mounting, weight, power and data connections.",
  "faq.2": "Does Ember Scout detect real wildfires?",
  "faq.2b": "We haven’t established that. We tested visibility with red tarps. We still need labeled smoke, flame and non-fire images to measure misses and false alarms.",
  "faq.3": "Does the thermal array confirm a fire?",
@@ -1052,7 +1486,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "faq.6": "Can this replace a fixed camera or satellite?",
  "faq.6b": "No. The proposed patrol provides another viewing angle at a chosen time. It depends on weather, battery capacity and an authorized pilot, so it cannot watch continuously.",
  "faq.7": "Can we order a kit now?",
- "faq.7b": "The prototype is still in development. Our next step is integration and supervised testing before a field pilot with prospective users.",
+ "faq.7b": "We’re still testing the prototype. The proposed service would combine the kit, installation and training, with optional updates, reports and storage for each site. We’re assessing demand and total cost with potential users.",
  "faq.8": "Can I report a fire here?",
  "faq.8b": "No. The site is for research information only. Contact local emergency services through official channels and keep drones away from wildfires.",
  "faq.9": "Could an upgrade reduce electronic waste?",
@@ -1088,7 +1522,152 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "inquiry.check": "Draft only · No submission",
  "next": "Explore next",
  "more": "Learn more",
- "fullChart": "Open full-size chart"
+ "fullChart": "Open full-size chart",
+ "hero.purpose": "Our mission",
+ "hero.showParts": "Inspect",
+ "hero.welcome": "Intro",
+ "mvv.task": "Our task",
+ "mvv.taskBody": "Help a trained pilot check the ground beyond a ridge, where a fixed camera can’t see.",
+ "mvv.label": "Our purpose",
+ "mvv.5": "Responsible Innovation",
+ "mvv.5b": "Show the operator what the camera saw, which readings are missing and where the evidence ends. A person decides whether to report a concern.",
+ "mvv.details": "How these values guide our work",
+ "mvv.goals": "How we measure progress",
+ "mvv.related": "Related UN goals",
+ "mvv.g1": "Keep useful equipment in service",
+ "mvv.g1b": "UN target 12.5 concerns waste prevention and reuse. For a future trial we would compare the added hardware with what the site would otherwise purchase.",
+ "mvv.g2": "Make uncertainty visible",
+ "mvv.g2b": "UN target 13.3 includes education and early warning. We want operators to recognize what a flagged image can tell them and when evidence is missing.",
+ "mvv.source": "Read the UN target",
+ "metrics.title": "What we’ve tested",
+ "metrics.kicker": "Prototype results",
+ "metrics.1": "Tarp detections",
+ "metrics.1b": "A 1 × 1 m red tarp at 40 m altitude and 50 m horizontal distance. Wildfire accuracy is unknown.",
+ "metrics.2": "Stops kept on the route",
+ "metrics.2b": "Our largest simulated patrol kept all 25 locations and changed the order of the visits.",
+ "metrics.3": "Shorter simulated route",
+ "metrics.3b": "Across 20 trials with 25 stops, the mean fell from about 2,650 m to 780 m. Energy use still needs a flight test.",
+ "metrics.more": "Explore the data",
+ "gap.issue": "Why this matters here",
+ "gap.context": "In January 2025, the Eaton Fire burned 14,021 acres in Los Angeles County. Our first question for a school near dry brush is much smaller. Which stretch of ground is hidden from view?",
+ "gap.source": "CAL FIRE incident record",
+ "test.shared": "Both charts include the same view at 30 m altitude and 50 m horizontal distance.",
+ "test.series": "The reported rate for a 1 m tarp was about 53%.",
+ "module": "Mount & Connections",
+ "module.lead": "A bench setup has room for loose wires. A drone needs a secure mount, a clear view and a dependable way to supply power and flight data.",
+ "module.title": "Four layers, one removable kit.",
+ "module.caption": "Assembly concept",
+ "module.1": "Aircraft mount",
+ "module.1b": "The top plate would fit a specific airframe. Four isolators are intended to keep vibration away from the sensors. We need to measure image stability in flight.",
+ "module.2": "Computer and cooling",
+ "module.2b": "The Raspberry Pi 5 connects to both sensor boards. The two fans are visible on the bench prototype. We still need to measure heat and power use during a patrol.",
+ "module.3": "Power and wiring",
+ "module.3b": "The proposed tray would protect the cables and hold a regulated power supply. The pilot would need a tested data connection to the aircraft’s flight controller.",
+ "module.4": "Shared sensor bracket",
+ "module.4b": "The bracket would let a crew set both viewing angles together. Our next test asks whether a heat reading and a camera image describe the same patch of ground.",
+ "module.fit": "Which drones can carry it?",
+ "module.fitBody": "No model is confirmed. Start with clearance, payload capacity, power and a supported data port. Then check whether the added weight changes flight time and image quality under supervision.",
+ "module.estimate": "An early estimate put the module at about 120 × 85 × 55 mm and 210 g without a separate battery. We still have to measure the revised frame, cable and mount together.",
+ "module.more": "Explore the mounting concept",
+ "features.label": "Key features",
+ "features.title": "From the aircraft to the operator.",
+ "features.1": "Look in two ways",
+ "features.1b": "A color camera supplies the picture. A coarse thermal grid could add context at close range.",
+ "features.2": "Attach to a suitable aircraft",
+ "features.2b": "The proposed bracket keeps the two sensors together. Its connection to the host needs testing.",
+ "features.3": "Reorder the route",
+ "features.3b": "A branch-and-bound planner keeps every selected stop while looking for a shorter route.",
+ "features.4": "Flag images for review",
+ "features.4b": "The YOLOv8 study used red fabric. The pilot would decide which flagged images deserve attention.",
+ "film.name": "One patrol",
+ "film.label": "The kit and a proposed patrol",
+ "film.kit": "The kit",
+ "film.run": "Proposed patrol",
+ "film.layouts": "Layout differs from the opening image",
+ "film.detail": "Field photo · Enlarged detail",
+ "film.play": "Play",
+ "film.pause": "Pause",
+ "film.restart": "Replay",
+ "film.next": "Next scene",
+ "film.back": "Previous scene",
+ "film.skip": "Skip tour",
+ "film.seek": "Move through the patrol",
+ "film.showroom": "3D concept",
+ "film.map": "Illustrative terrain",
+ "film.field": "Field photo · Marked by hand",
+ "film.to3d": "Rotate the model",
+ "film.toRoute": "See the simulation",
+ "film.toTest": "Compare the field results",
+ "film.1": "A drone already on site.",
+ "film.1b": "A school wants a second view of a trail beyond the ridge. First, the crew would check whether its aircraft can carry the kit.",
+ "film.1s": "Aircraft",
+ "film.2": "Look under the airframe.",
+ "film.2b": "The color camera would take the picture. The thermal array could add a reading if the target is close enough and both sensors face the same spot.",
+ "film.2s": "Sensors",
+ "film.3": "Separate the layers.",
+ "film.3b": "The mount sits above the computer. A lower tray protects the wiring. The proposed bracket holds the two sensors together.",
+ "film.3s": "Assembly",
+ "film.4": "Same stops. A new order.",
+ "film.4b": "A pilot picks the stops. The planner suggests a shorter path for review. The aircraft’s flight controller still manages the flight.",
+ "film.4s": "Route",
+ "film.5": "A small patch of red.",
+ "film.5b": "This field photo shows the kind of target we used. We marked the tarp by hand. A model can miss even this bright color.",
+ "film.5s": "Image",
+ "film.6": "The pilot makes the call.",
+ "film.6b": "The close-up shows the tarp. There’s no paired heat reading, and the drone’s GPS alone can’t locate the target. A person decides what to report.",
+ "film.6s": "Review",
+ "film.tap": "Select a scene",
+ "film.tarp": "Red tarp",
+ "film.heading": "Review example",
+ "film.loc": "Ground position",
+ "film.locStatus": "Unknown",
+ "film.heat": "Thermal reading",
+ "film.unavailable": "Unavailable",
+ "film.trace": "25 stops · Illustration",
+ "film.start": "Start",
+ "film.text": "Read the patrol steps",
+ "film.alt": "The 3D layout differs from the opening image. The kit separates into a mount, computer, tray and two sensors. A route and an enlarged view of the red tarp illustrate the pilot’s review.",
+ "model.title": "Inside Ember Scout.",
+ "model.open": "Explore in 3D",
+ "model.label": "Interactive model",
+ "model.explode": "Separate parts",
+ "model.close": "Reassemble",
+ "model.help": "Drag to rotate. Use the controls to pan, zoom or separate the parts.",
+ "model.rotate": "Rotate",
+ "model.move": "Pan",
+ "model.spin": "Start rotation",
+ "model.stop": "Stop rotation",
+ "model.zoomIn": "Zoom in",
+ "model.zoomOut": "Zoom out",
+ "model.reset": "Reset view",
+ "model.full": "Full screen",
+ "model.exit": "Exit full screen",
+ "model.keys": "When the model has focus, use the arrow keys to rotate or pan, plus and minus to zoom, and Home to reset.",
+ "model.note": "This model follows the bench photo and proposed assembly. Its layout differs from the opening image. Fit and dimensions still need validation.",
+ "model.failed": "A still view is shown on this device. Use the assembly notes below to explore each layer.",
+ "model.viewer": "Rotate the Ember Scout assembly",
+ "model.loading": "Loading model…",
+ "model.layers": "Explore each layer",
+ "model.alta": "Exploded view showing the mount, computer, wire tray and RGB and thermal boards.",
+ "model.altc": "The assembled concept with two sensors facing forward below a mounting plate.",
+ "model.altd": "Concept model of an existing drone with a removable sensor module beneath it.",
+ "process.label": "How it works",
+ "process.title": "Where the pilot steps in.",
+ "process.lead": "The planner recommends an order. The pilot approves the route, examines the photos and decides whether to report a concern.",
+ "close.label": "The Ember Scout kit",
+ "close.title": "Give a familiar drone a new view.",
+ "close.body": "Explore the cameras, mounting concept and onboard computer behind the proposed upgrade.",
+ "team.bts": "Behind the scenes",
+ "team.btitle": "From a workbench to an open field.",
+ "team.b1": "The color camera and thermal array on the bench, with the Pi and its twin fans.",
+ "team.b2": "Red fabric in the field gave us a visible target without lighting a fire.",
+ "team.b3": "From farther away the target occupies a smaller part of the image.",
+ "team.bnote": "These photographs document the setup. The project records do not link individual photos to detection scores.",
+ "contact.where": "Pilot inquiries",
+ "contact.place": "We’re exploring supervised trials with schools, neighborhoods and land managers in Southern California. Inquiries can come from site teams or their drone service providers.",
+ "contact.how": "Use your existing team contact",
+ "contact.howb": "Prepare the message below, then copy or download it and share it through the channel where you met the team. Leave out exact addresses and flight coordinates.",
+ "footer.mission": "Turn existing drones into wildfire lookouts."
 }</script>
 <script type="application/json" id="i18n-zh">{
  "title": "Ember Scout · 为现有无人机加装野火监测载荷",
@@ -1105,7 +1684,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "sensing": "传感器",
  "routes": "航线规划",
  "experiments": "户外实验",
- "mission": "使命与愿景",
+ "mission": "使命、愿景与价值观",
  "team": "团队故事",
  "campus": "应用场景",
  "responsibility": "飞行安全",
@@ -1119,28 +1698,27 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "footer.credit": "资料来源与网站制作",
  "hero.alt": "夕阳下的无人机挂载概念图，机身下方装有相机、热传感器和机载计算机。",
  "hero.tag": "野火监测",
- "hero.h1": "让现有无人机",
- "hero.h2": "成为野火监测的",
- "hero.h3": "空中哨兵。",
- "hero.text": "我们正为学校、社区和公园研发野火巡查套件，可加装在已有的兼容无人机上。",
- "hero.explore": "查看部件",
+ "hero.h1": "Ember",
+ "hero.h2": "Scout",
+ "hero.text": "我们正为学校、社区和公园已有的无人机研发野火巡查套件。",
+ "hero.explore": "了解巡查流程",
  "hero.results": "查看实验",
- "hero.open": "向下探索",
+ "hero.open": "使命与愿景",
  "hero.concept": "挂载概念图",
  "hero.credit": "首图来源",
  "hero.inspect": "查看实物",
- "hero.inspectLabel": "挂载结构",
- "hero.step": "从三个部件看懂这套载荷。",
+ "hero.inspectLabel": "机身下方",
+ "hero.step": "看清三个部件。",
  "hero.detail": "点选标记，查看每个部件的作用。",
  "hero.previous": "回到概览",
  "hero.details": "查看原型结构",
- "hero.nav": "主图视图",
- "hero.overview": "概览",
- "hero.components": "部件",
+ "hero.nav": "切换首图视图",
+ "hero.overview": "首图",
+ "hero.components": "查看部件",
  "gap.label": "监测盲区",
  "gap.title": "谁能看见山坡背后？",
- "gap.text": "校门口的摄像头整天对着步道入口，山脊背后的弯道却可能一直在画面之外。",
- "gap.text2": "卫星能看到更广的区域。我们希望受过训练的飞手在日常巡查时，用手头已有的兼容无人机，补看这一个弯道。",
+ "gap.text": "门口的固定摄像头一整天都能看见入口。再往前，山脊挡住了步道的下一个弯。",
+ "gap.text2": "切换图中的两个视角。我们希望合格飞手在获准的日常巡查中，能从空中补看这一段。",
  "gap.more": "了解适用场景",
  "gap.name": "山间步道的两种视角",
  "gap.fixed": "门口摄像头",
@@ -1153,14 +1731,14 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "gap.ftext": "山脊挡住了门口摄像头看向弯道的视线。",
  "gap.atext": "换一个俯瞰角度，有机会看到原先被遮住的路段。",
  "gap.hint": "对比视角",
- "value.label": "设计思路",
- "value.title": "给原来的无人机，多一项任务。",
+ "value.label": "设计特点",
+ "value.title": "给现有的无人机多一项任务。",
  "value.1": "补看监测盲区",
  "value.1b": "在固定摄像头看不到的步道或山坡，飞手可换个角度查看，再由人复核影像。",
  "value.2": "用好已有设备",
  "value.2b": "无人机可以由学校自备，也可以由服务商提供。每种机型都要单独检查安装空间、载重和供电。",
- "value.3": "让设备多用几年",
- "value.3b": "加装套件可能让设备晚些换新。能否延长使用寿命、减少电子废弃物，还需要和购置新机的方案做对比。",
+ "value.3": "延长设备的使用时间",
+ "value.3b": "可拆卸的套件有可能让换新推迟。要知道是否有用，还得比较设备寿命、维修次数和废弃零件。",
  "kit.label": "原型实拍",
  "kit.title": "载荷里有什么？",
  "kit.caption": "原型实物照片",
@@ -1171,7 +1749,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "kit.1": "可见光相机",
  "kit.1mini": "相机拍下彩色照片。实验中，模型逐张寻找红布。",
  "kit.2mini": "阵列在近距离测温。目标小、距离远时，热源可能难以分辨。",
- "kit.3mini": "机载计算机连接两种传感器。我们在测试如何把照片和对应的位置、温度一起显示。",
+ "kit.3mini": "这台计算机连接两种传感器。机上实时筛查是下一步的工作。",
  "kit.1s": "Arducam IMX708",
  "kit.1b": "相机采集彩色图像，交给 YOLOv8 模型筛查。我们改变拍摄角度和距离，观察模型还能在多少张照片中找到红布。",
  "kit.2": "热传感器阵列",
@@ -1179,11 +1757,11 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "kit.2b": "它用低分辨率阵列测量温度，较远处的小热源难以分辨。我们计划把有效的热读数和照片一起交给飞手。",
  "kit.3": "机载计算机",
  "kit.3s": "Raspberry Pi 5",
- "kit.3b": "它连接两个传感器。我们正在尝试飞行中的实时识别，并把图像、位置和热读数整合到同一个复核界面。",
- "payload.lead": "这是一套面向部分兼容无人机的可拆卸传感器套件。原机飞控负责飞行，载荷负责感知和图像处理。",
+ "kit.3b": "树莓派连接两个传感器。我们已经把彩色视频传到网页界面，飞行中在树莓派上持续运行模型仍在开发中。",
+ "payload.lead": "我们计划把可见光相机和热传感器装进一套可拆卸设备。飞行仍由原机飞控负责。目前尚无机型完成集成验证。",
  "mount.label": "从实验台到机身",
  "mount.title": "怎样装到无人机上？",
- "mount.body": "设计还包括保护外壳、稳压供电和布线。每一款机型都需要单独核对安装位置、载重、供电和镜头视野，才能进入受监督的测试。",
+ "mount.body": "拟议外壳将容纳布线和稳压供电装置。每种机型都要检查载重、安装空间、供电和数据接口。尚无机型完成适配验证。",
  "mount.caption": "基于实物原型生成的 AI 挂载示意图。飞行集成仍在开发中。",
  "workflow.label": "拟议工作流程",
  "workflow.title": "从地图上的一个点，到飞手的判断。",
@@ -1192,13 +1770,13 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "workflow.2": "筛查图像",
  "workflow.2b": "彩色相机提供图像，视觉模型标出值得人工查看的画面。",
  "workflow.3": "补充信息",
- "workflow.3b": "我们计划在复核界面同时展示标记画面、GPS 位置和可用的近距离热读数。这个流程仍需在飞行中验证。",
+ "workflow.3b": "拟议复核界面会显示照片、拍摄时间、无人机的 GPS 位置和可用的热读数。只知道飞机坐标，还无法确定地面目标的位置。",
  "workflow.4": "人工复核",
- "workflow.4b": "由操作员结合信息判断，是否应按现有流程上报。",
+ "workflow.4b": "飞手查看照片和可用的辅助信息。是否按现有渠道上报，由人决定。",
  "test.label": "户外实验",
- "test.title": "每张照片里都有那块红布。",
- "test.text": "模型只在 15 张照片中找到了 8 张。红布边长 1 米，拍摄高度为 40 米，与目标的水平距离为 50 米。",
- "test.limit": "红布是安全的视觉替代物。这里测的是红布检出率，不能据此推算真实野火的识别准确率。",
+ "test.title": "你能找到那块红布吗？",
+ "test.text": "拍摄高度 40 米、水平距离 50 米时，模型在略多于一半的照片里找到了 1 米见方的红布。团队报告记载每组条件拍摄 15 张。",
+ "test.limit": "红布让我们能安全地研究目标是否可见。这个结果不能用来推算真实野火识别率，也无法验证热传感器的效果。",
  "test.more": "对比全部实验条件",
  "test.spot": "找找红布",
  "test.hide": "隐藏标记",
@@ -1216,7 +1794,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "test.d": "水平距离",
  "test.size": "红布尺寸",
  "test.approx": "约",
- "test.method": "每组条件下，每种尺寸拍摄 15 张。模型置信度达到 0.35 就计为检出。张数由团队图表中的百分比和样本量换算。",
+ "test.method": "研究报告记载，每种尺寸、每组条件各有 15 张照片。置信度达到 0.35 即计为检出。百分比是从原始图表读取的近似值。",
  "test.graphTitle": "改变视角，结果会怎样？",
  "test.graphIntro": "每次只改变一个变量，对比三种尺寸红布在实测条件下的检出率。",
  "test.altMode": "改变高度",
@@ -1233,7 +1811,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "sense.rgb": "已经测试",
  "sense.rgbText": "IMX708 提供彩色图像，YOLOv8 模型可以标出红色目标。单看外观，飞手还无法判断红色从何而来。",
  "sense.heat": "下一步验证",
- "sense.heatText": "MLX90640 可以补充近距离的温度信息。它能否帮助区分热源、反光和红色表面等易混淆情形，还需要进一步实验。",
+ "sense.heatText": "MLX90640 的测温阵列有 32 × 24 个单元。远处的小目标可能只占很少几个单元。还需要对齐两个传感器，检验近距离热读数对飞手判断有多大帮助。",
  "sense.limit": "两种传感器联合提示的功能仍在开发。单凭这里的读数不能确认火情。",
  "route.label": "航线模拟",
  "route.title": "航点相同，路线更短。",
@@ -1276,15 +1854,15 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "mvv.v": "我们的愿景",
  "mvv.values": "我们的价值观",
  "mvv.m1": "让现有无人机成为野火监测的空中哨兵。",
- "mvv.v1": "我们希望每一架无人机都能承担更多任务，使用更久，为可持续的未来出一份力。",
- "mvv.1": "创新",
- "mvv.1b": "把巡查计划、可见光影像和可用的热读数放进同一个界面，方便飞手判断。",
- "mvv.2": "普及",
- "mvv.2b": "既考虑自有设备的机构，也考虑通过服务商使用无人机的团队。",
- "mvv.3": "可持续",
- "mvv.3b": "把升级旧机与购置新机放在一起比较，记录使用年限、零件消耗和报废设备，再判断环境效益。",
- "mvv.4": "物尽其用",
- "mvv.4b": "用简单、可重复的实验回答问题。铺一块红布，就能在不点火的情况下研究目标能否被看见。",
+ "mvv.v1": "我们希望现有无人机能承担更多任务、使用更久，为可持续的未来出一份力。",
+ "mvv.1": "可持续创新",
+ "mvv.1b": "从团队正在使用的无人机出发，验证一套可拆卸设备能否让它多承担一项任务。",
+ "mvv.2": "以预防守护社区",
+ "mvv.2b": "与本地团队安排日常预防性巡查。发生野火时，无人机要远离火场，为救援航空器留出空间。",
+ "mvv.3": "让技术更易使用",
+ "mvv.3b": "学校可能一年只委托几次无人机服务。无论谁来执行，巡查计划和复核画面都要让使用者看得懂。",
+ "mvv.4": "对环境负责",
+ "mvv.4b": "记录升级新增的零件、避免的采购和设备继续使用的年限。电子废弃物能减少多少，仍待测量。",
  "campus.lead": "我们先关注南加州靠近易发野火山坡的机构。这些机构已有兼容无人机和合格飞手，或能通过服务商获得两者。",
  "campus.title": "同一片山坡，三种巡查需求。",
  "campus.1": "学校",
@@ -1294,26 +1872,26 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "campus.3": "公园与自然保护地",
  "campus.3b": "管理人员可把几个步道交叉口列为日常检查点，由受过训练的飞手复核照片并判断哪些情况需要上报。",
  "campus.pilot": "试点想回答什么",
- "campus.body": "工作人员能否根据一张被标记的照片，在巡查地图上找到对应地点？复核要多久？我们希望先从演示和受监督的试点中得到答案，再探索与无人机服务商的合作。",
+ "campus.body": "飞手能否根据一张标记照片找到对应地点？复核需要多久？我们计划先做演示和受监督的试验，再和当地无人机服务商一起评估安装、培训和可选的场地报告服务。",
  "campus.note": "以上为设想中的应用，尚未开展正式部署，也不代表已建立合作关系。",
  "research.lead": "户外照片和航线模拟回答了两个不同的问题。这里说明我们怎样计数、如何比较，以及接下来还要验证什么。",
  "research.caption": "资料来源与方法",
  "research.1": "能否看到目标",
- "research.1b": "第一组固定水平距离 50 米，改变高度。第二组固定高度 30 米，改变水平距离。每个位置、每种尺寸拍摄 15 张。检出率是置信度达到 0.35 的照片占比。",
+ "research.1b": "一张图表固定水平距离 50 米，另一张固定高度 30 米，两者有一组条件相同。报告记载每种尺寸、每组条件各 15 张，置信度阈值为 0.35。现存照片无法与图表逐张对应，因此只列原图的近似百分比。",
  "research.2": "如何比较相同航点",
  "research.2b": "用模拟平均航程之差除以原始顺序的平均航程。25 个航点时，(2,650 − 780) ÷ 2,650 约为 71%。这里使用取整后的模拟数据。",
  "research.3": "研究资料",
  "research.3b": "实验由学生团队完成。照片、硬件说明和图表来自团队 2026 年 LACSEF 研究报告、海报与演示文稿《基于模块化可见光与热传感无人机载荷的自主野火探测》。",
  "research.4": "网站制作",
- "research.4b": "首图依据团队的原型照片，由 OpenAI 生成。Claude Duet 协助设计初版网站，OpenAI Codex 负责本次改版、双语文案与测试，Claude 审阅了英文页面设计。步道和航线图为说明原理绘制的示意图。",
+ "research.4b": "首图由 OpenAI 根据团队原型照片生成。三维结构、地形和航线用于说明设计。实验台与户外照片均由团队提供。Claude Duet 协助初版网站设计，OpenAI Codex 制作双语页面、模型和交互，Claude 审阅英文设计。",
  "research.fonts": "字体授权",
  "roadmap": "研究进度",
  "plan.1": "部件验证",
- "plan.1b": "我们制作了传感器原型、网页界面与航线规划程序，在户外拍摄红布，并用模拟对比航程。",
+ "plan.1b": "我们完成了实验台原型，将彩色视频传到网页，在户外测试红布，并单独模拟航线。",
  "plan.2": "系统集成与验证",
- "plan.2b": "我们计划用有火和无火的影像测试机载实时处理，并在受监督的飞行中评估每小时误报次数、漏检、提示延迟、飞手工作量和能耗。",
+ "plan.2b": "下一步将测试机上实时处理、对齐传感器，并比较有火与无火的影像。受监督的飞行还将测量每小时误报数、漏检、提示延迟、航线完成情况、飞手工作量和能耗。",
  "plan.3": "拟议试点",
- "plan.3b": "整套系统通过可靠性验证后，我们计划邀请本地团队在选定机型上评估安装、培训和报告流程。",
+ "plan.3b": "系统通过可靠性验证后，我们计划邀请当地学校、社区和土地管理团队，在适配机型上评估安装、培训和报告流程。",
  "safety.main": "切勿在野火附近或上空放飞无人机。",
  "safety.sub": "无人机可能迫使救火飞机停飞。即使还未发布临时飞行限制，也要远离火场。",
  "safety.more": "查看美国联邦航空局指引",
@@ -1322,7 +1900,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "safety.body": "Ember Scout 是研究原型，仅供合格飞手在获准并受监督的条件下开展预防性检查。它不能替代官方预警或专业救援。请勿派无人机去追查烟雾或火情。",
  "questions.lead": "在讨论试点前，飞手和本地团队可能会关心这些问题。",
  "faq.1": "需要再买一架无人机吗？",
- "faq.1b": "我们的出发点是沿用自有无人机或服务商现有的设备。安装、载重和供电仍需逐款机型核对。",
+ "faq.1b": "我们希望沿用机构或其服务商已有的设备。目前尚无机型完成安装、载重、供电和数据连接的全部适配验证。",
  "faq.2": "已经能识别真实野火了吗？",
  "faq.2b": "还没有得到验证。实验用红布研究可见度，仍需用已标注的烟雾、火焰和非火灾图像测量漏检和误报。",
  "faq.3": "热传感器能确认火情吗？",
@@ -1334,7 +1912,7 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "faq.6": "可以替代固定摄像头或卫星吗？",
  "faq.6b": "不能。拟议的巡查只在选定时段补充一个视角，还受天气、电池容量和飞手安排限制，无法连续监控。",
  "faq.7": "现在可以购买吗？",
- "faq.7b": "原型仍在开发。先要完成系统集成和受监督的测试，再考虑与潜在用户开展实地试点。",
+ "faq.7b": "原型仍在测试。我们设想提供套件、机型适配安装和培训，各场地可另外选择软件更新、报告和存储服务。用户需求和总成本还有待核实。",
  "faq.8": "这里能报告火情吗？",
  "faq.8b": "不能。网站只展示研究信息。请使用当地官方应急渠道，并让无人机远离野火。",
  "faq.9": "升级能减少电子废弃物吗？",
@@ -1370,17 +1948,162 @@ footer a:hover,footer button:hover{color:var(--pale)}
  "inquiry.check": "仅供起草 · 不会提交",
  "next": "继续了解",
  "more": "了解更多",
- "fullChart": "查看高清图表"
+ "fullChart": "查看高清图表",
+ "hero.purpose": "我们的使命",
+ "hero.showParts": "部件",
+ "hero.welcome": "概览",
+ "mvv.task": "我们的任务",
+ "mvv.taskBody": "协助受过训练的飞手，查看山脊背后的监测盲区。",
+ "mvv.label": "团队初衷",
+ "mvv.5": "负责任地创新",
+ "mvv.5b": "让操作员看清相机拍到了什么、缺少哪些读数、证据能说明什么。是否上报由人判断。",
+ "mvv.details": "这些原则如何影响设计",
+ "mvv.goals": "怎样判断项目有帮助",
+ "mvv.related": "相关的联合国可持续发展目标",
+ "mvv.g1": "让可用的设备继续服役",
+ "mvv.g1b": "联合国可持续发展目标 12.5 关注减少废弃物和重复利用。未来试点将比较加装硬件与原先计划采购的设备。",
+ "mvv.g2": "看清信息的局限",
+ "mvv.g2b": "联合国可持续发展目标 13.3 涉及教育和早期预警。我们希望飞手知道一张被标记的照片能说明什么，何时还缺少证据。",
+ "mvv.source": "查看联合国目标",
+ "metrics.title": "我们验证了什么",
+ "metrics.kicker": "原型研究",
+ "metrics.1": "红布检出率",
+ "metrics.1b": "1 米见方的红布，拍摄高度 40 米，水平距离 50 米。真实野火识别率仍未知。",
+ "metrics.2": "全部保留的航点",
+ "metrics.2b": "在规模最大的模拟中，航线重新排序，仍经过原来的 25 个地点。",
+ "metrics.3": "模拟航程降幅",
+ "metrics.3b": "25 个航点、20 次模拟，平均航程从约 2,650 米降至 780 米。实飞能耗有待测量。",
+ "metrics.more": "查看实验数据",
+ "gap.issue": "为什么关注这里",
+ "gap.context": "2025 年 1 月，伊顿山火在洛杉矶县烧过 14,021 英亩土地。对一所靠近灌木丛的学校，我们先问一个更具体的问题。哪一段地面平时看不见？",
+ "gap.source": "加州消防局事件记录",
+ "test.shared": "两张图都包含高度 30 米、水平距离 50 米的同一组条件。",
+ "test.series": "原图中 1 米红布的检出率约为 53%。",
+ "module": "挂载与连接",
+ "module.lead": "实验台上的导线可以散开。装到无人机上，设备要固定牢靠、视野通畅，还要解决供电和飞行数据传输。",
+ "module.title": "可拆卸套件的四层结构。",
+ "module.caption": "装配设计示意",
+ "module.1": "机身安装板",
+ "module.1b": "上层安装板要按机型适配。四个减振件用于减轻振动对传感器的影响，画面能否保持稳定还要实测。",
+ "module.2": "计算机与散热",
+ "module.2b": "树莓派 5 连接两块传感器板。实物原型上能看到两只风扇。巡查期间的发热和功耗还有待测量。",
+ "module.3": "供电与布线",
+ "module.3b": "拟议托架负责保护线缆并容纳稳压装置。要把航线交给原机飞控，还需要经过验证的数据连接。",
+ "module.4": "共用传感器支架",
+ "module.4b": "通过共用支架，工作人员可以同时调整两个传感器的朝向。下一步要检验热读数和相机画面是否对应同一片地面。",
+ "module.fit": "哪些无人机能装？",
+ "module.fitBody": "目前没有已确认的机型。先核对安装空间、载重、供电和数据接口，再在受监督的测试中观察额外重量对飞行时间和画质的影响。",
+ "module.estimate": "早期估算约为 120 × 85 × 55 毫米、210 克，不含独立电池。改版后的框架、线缆和支架还要一起实测。",
+ "module.more": "了解挂载设计",
+ "features.label": "主要功能",
+ "features.title": "从机身下方到飞手眼前。",
+ "features.1": "两种传感器",
+ "features.1b": "彩色相机提供照片，低分辨率热阵列有望补充近距离温度信息。",
+ "features.2": "可拆卸挂载",
+ "features.2b": "拟议支架让两个传感器保持一致朝向。与机身的连接仍需测试。",
+ "features.3": "重排巡查路线",
+ "features.3b": "分支定界算法保留所有选定航点，寻找更短的访问顺序。",
+ "features.4": "筛选待复核画面",
+ "features.4b": "YOLOv8 实验用红布作为目标。哪些标记画面值得进一步关注，由飞手判断。",
+ "film.name": "一次巡查",
+ "film.label": "设备与巡查流程示意",
+ "film.kit": "设备",
+ "film.run": "巡查设想",
+ "film.layouts": "此概念模型的布局与首图不同",
+ "film.detail": "实拍照片 · 局部放大",
+ "film.play": "播放",
+ "film.pause": "暂停",
+ "film.restart": "重播",
+ "film.next": "下一幕",
+ "film.back": "上一幕",
+ "film.skip": "跳过演示",
+ "film.seek": "调节演示进度",
+ "film.showroom": "三维概念示意",
+ "film.map": "地形与航线示意",
+ "film.field": "实拍照片 · 手动标注",
+ "film.to3d": "旋转查看结构",
+ "film.toRoute": "查看航线模拟",
+ "film.toTest": "对比实验结果",
+ "film.1": "从现有无人机开始。",
+ "film.1b": "学校想看看山脊那一侧的步道。第一步是确认现有无人机能否安全挂载套件。",
+ "film.1s": "机身",
+ "film.2": "看看机身下方。",
+ "film.2b": "可见光相机负责拍照。目标足够近、两个传感器朝向一致时，热阵列有望补充温度读数。",
+ "film.2s": "传感器",
+ "film.3": "拆开看一看。",
+ "film.3b": "安装板下方是计算机，托架用来保护线缆。两块传感器将固定在同一个支架上。",
+ "film.3s": "结构",
+ "film.4": "航点不变，顺序重排。",
+ "film.4b": "飞手选定巡查点，规划程序给出一条较短的路线供复核。飞行仍由原机飞控负责。",
+ "film.4s": "航线",
+ "film.5": "画面里的一点红。",
+ "film.5b": "这张现场照片里有一块实验用的红布。图中位置由我们手动标出。即使颜色如此鲜明，模型仍可能漏检。",
+ "film.5s": "图像",
+ "film.6": "最后由飞手判断。",
+ "film.6b": "放大后能看清红布，但没有对应的热读数，仅靠飞机的 GPS 也无法定位地面目标。是否上报由人判断。",
+ "film.6s": "复核",
+ "film.tap": "选择镜头",
+ "film.tarp": "红布",
+ "film.heading": "复核示例",
+ "film.loc": "目标位置",
+ "film.locStatus": "未知",
+ "film.heat": "热读数",
+ "film.unavailable": "暂无",
+ "film.trace": "25 个航点 · 示意",
+ "film.start": "起点",
+ "film.text": "阅读巡查步骤",
+ "film.alt": "三维模型布局与首图不同。套件分为安装板、计算机、托架和两块传感器。模拟航线和实拍照片中放大的红布展示飞手要复核的内容。",
+ "model.title": "拆开看 Ember Scout。",
+ "model.open": "查看三维结构",
+ "model.label": "交互模型",
+ "model.explode": "分层拆解",
+ "model.close": "重新装合",
+ "model.help": "拖动旋转模型。用下方控件平移、缩放或分层拆解。",
+ "model.rotate": "旋转",
+ "model.move": "平移",
+ "model.spin": "开始转动",
+ "model.stop": "停止转动",
+ "model.zoomIn": "放大",
+ "model.zoomOut": "缩小",
+ "model.reset": "复位",
+ "model.full": "全屏",
+ "model.exit": "退出全屏",
+ "model.keys": "选中模型后，用方向键旋转或平移，加减键缩放，Home 键复位。",
+ "model.note": "模型依据原型实拍和拟议装配图制作，布局与首图不同。尺寸和机型适配仍需验证。",
+ "model.failed": "当前设备显示静态结构图。可在下方阅读各层说明。",
+ "model.viewer": "旋转 Ember Scout 装配模型",
+ "model.loading": "模型载入中…",
+ "model.layers": "逐层查看",
+ "model.alta": "分层结构图展示安装板、计算机、线缆托架、可见光和热传感器板。",
+ "model.altc": "装配示意图中，两个传感器安装在机身安装板下方并朝向前方。",
+ "model.altd": "现有无人机下方挂有可拆卸传感器套件的三维示意图。",
+ "process.label": "工作原理",
+ "process.title": "哪些环节由人决定？",
+ "process.lead": "规划程序建议访问顺序，飞手审核航线、查看照片，并判断是否需要上报。",
+ "close.label": "认识 Ember Scout",
+ "close.title": "给手头的无人机一个新视角。",
+ "close.body": "从相机、挂载结构到机载计算机，看看这套加装方案怎样工作。",
+ "team.bts": "研究现场",
+ "team.btitle": "从实验台到户外场地。",
+ "team.b1": "实验台上的可见光相机、热阵列和装有双风扇的树莓派。",
+ "team.b2": "户外实验以红布作为可见目标，避免点火。",
+ "team.b3": "视野拉远，红布在画面中占的面积越来越小。",
+ "team.bnote": "照片记录了实验环境。团队没有把单张照片和模型分数逐一对应。",
+ "contact.where": "试点咨询",
+ "contact.place": "我们正探索与南加州的学校、住宅社区和土地管理团队开展受监督的试点。场地负责人或受托无人机服务商都可以起草咨询信。",
+ "contact.how": "通过原有渠道联系团队",
+ "contact.howb": "下方可以起草咨询信。复制或下载后，通过原有联系渠道发送。请勿填写详细地址或飞行坐标。",
+ "footer.mission": "让现有无人机成为野火监测的空中哨兵。"
 }</script>
 <script>
 function createSite(copy,initialLanguage) {
   "use strict";
   const s = {language:initialLanguage,part:1,gap:0,spot:false,photo:0,order:1,
     sweep:0,point:3,route:'home',org:1,drone:1,area:'',note:''};
-  const pages = {home:'',payload:'payload',sensing:'sensing',routes:'route-planning',mission:'mission',
+  const pages = {home:'',payload:'payload',module:'module',sensing:'sensing',routes:'route-planning',mission:'mission',
     team:'team',campus:'campus-use',experiments:'experiments',responsibility:'responsibility',
     research:'research-notes',questions:'questions',contact:'contact'};
-  const buckets={tech:['payload','sensing','routes','experiments'], about:['mission','team','campus'], extra:['research','questions','responsibility']};
+  const buckets={tech:['payload','sensing','module','routes','experiments'], about:['team','mission','campus'], extra:['research','questions','responsibility']};
   function t(k){
     const v=copy[s.language][k];
     if(!v)throw Error('Untranslated phrase '+k);
@@ -1391,6 +2114,7 @@ function createSite(copy,initialLanguage) {
     return '#/'+pages[page]+(sub?'/'+sub:'');
   }
   function resolve(hash){
+    if(hash==='#/patrol'||hash==='#/purpose')return ['home',hash.slice(2)];
     if(hash==='#mvv')return ['mission',''];
     const [,root='',sub='']=hash.split('/');
     return [Object.keys(pages).find(k=>pages[k]===root)||'home',/^[a-z0-9-]{1,20}$/.test(sub)?sub:''];
@@ -1432,7 +2156,7 @@ function createSite(copy,initialLanguage) {
       ${link('contact','big-link')}${sw}</div></nav>`;
   }
   function footer(){
-    return `<div class="frame"><div class="footer-core"><div class="footer-brand">${logo()}<p>${t('footer.note')}</p></div>
+    return `<div class="frame"><div class="footer-core"><div class="footer-brand">${logo()}<p class="foot-mission">${t('mvv.m1')}</p><p>${t('footer.note')}</p></div>
       ${Object.keys(buckets).map(k=>`<nav aria-label="${t(k)}"><span class="meta">${t(k)}</span>${buckets[k].map(p=>link(p)).join('')}${k==='about'?link('contact'):''}</nav>`).join('')}
     </div><div class="footer-end"><span>© 2026 Ember Scout</span><a href="${href('research','sources')}">${t('footer.credit')}</a>
     <button data-do="top">${t('back')}${icon('up')}</button></div></div>`;
@@ -1444,20 +2168,20 @@ function createSite(copy,initialLanguage) {
   const qualifier=key=>`<div class="meta kicker"><i class="live-mark"></i><span>${t(key)}</span><span class="concept-label">${t('hero.concept')}</span></div>`;
   function hero(){
     return `<section class="hero" id="opening" aria-labelledby="welcome"><div class="scene">
-      <div class="stage">${picture('sky',true)}<div class="shade"></div><div class="sight" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div class="stage">${picture('sky',true)}<div class="shade"></div><div class="sun-wash" aria-hidden="true"></div><div class="light-trace" aria-hidden="true"></div><div class="iris" aria-hidden="true"><i></i><b></b></div><div class="sight" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
       <div class="frame scene-content">
         <div class="pitch">
           ${qualifier('hero.tag')}
-          <h1 id="welcome"><span>${t('hero.h1')}</span> <span>${t('hero.h2')}</span> <em>${t('hero.h3')}</em></h1>
+          <h1 id="welcome" lang="en"><span>${t('hero.h1')}</span> <em>${t('hero.h2')}</em></h1>
           <p>${t('hero.text')}</p>
-          <div class="actions"><button class="action" data-do="stage" data-i="1">${t('hero.explore')}${icon('down')}</button>${cta('hero.results','experiments','compare','light')}</div>
+          <div class="actions"><button class="action" data-do="film-link">${t('hero.explore')}${icon('down')}</button><button class="cta light" data-do="purpose">${t('hero.purpose')}${icon('go')}</button></div>
         </div>
         <div class="breakdown" inert aria-hidden="true">${qualifier('hero.inspectLabel')}
         <h2>${t('hero.step')}</h2><div class="component-list" role="group" aria-label="${t('kit.options')}">${nums(3).map(i=>`<button data-do="part" data-i="${i}" aria-pressed="${s.part===i}"><b>${num(i)}</b>${t('kit.'+i)}${icon('go')}</button>`).join('')}</div>
         <p class="mini-desc" aria-live="polite">${t('kit.'+s.part+'mini')}</p>${cta('hero.inspect','payload','explore','light')}</div>
       </div>
       <div class="footbar frame"><div role="group" aria-label="${t('hero.nav')}" class="scene-nav">
-        <button data-do="stage" data-i="0" aria-label="${t('hero.overview')}" aria-pressed="true">01</button><span><i></i></span><button data-do="stage" data-i="1" aria-label="${t('hero.components')}" aria-pressed="false">02</button></div>
+        <button data-do="stage" data-i="0" aria-label="${t('hero.overview')}" aria-pressed="true">${t('hero.welcome')}</button><span><i></i></span><button data-do="stage" data-i="1" aria-label="${t('hero.components')}" aria-pressed="false">${t('hero.showParts')}</button></div>
         <button class="scroll-note" data-do="advance"><i></i><span>${t('hero.open')}</span></button>
         <a class="concept" href="${href('research','credits')}">${t('hero.credit')} ${icon('out')}</a>
       </div></div></section>`;
@@ -1487,7 +2211,7 @@ function createSite(copy,initialLanguage) {
     return `<section class="section frame duo gap" id="gap"><div class="prose">${label('gap.label','01')}<h2>${t('gap.title')}</h2><p>${t('gap.text')}</p><p>${t('gap.text2')}</p>${cta('gap.more','campus')}</div>${sketch()}</section>`;
   }
   function overview(){
-    return `<section class="value frame"><h2 class="sr">${t('value.label')}</h2>${nums(3).map(i=>`<article><div class="value-symbol">${icon(['view','air','again'][i-1])}</div><h3>${t('value.'+i)}</h3><p>${t('value.'+i+'b')}</p></article>`).join('')}</section>`;
+    return `<section class="different frame section">${label('value.label')}<h2>${t('value.title')}</h2><div class="value">${nums(3).map(i=>`<article><div class="value-symbol">${icon(['view','air','again'][i-1])}</div><h3>${t('value.'+i)}</h3><p>${t('value.'+i+'b')}</p></article>`).join('')}</div></section>`;
   }
   function kit(inHome=false){
     return `<section class="sheet" id="explore"><div class="frame section bench">
@@ -1507,6 +2231,135 @@ function createSite(copy,initialLanguage) {
   }
 
 
+  // Public home and reference pages use the same project statements.
+  function purpose(){
+    // Keep short Chinese clauses together when the width permits.
+    const phrase=k=>{
+      const text=t(k);
+      if(s.language!=='zh')return text;
+      const cut=k==='mvv.m1'?text.indexOf(t('hero.tag')):text.lastIndexOf('\uff0c')+1;
+      if(cut<=0)return text;
+      const pieces=[text.slice(0,cut),text.slice(cut)];
+      if(k==='mvv.v1'){
+        const first=pieces.shift();
+        const pivot=first.indexOf('\u80fd');
+        if(pivot>0)pieces.unshift(first.slice(0,pivot),first.slice(pivot));
+        else pieces.unshift(first);
+      }
+      return pieces.map(part=>'<span class="phrase">'+part+'</span>').join('');
+    };
+    return `<section class="purpose" id="purpose" aria-labelledby="purpose-title"><div class="frame section">
+      <div class="purpose-top"><div>${label('mvv.label')}<h2 id="purpose-title">${t('mission')}</h2></div>
+       <div><h3 class="meta">${t('mvv.task')}</h3><p>${phrase('mvv.taskBody')}</p></div></div>
+      <div class="beliefs">${['m','v'].map((key,i)=>`<article><a href="${href('mission',i?'vision':'mission')}" class="statement"><h3>${t('mvv.'+key)}</h3>${icon('go')}</a><p>${phrase('mvv.'+key+'1')}</p></article>`).join('')}
+      <article><a href="${href('mission','values')}" class="statement"><h3>${t('mvv.values')}</h3>${icon('go')}</a>
+      <ol class="principles">${nums(5).map(i=>`<li><a href="${href('mission','value-'+i)}">${t('mvv.'+i)}</a></li>`).join('')}</ol></article></div>
+    </div></section>`;
+  }
+  function metrics(){
+    const links=[href('experiments','compare'),href('routes','simulation'),href('routes')];
+    return `<section class="results-band" id="results"><div class="frame section">
+      <h2 class="sr">${t('metrics.title')}</h2>${label('metrics.kicker')}
+      <div class="readouts">${[53,25,71].map((v,k)=>`<a href="${links[k]}"><span class="numeral">${k===1?'':'<small>≈</small>'}<span data-counter="${v}">${v}</span>${k===1?'':'<small>%</small>'}</span>
+      <h3>${t('metrics.'+(k+1))} ${icon('go')}</h3><p>${t('metrics.'+(k+1)+'b')}</p></a>`).join('')}</div>
+    </div></section>`;
+  }
+  function missionPage(){
+    return banner('mission','mission.lead','about')+`<div class="manifesto frame section" id="mission">${label('mvv.m')}<h2>${t('mvv.m1')}</h2></div>
+      <div id="vision">${vision(true)}</div>
+      <section class="frame section rows" id="values"><div>${label('mvv.label')}<h2>${t('mvv.values')}</h2></div>
+      <div>${nums(5).map(i=>`<article class="row" id="value-${i}"><span class="index">${num(i)}</span><div><h3>${t('mvv.'+i)}</h3><p>${t('mvv.'+i+'b')}</p></div></article>`).join('')}</div></section>
+      <section class="sheet"><div class="frame section rows"><div>${label('mvv.related')}<h2>${t('mvv.goals')}</h2></div><div>
+       ${[12,13].map((n,i)=>`<article class="row"><span class="index">${n===12?'12.5':'13.3'}</span><div><h3>${t('mvv.g'+(i+1))}</h3><p>${t('mvv.g'+(i+1)+'b')}</p>
+        <a class="cta" href="https://sdgs.un.org/goals/goal${n}" rel="noopener noreferrer" target="_blank">${t('mvv.source')} ${icon('out')}</a></div></article>`).join('')}
+        </div></div></section>`+next('team','campus');
+  }
+  function featureList(){
+    return `<section class="section frame rows"><div>${label('features.label')}<h2>${t('features.title')}</h2>${cta('model.open','payload','model')}</div>
+      <div>${['sensing','module','routes','experiments'].map((pg,j)=>`<article class="row"><span class="index">${num(j+1)}</span><div><h3>${t('features.'+(j+1))}</h3>
+      <p>${t('features.'+(j+1)+'b')}</p>${cta(pg,pg)}</div></article>`).join('')}</div></section>`;
+  }
+  function steps(){
+    return `<section class="process frame section"><div class="intro"><div>${label('process.label')}<h2>${t('process.title')}</h2></div><p>${t('process.lead')}</p></div>
+       <ol>${nums(4).map(i=>`<li><span class="index">${num(i)}</span><h3>${t('workflow.'+i)}</h3><p>${t('workflow.'+i+'b')}</p></li>`).join('')}</ol></section>`;
+  }
+  function incident(){
+    return `<div class="incident"><div class="frame"><div>${label('gap.issue')}<a class="cta" href="https://www.fire.ca.gov/incidents/2025/1/7/eaton-fire" rel="noopener noreferrer" target="_blank">${t('gap.source')} ${icon('out')}</a></div>
+      <p>${t('gap.context')}</p></div></div>`;
+  }
+  function closeKit(){
+    return `<section class="close-kit"><div class="frame section duo"><div>${label('close.label')}<h2>${t('close.title')}</h2><p>${t('close.body')}</p><div class="actions">${cta('model.open','payload','model','light')}${cta('team.open','team','','light')}</div></div>
+      <figure><img src="patrol-open.webp" width="1152" height="960" alt="${t('model.alta')}" loading="lazy"><figcaption class="meta">${t('module.caption')}</figcaption></figure></div></section>`;
+  }
+  function behind(){
+    return `<section class="frame section bts">${label('team.bts')}<h2>${t('team.btitle')}</h2>
+      <div>${['payload','field-near','field-wide'].map((v,j)=>`<figure><img loading="lazy" width="${[800,450,378][j]}" height="${[1067,350,286][j]}" src="assets/${v}.webp" alt="${t(['kit.alt','test.photo1','test.photo3'][j])}"><figcaption>${t('team.b'+(j+1))}</figcaption></figure>`).join('')}</div><p class="qual">${t('team.bnote')}</p></section>`;
+  }
+  function contactIntro(){
+    return `<section class="frame outreach"><div><h2>${t('contact.where')}</h2><p>${t('contact.place')}</p></div><div><h3>${t('contact.how')}</h3><p>${t('contact.howb')}</p></div></section>`;
+  }
+  function tour(){
+    const step=i=>`<button type="button" data-shot="${i-1}" aria-pressed="${i===1}" aria-label="${num(i)} ${t('film.'+i+'s')}"><span>${num(i)}</span> <span>${t('film.'+i+'s')}</span></button>`;
+    return `<section class="cinema" id="patrol" aria-labelledby="cinema-label">
+      <div class="theater"><div class="film-layout frame">
+       <div class="film-top"><h2 class="sr" id="cinema-label">${t('film.label')}</h2>
+        <div class="film-phases" role="group" aria-labelledby="cinema-label">
+          <button type="button" data-phase="0" aria-pressed="true">${t('film.kit')}<span>01–03</span></button>
+          <button type="button" data-phase="1" aria-pressed="false">${t('film.run')}<span>04–06</span></button>
+        </div><button data-cine="skip">${t('film.skip')}${icon('down')}</button></div>
+       <div class="film-body"><div class="captions">
+       ${nums(6).map(i=>`<article class="scene-copy" data-caption="${i-1}" ${i===1?'':'inert aria-hidden="true"'}><div class="meta"><span>${num(i)} / 06</span> ${t('film.'+i+'s')}${i<4?`<em>${t('film.showroom')}</em>`:''}</div>
+         <h3>${t('film.'+i)}</h3><p>${t('film.'+i+'b')}</p>
+         ${i<4?cta('film.to3d','payload','model','light'):i===4?cta('film.toRoute','routes','simulation','light'):cta('film.toTest','experiments','compare','light')}</article>`).join('')}</div>
+        <figure class="film-visual" role="img" aria-label="${t('film.alt')}">
+         <div class="render-plane"><img class="concept-hold" alt="${t('model.altd')}" loading="lazy" width="1152" height="960" src="patrol-start.webp">
+           <canvas aria-hidden="true" class="assembly-reel" width="1008" height="840"></canvas>
+           <div class="lens-pin" aria-hidden="true"><i></i></div></div>
+         <div class="map-plane"><canvas aria-hidden="true" width="1008" height="840" class="contour"></canvas><img class="map-still" src="assets/routes.webp" alt="${t('route.img')}" width="1800" height="1000" loading="lazy"><span class="meta">${t('film.trace')}</span></div>
+         <div class="review-plane"><div class="review-image"><img width="450" height="350" alt="${t('test.photo1')}" src="assets/field-near.webp" loading="lazy">
+          <i class="field-focus" aria-hidden="true"></i></div>
+          <dl class="review-fields"><div><dt>${t('film.heading')}</dt><dd>${t('film.tarp')}</dd></div><div><dt>${t('film.heat')}</dt><dd>${t('film.unavailable')}</dd></div>
+           <div><dt>${t('film.loc')}</dt><dd>${t('film.locStatus')}</dd></div></dl></div>
+         <figcaption class="meta">${t('film.layouts')}</figcaption>
+        </figure>
+       </div>
+       <div class="film-controls"><div class="play-row"><button data-cine="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5Z"></path></svg><span>${t('film.play')}</span></button>
+        <div role="group" class="shots" aria-label="${t('film.tap')}">${nums(6).map(step).join('')}</div>
+        <div class="shuttle"><button data-cine="back" aria-label="${t('film.back')}">${icon('go')}</button><button data-cine="next" aria-label="${t('film.next')}">${icon('go')}</button></div></div>
+        <input type="range" step="1" min="0" max="1000" value="0" aria-label="${t('film.seek')}" class="timebar">
+       </div></div></div>
+    </section>`;
+  }
+  function explorer(onModule=false){
+    const btn=(id,key,glyph,extra='')=>`<button data-rig="${id}" title="${t('model.'+key)}" aria-label="${t('model.'+key)}" ${extra}>${glyph}</button>`;
+    const ctrl=(id,k)=>btn(id,id,t('model.'+id),'aria-pressed="'+(id==='rotate')+'"');
+    const ico=d=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>`;
+    return `<section class="studio" id="model" data-separated="${+onModule}" aria-labelledby="model-heading"><div class="section frame">
+      <div class="model-intro"><div>${label('model.label')}<h2 id="model-heading">${t('model.title')}</h2></div><p>${t('model.note')}</p></div>
+      <div class="model-grid">
+      <div class="inspector" aria-label="${t('model.label')}" role="group">
+       <div class="viewport">
+        <img src="patrol-open.webp" loading="lazy" width="1152" height="960" alt="${t('model.alta')}">
+        <canvas class="rig" role="img" width="840" height="700" hidden tabindex="0" aria-label="${t('model.viewer')}" aria-describedby="rig-help"></canvas>
+        <span class="meta model-badge">${t('module.caption')}</span><button data-rig="full" title="${t('model.full')}" aria-label="${t('model.full')}">${ico('M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')}</button>
+       </div>
+       <div class="tools" hidden>
+        <div>${ctrl('rotate')}${ctrl('move')}</div>
+        <div>${btn('in','zoomIn',icon('plus'))}${btn('out','zoomOut',ico('M5 12H19'))}${btn('reset','reset',icon('again'))}${btn('spin','spin',ico('M6 4L19 12L6 20Z'),'aria-pressed="false"')}</div>
+        ${btn('explode',onModule?'close':'explode',t(onModule?'model.close':'model.explode'))}
+       </div>
+       <p class="help" id="rig-help" role="status">${t('model.loading')}</p><span class="sr" id="rig-keys">${t('model.keys')}</span>
+      </div>
+      <div class="model-index"><h3>${t('model.layers')}</h3>${nums(4).map(i=>`<details data-layer="${i}"><summary><span class="index">${num(i)}</span>${t('module.'+i)}${icon('plus')}</summary><p>${t('module.'+i+'b')}</p></details>`).join('')}
+      ${onModule?cta('hero.inspect','payload','explore','light'):cta('module.more','module','','light')}</div></div>
+    </div></section>`;
+  }
+  function fitness(){
+    return `<section class="frame section duo"><div>${label('mount.label')}<h2>${t('module.fit')}</h2></div><div class="prose"><p>${t('module.fitBody')}</p><p class="qual">${t('module.estimate')}</p>${cta('questions','questions','q1')}</div></section>`;
+  }
+
+
+
   function framePhoto(){
     const p=s.photo;
     const [w,h,l,y]=[[450,350,62.2,50.3],[380,288,52.1,50.9],[378,286,50,49.6]][p];
@@ -1515,8 +2368,8 @@ function createSite(copy,initialLanguage) {
   }
   function field(inHome=false){
     return `<section class="obs"><div class="frame section duo"><div class="prose">${label('test.label',inHome?'03':'')}<h2>${t('test.title')}</h2>
-    <p>${t('test.text')}</p><div class="fifteen" aria-hidden="true">${nums(15).map(n=>`<i class="${n<9?'found':''}" style="--i:${n}"></i>`).join('')}</div>
-    <div class="big-data"><strong>8 <i>/</i> 15</strong><span>≈ 53% &nbsp; ${t('test.n')}</span></div>
+    <p>${t('test.text')}</p><div class="bar-est" aria-hidden="true"><i></i></div>
+    <div class="big-data"><strong>≈ 53%</strong><span>${t('test.n')}</span></div>
     <p class="qual">${t('test.limit')}</p>${inHome?cta('test.more','experiments','compare','light'):''}</div>
     <figure class="viewfinder"><div class="meta vf-head"><span>${t('test.photo')}</span><span class="image-no">${num(s.photo+1)} / 03</span></div>
       <div class="field-image">${framePhoto()}</div><div class="field-switch">${segment('photo','test.shot',['test.a','test.b','test.c'],s.photo)}
@@ -1524,8 +2377,8 @@ function createSite(copy,initialLanguage) {
       <figcaption>${t('test.caption')}</figcaption></figure></div></section>`;
   }
   const data=[
-    {axis:'test.h',other:'test.d',fixed:50,xs:[10,20,30,40],ns:[[13,14,15],[12,14,15],[11,13,15],[8,10,13]],image:'altitude',alt:'test.altImg'},
-    {axis:'test.d',other:'test.h',fixed:30,xs:[25,50,75,100],ns:[[14,15,15],[11,13,15],[7,10,14],[3,6,12]],image:'distance',alt:'test.distImg'}
+    {axis:'test.h',other:'test.d',fixed:50,xs:[10,20,30,40],ns:[[87,93,100],[80,93,100],[73,87,100],[53,67,87]],image:'altitude',alt:'test.altImg'},
+    {axis:'test.d',other:'test.h',fixed:30,xs:[25,50,75,100],ns:[[93,100,100],[73,87,100],[47,67,93],[20,40,80]],image:'distance',alt:'test.distImg'}
   ];
   const chartLink=(image,key)=>`<details class="source"><summary>${t('test.source')}${icon('plus')}</summary><figure><img loading="lazy" width="${image==='routes'?1800:3150}" height="${image==='routes'?1000:2040}" src="assets/${image}.webp" alt="${t(key)}"><figcaption><a href="assets/${image}.webp" target="_blank" rel="noopener">${t('fullChart')} ${icon('out')}</a></figcaption></figure></details>`;
   function compareChart(){
@@ -1533,8 +2386,8 @@ function createSite(copy,initialLanguage) {
     return `<div class="condition"><div class="meta">${t('test.fixed')} · ${t(d.other)} ${d.fixed} m</div>
     <div class="dist-picker" role="group" aria-label="${t(d.axis)}"><strong>${t(d.axis)}</strong>${d.xs.map((x,p)=>`<button data-do="measure" data-i="${p}" aria-pressed="${p===i}">${x} m</button>`).join('')}</div></div>
     <div class="chart" role="group" aria-label="${t('test.tooltip')}" aria-live="polite" aria-atomic="true">
-    ${d.ns[i].map((n,j)=>`<div class="measure"><span>${2**j} × ${2**j} m</span><div class="track"><div class="fill" style="--level:${n/15}"></div></div><strong>${Math.round(100*n/15)}%</strong><small>${n} / 15</small></div>`).join('')}</div>
-    <p class="method">${t('test.method')}</p>${chartLink(d.image,d.alt)}`;
+    ${d.ns[i].map((n,j)=>`<div class="measure"><span>${2**j} × ${2**j} m</span><div class="track"><div class="fill" style="--level:${n/100}"></div></div><strong>${n}%</strong></div>`).join('')}</div>
+    <p class="method">${t('test.method')} ${t('test.shared')}</p>${chartLink(d.image,d.alt)}`;
   }
   function compare(){
     return `<section class="section frame duo" id="compare"><div class="prose">${label('experiments')}<h2>${t('test.graphTitle')}</h2><p>${t('test.graphIntro')}</p>
@@ -1571,7 +2424,7 @@ function createSite(copy,initialLanguage) {
      <svg viewBox="0 0 1240 400" aria-hidden="true" preserveAspectRatio="none">${nums(32).map(i=>`<path d="M-90 ${128+i*8}c312 -13 316 164 646 151s351 -${i*8+92} 764 -64" stroke="currentColor" stroke-opacity="${0.13+i*0.004}" stroke-width=".7" fill="none"/>`).join('')}</svg>
     </div></section>`;
   }
-  const roadmap=()=>rows('plan','roadmap',3,['2026','2027–28','2029–30']);
+  const roadmap=()=>rows('plan','roadmap',3,['2026','2027–28','2029–31']);
   function safety(){
     return `<aside class="caution"><div class="frame">${icon('caution')}<strong>${t('safety.main')}</strong>${cta('responsibility','responsibility')}</div></aside>`;
   }
@@ -1618,13 +2471,14 @@ function createSite(copy,initialLanguage) {
     return `<section class="frame section faq">${nums(10).map(i=>`<details id="q${i}"><summary><span class="index">${num(i)}</span> ${t('faq.'+i)}${icon('plus')}</summary><p>${t('faq.'+i+'b')}</p></details>`).join('')}</section>`;
   }
   const views={
-    home:()=>hero()+gap()+overview()+kit(true)+field(true)+simulation(true)+vision()+safety(),
-    payload:()=>banner('payload','payload.lead','tech')+kit()+mounting()+rows('workflow','workflow.title',4,[],'workflow.label')+next('sensing','routes'),
-    sensing:()=>banner('sensing','sensing.lead','tech')+sensing()+field(true)+next('experiments','payload'),
+    home:()=>hero()+purpose()+metrics()+overview()+tour()+steps()+gap()+incident()+kit(true)+field(true)+simulation(true)+closeKit()+safety(),
+    payload:()=>banner('payload','payload.lead','tech')+featureList()+kit()+mounting()+explorer()+next('sensing','module'),
+    module:()=>banner('module','module.lead','tech')+explorer(true)+rows('workflow','workflow.title',4,[],'workflow.label')+fitness()+next('payload','routes'),
+    sensing:()=>banner('sensing','sensing.lead','tech')+sensing()+field(true)+next('experiments','module'),
     routes:()=>banner('routes','route.lead','tech')+simulation()+routeInfo()+next('experiments','research'),
     experiments:()=>banner('experiments','experiments.lead','tech')+compare()+field()+next('routes','research'),
-    mission:()=>banner('mission','mission.lead','about')+`<div class="manifesto frame section">${label('mvv.m')}<h2>${t('mvv.m1')}</h2></div>`+rows('mvv','mvv.values',4)+vision(true),
-    team:()=>banner('team','team.lead','about')+ourTeam()+roadmap()+next('mission','contact'),
+    mission:missionPage,
+    team:()=>banner('team','team.lead','about')+ourTeam()+behind()+roadmap()+next('mission','contact'),
     campus:()=>banner('campus','campus.lead','about')+rows('campus','campus.title',3)+`<section class="sheet"><div class="frame duo section"><div class="prose"><h2>${t('campus.pilot')}</h2>
       <p>${t('campus.body')}</p><p class="qual">${t('campus.note')}</p>${cta('contact','contact')}</div>${sketch()}</div></section>`+safety()+next('team','questions'),
     research:()=>banner('research','research.lead','extra')+notes()+`<div class="sheet">${roadmap()}</div>`+next('responsibility','experiments'),
@@ -1632,10 +2486,632 @@ function createSite(copy,initialLanguage) {
     responsibility:()=>banner('responsibility','safety.web','extra')+`<div class="section frame duo"><div class="prose">${label('safety.policy')}<h2>${t('safety.main')}</h2></div>
       <div class="prose"><p>${t('safety.sub')}</p><p>${t('safety.body')}</p>
       <a class="cta" href="https://www.faa.gov/sites/faa.gov/files/air_traffic/flight_info/hurricane_season/FAA_drones_wildfires_toolkit.pdf" target="_blank" rel="noopener noreferrer">${t('safety.more')}${icon('out')}</a></div></div>`+next('questions','research'),
-    contact:()=>banner('contact','contact.lead','contact.topic')+inquiry()+next('questions','team')
+    contact:()=>banner('contact','contact.lead','contact.topic')+contactIntro()+inquiry()+next('questions','team')
   };
   return {s,pages,resolve,header,footer,t,views,routeSvg,framePhoto,compareChart};
 }
+
+// Optional motion layers never delay the text, photographs, or keyboard navigation.
+function scoutFile(file){
+  if(typeof embeddedMotion!=='undefined' && embeddedMotion[file])return embeddedMotion[file];
+  return file;
+}
+function scoutBackup(file){
+  if(!/^patrol-(?:[01]\d|quick|start|open|camera)\.webp$/.test(file)&&file!=='ember-rig.bin')return '';
+  const pair=['https://ember-scout.pages.dev/','https://amaranthff.github.io/ember-scout-site/'];
+  const i=pair.findIndex(prefix=>location.href.startsWith(prefix));
+  return i<0?'':pair[1-i]+file;
+}
+// A small deterministic terrain, projected with an orbiting camera.
+// Coordinates are an illustration. They never enter the reported measurements.
+function patrolTerrain(ctx,u){
+  const W=ctx.canvas.width,H=ctx.canvas.height,S=W/1008;
+  const clamp=t=>Math.max(0,Math.min(t,1)),ease=t=>(t=clamp(t),t*t*(3-2*t));
+  const lerp=(a,b,v)=>a+(b-a)*v;
+  const rad=.72-.95*ease(u),co=Math.cos(rad),sn=Math.sin(rad);
+  const angle=.46+.72*ease(u),ct=Math.cos(angle),st=Math.sin(angle);
+  const ridge=(x,y)=>.17*Math.sin(3.2*x+2.1*y)+.085*Math.cos(8*x-1.6*y)+.083*Math.sin(4*x+7*y)+.044*Math.cos(12*y+4*x)+.02*Math.sin(14*x-14*y);
+  const zoff=.05;
+  function project(x,y,z=ridge(x,y)){
+    const a=x*co-y*sn,b=y*co+x*sn;
+    const zoom=(330+20*u)/(1+.16*(b*ct-z*st));
+    return [504+a*zoom,416-(b*st+z*ct)*zoom];
+  }
+  ctx.setTransform(S,0,0,S,0,0);
+  ctx.clearRect(0,0,1008,840);
+  const points=[[.06,-.88],[.31,-.8],[.53,-.87],[.68,-.67],[.87,-.54],[.68,-.33],[.88,-.06],[.8,.14],[.48,.09],[.54,.31],[.68,.59],[.8,.74],[.47,.92],[.27,.68],[.06,.85],[-.24,.74],[-.37,.5],[-.6,.64],[-.83,.45],[-.84,.18],[-.55,.07],[-.31,-.06],[-.6,-.32],[-.39,-.59],[-.23,-.75]];
+  const old=[0,4,16,10,20,8,13,7,11,6,15,1,23,17,12,2,21,14,22,5,9,3,18,24,19];
+  function poly(pts,stroke,width=1,limit=1,fill){
+    const max=Math.max(0,(pts.length-1)*limit);
+    ctx.beginPath();ctx.moveTo(...pts[0]);
+    for(let j=1;j<=max;j++)ctx.lineTo(...pts[j]);
+    let end=pts[Math.floor(max)];
+    if(max%1){
+      const a=pts[Math.ceil(max)];
+      end=[lerp(end[0],a[0],max%1),lerp(end[1],a[1],max%1)];
+      ctx.lineTo(...end);
+    }
+    if(fill){ctx.fillStyle=fill;ctx.fill()}
+    ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();
+    return end;
+  }
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(let j=60;j>=0;j--){
+    const y=(j-30)*.041,pts=[];
+    for(let i=0;i<=104;i++){const x=(i-52)*.024;pts.push(project(x,y))}
+    poly(pts,j%5===0?'#8c9e88':'#4a6258',j%5===0?1.35:.84);
+  }
+  for(let j=-10;j<=10;j++){
+    const pts=[];for(let i=-50;i<=50;i++)pts.push(project(j*.12,i*.024));
+    poly(pts,'#55736668',.85);
+  }
+  const dots=points.map(([x,y])=>project(x,y,ridge(x,y)+zoff+.105));
+  dots.forEach((p,i)=>poly([project(...points[i]),p],'#eee5c572',1.1));
+  ctx.globalAlpha=1-ease((u-.26)/.29);
+  ctx.setLineDash([8,7]);poly(old.map(i=>dots[i]),'#ffb88a',2,clamp(.3+u*5));ctx.setLineDash([]);
+  ctx.globalAlpha=1;poly(dots,'#f9dfaf75',1.6);
+  const end=poly(dots,'#ff8048',4.8,ease((u-.31)/.62));
+  dots.forEach(([x,y],i)=>{
+    ctx.beginPath();ctx.arc(x,y,i?5.4:8,0,Math.PI*2);
+    ctx.fillStyle='#fff3df';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#1f342c';ctx.stroke();
+  });
+  ctx.beginPath();ctx.arc(...end,17,0,Math.PI*2);ctx.lineWidth=2.2;ctx.strokeStyle='#ffb080';ctx.stroke();
+  ctx.beginPath();ctx.arc(...end,8,0,Math.PI*2);ctx.fillStyle='#ff6629';ctx.fill();
+  ctx.globalCompositeOperation='destination-in';
+  const vignette=ctx.createRadialGradient(504,416,240,504,416,513);
+  vignette.addColorStop(0,'#000');vignette.addColorStop(.73,'#000e');vignette.addColorStop(1,'#0000');
+  ctx.fillStyle=vignette;ctx.fillRect(0,0,1008,840);
+  ctx.globalCompositeOperation='source-over';
+}
+function mountStory(t,reduced){
+  const film=document.getElementById('patrol');if(!film)return null;
+  const $=q=>film.querySelector(q), all=q=>Array.from(film.querySelectorAll(q));
+  const holder=$('.theater'),bar=$('.timebar'),play=$('[data-cine="play"]'),pic=$('.concept-hold');
+  const plate=$('.render-plane'),reel=$('.assembly-reel'),map=$('.map-plane'),view=$('.review-plane'),review=$('.review-fields');
+  const mobileSave=!!navigator.connection?.saveData;
+  const clamp=x=>Math.max(0,Math.min(1,x)),e=(a,b,v)=>{const x=clamp((v-a)/(b-a));return x*x*(3-2*x)};
+  const cues=[0,.19,.408,.622,.794,.982],edges=[.108,.292,.492,.716,.883];
+  const caption=all('.scene-copy'),shot=all('[data-shot]'),phase=all('[data-phase]');
+  const abort=new AbortController(), signal=abort.signal,on=(el,event,fn,extra={})=>el.addEventListener(event,fn,{signal,...extra});
+  let current=0,target=0,index=-1,inFrame=false,playing=false,started=0,span=0,raf=0,lastTick=0,preheated=false;
+  let ctx=null,terrain=null,quick=null,drawable=false,last=-1,lastMode='',direction=1;
+  const slices=new Map(),jobs=new Map(),tried=new Set();
+  const track=[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[0.3656,0.5699,0.5284,0.5716],[0.369,0.5724,0.5351,0.5746],[0.373,0.5777,0.5429,0.5804],[0.3775,0.5843,0.5516,0.5873],[0.3827,0.59,0.5611,0.5933],[0.3885,0.595,0.5712,0.5984],[0.3949,0.5991,0.5818,0.6025],[0.4019,0.6022,0.5927,0.6054],[0.4096,0.6042,0.6035,0.6071],[0.4177,0.6051,0.6139,0.6075],[0.4263,0.6047,0.6237,0.6066],[0.4351,0.603,0.6324,0.6044],[0.444,0.5999,0.6397,0.601],[0.4527,0.5956,0.6453,0.5965],[0.4607,0.591,0.65,0.5919],[0.4675,0.5869,0.655,0.588],[0.4733,0.5854,0.66,0.5863],[0.4779,0.5889,0.6649,0.5879],[0.4812,0.597,0.6694,0.5929],[0.483,0.6087,0.6732,0.6003],[0.4834,0.6224,0.6761,0.609],[0.4831,0.6374,0.6781,0.6186],[0.4818,0.6528,0.6788,0.6286],[0.4797,0.6674,0.6777,0.6383],[0.4768,0.6803,0.6749,0.6472],[0.4732,0.6911,0.6705,0.655],[0.4687,0.6994,0.6649,0.6617],[0.4635,0.705,0.6584,0.6669],[0.4576,0.7083,0.6514,0.6709],[0.4508,0.7093,0.644,0.6738],[0.4433,0.7099,0.6363,0.6767],[0.4348,0.7123,0.6284,0.6811],[0.4254,0.7165,0.6203,0.6871],[0.4149,0.7228,0.6122,0.6952],[0.4034,0.7304,0.6035,0.7044],[0.3916,0.7378,0.5937,0.7138],[0.3796,0.745,0.583,0.7233],[0.3676,0.7519,0.5715,0.7327],[0.3559,0.7582,0.5595,0.7417],null];
+  const frac=f=>f<0?0:Math.min(119,f);
+  function layerSize(){
+    const box=$('.film-visual');
+    const width=Math.max(1,Math.min(box.clientWidth,(box.clientHeight-11)*1.2));
+    for(const plane of [plate,map]){
+      plane.style.width=width+'px';plane.style.height=width*5/6+'px';
+    }
+    const height=Math.max(1,Math.min(box.clientHeight-12,box.clientWidth*1.06));
+    view.style.width=Math.min(box.clientWidth,height*1.05)+'px';
+    view.style.height=height+'px';
+    const ph=$('.review-image');
+    ph.style.width=Math.min(box.clientWidth*.93,height*1.03)+'px';
+    ph.style.height=Math.min(box.clientWidth*.93,height*1.03)*350/450+'px';
+  }
+  function togglePlay(run){
+    playing=run;
+
+    play.querySelector('span').textContent=t(run?'film.pause':(current>.998?'film.restart':'film.play'));
+    play.querySelector('path').setAttribute('d',run?'M4 3H8V17H4Z M12 3H16V17H12Z':'M5 2.5 17 10 5 17.5Z');
+    if(run){started=performance.now()-current*23300;wake()}
+  }
+  function drop(){if(playing)togglePlay(false)}
+  function loadStrip(k){
+    if(!drawable||mobileSave||signal.aborted||k>19||k< -1||tried.has(k)||jobs.has(k)||(k<0?quick:slices.has(k)))return;
+    if(jobs.size>=3)return;
+    const file=k===-1?'patrol-quick.webp':'patrol-'+String(k).padStart(2,'0')+'.webp';
+    const img=new Image();img.decoding='async';img.referrerPolicy='no-referrer';
+    jobs.set(k,img);
+    let second=false;
+    img.onerror=()=>{const b=scoutBackup(file);if(!second&&b&&!signal.aborted){second=true;img.src=b;return}
+      tried.add(k);jobs.delete(k);if(!signal.aborted)wake()};
+    img.onload=()=>{
+      jobs.delete(k);if(signal.aborted)return;
+      if(k===-1)quick=img;
+      else {
+        slices.set(k,img);
+        const priority=Math.max(0,Math.floor(last/6));
+        const list=[...slices.keys()].sort((a,b)=>Math.abs(b-priority)-Math.abs(a-priority));
+        while(list.length>(innerWidth<760?2:3))slices.delete(list.shift());
+      }
+      lastMode='';if(inFrame)wake();
+    };
+    img.src=scoutFile(file);
+  }
+  function preheat(){
+    if(preheated||signal.aborted)return;
+    preheated=true;
+    if(!window.CanvasRenderingContext2D)return;
+    try{ctx=reel.getContext('2d',{alpha:false});terrain=$('.contour').getContext('2d');drawable=!!ctx&&typeof ctx.drawImage==='function'}
+    catch(_){}
+    if(drawable&&!reduced.matches&&!mobileSave){loadStrip(-1);loadStrip(0)}
+  }
+  function draw(frame){
+    let f=Math.round(frac(frame));
+    if(f!==last)direction=f<last?-1:1;
+    last=f;
+    const k=Math.floor(f/6);
+    const still=(!drawable||mobileSave||reduced.matches||(!quick&&!slices.has(k)));
+    if(still){
+      const name=f<28?'start':f<77?'camera':'open';
+      if(name!==pic.dataset.kind){
+        pic.dataset.kind=name;pic.src=scoutFile('patrol-'+name+'.webp');
+        pic.alt=t(name==='open'?'model.alta':name==='camera'?'model.altc':'model.altd');
+      }
+      plate.classList.remove('show');lastMode='';
+    }
+    if(!drawable||mobileSave||reduced.matches)return;
+    loadStrip(k);
+    // Keep the next frame group ready during either forward or reverse motion.
+    if(slices.has(k)||Math.abs(current-target)<.05)loadStrip(Math.max(0,k+direction));
+    if(still)return;
+    const high=slices.get(k),isSharp=!!high;
+    const mode=f+(isSharp?'s':'q');if(lastMode===mode)return;
+    const source=high||quick,cols=high?3:10,n=high?f%6:f;
+    const w=source.naturalWidth/cols,h=source.naturalHeight/(high?2:12);
+    if(!(w&&h))return;
+    ctx.drawImage(source,(n%cols)*w,Math.floor(n/cols)*h,w,h,0,0,1008,840);
+    plate.classList.add('show');lastMode=mode;
+  }
+  function render(p){
+    const i=edges.filter(x=>p>=x).length;
+    if(i!==index){
+      index=i;
+      for(let n=0;n<6;n++){
+        const is=n===i;caption[n].inert=!is;caption[n].setAttribute('aria-hidden',String(!is));
+        shot[n].setAttribute('aria-pressed',String(is));
+        if(!is)caption[n].style.opacity=0;
+      }
+      $('[data-cine="back"]').disabled=!i;$('[data-cine="next"]').disabled=i===5;
+      phase.forEach((b,n)=>b.setAttribute('aria-pressed',String((i<3?0:1)===n)));
+      $('.film-visual figcaption').textContent=t(i<3?'film.layouts':i===3?'film.map':i===4?'film.field':'film.detail');
+      bar.setAttribute('aria-valuetext',(i+1)+' / 6 · '+t('film.'+(i+1)+'s'));
+      film.dataset.scene=String(i+1);
+    }
+    const reducedMode=reduced.matches;
+    const enter=i===0?1:e(edges[i-1],edges[i-1]+.033,p),leave=i===5?0:e(edges[i]-.029,edges[i],p);
+    const a=caption[i];a.style.opacity=reducedMode?1:.48+.52*enter*(1-leave);
+    a.style.transform=reducedMode?'none':'translateY('+((1-enter-leave)*19)+'px)';
+    const ms=reducedMode?cues[i]:p;
+    const f=frac(119*ms/.474),im=1-e(.448,.515,ms);
+    if(im>.001){
+      draw(f);
+      const pin=$('.lens-pin'),n=Math.round(f),v=track[n];
+      const light=(e(29,36,n)-e(60,67,n))*(reducedMode||!plate.classList.contains('show')?0:1);
+      pin.style.opacity=light;
+      if(light&&v){
+        const thermal=e(45,51,n);
+        pin.style.left=((1-thermal)*v[0]+thermal*v[2])*100+'%';
+        pin.style.top=((1-thermal)*v[1]+thermal*v[3])*100+'%';
+        pin.style.width=(16-5.5*thermal)+'%';
+      }
+      plate.style.transform='translateY('+((1-im)*-9)+'%) scale('+(.96+.04*im)+')';
+      plate.style.maskImage='linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent), linear-gradient(0deg,transparent,#000 7%,#000 93%,transparent)';
+      plate.style.maskComposite='intersect';
+    }
+    plate.style.opacity=im;
+    const geo=e(.445,.515,ms)*(1-e(.679,.752,ms)),mtime=clamp((ms-.456)/.272);
+    map.style.opacity=geo;
+    if(geo&&terrain)patrolTerrain(terrain,mtime);
+    if(geo&&!terrain)map.classList.add('print-map');
+    const details=e(.844,.919,ms),flag=e(.716,.827,ms);
+    view.style.opacity=e(.693,.763,ms);
+    const y=innerHeight<630?-32:-19;
+    $('.review-image').style.transform='translateY('+(y*details)+'%) scale('+(1.02-.44*details-.035*flag)+')';
+    // Move from the original 450 x 350 frame to a sixfold crop. The highlight
+    // follows the hand-marked location and adds no detail or model prediction.
+    const crop=$('.review-image img'),mark=$('.field-focus');
+    crop.style.transform='translateX('+(-12.2*details)+'%) scale('+(1+5*details)+')';
+    mark.style.left=(62.2-12.2*details)+'%';
+    mark.style.width=(28-18*flag+14*details)+'%';
+    mark.style.opacity=flag;
+    review.style.opacity=details;review.style.transform='translateY('+((1-details)*12)+'px)';
+    bar.value=Math.round(1000*p);
+    bar.style.setProperty('--played',100*p+'%');
+    if(!playing)play.querySelector('span').textContent=t(p>.998?'film.restart':'film.play');
+  }
+  function relocate(p){
+    if(!span)return;
+    const b=film.getBoundingClientRect();
+    const dest=window.scrollY+b.top+p*span;
+    if(Math.abs(dest-window.scrollY)>1.1)window.scrollTo({top:dest,behavior:'instant'});
+  }
+  function loop(time){
+    raf=0;if(signal.aborted||!inFrame)return;
+    const dt=Math.min(65,Math.max(4,time-(lastTick||time-16)));
+    lastTick=time;
+    if(playing){
+      current=target=clamp((time-started)/23300);
+      // End on the same frame that rounds to 1000 on the visible seek bar.
+      if(current>=.9995){current=target=1;togglePlay(false)}
+      relocate(current);
+    }else{
+      current+= (target-current)*(1-Math.exp(-dt/65));
+      if(Math.abs(current-target)<.00065||reduced.matches)current=target;
+    }
+    render(current);
+    if(playing||Math.abs(current-target)>.0006)wake();
+  }
+  function wake(){if(!raf&&inFrame&&!signal.aborted)raf=requestAnimationFrame(loop)}
+  function scroll(force=false){
+    const pos=film.getBoundingClientRect(),h=innerHeight;
+    if(force){layerSize();span=Math.max(0,film.offsetHeight-holder.offsetHeight);if(span<5)span=0}
+    if(pos.top<1.65*h&&pos.bottom>-.4*h)preheat();
+    const was=inFrame;
+    inFrame=pos.top<=h+36&&pos.bottom>=-36;
+    if(!inFrame){
+      drop();
+      if(pos.top>3*h||pos.bottom<-2*h){slices.clear();lastMode=''}
+      return
+    }
+    if(span>0&&!playing){
+      const measured=clamp(-pos.top/span);
+      // Our own scrollTo rounds to device pixels. Ignore its delayed echo after
+      // pausing, without swallowing a real scroll or either end of the stage.
+      if(force||!was||measured===0||measured===1||Math.abs(measured-target)*span>1.15)target=measured;
+    }
+    if(!was||force){current=target;render(current)}
+    wake();
+  }
+  function go(n,instant=false){
+    drop();target=clamp(n);if(instant||!span||reduced.matches)current=target;
+    relocate(target);render(current);wake()
+  }
+  on(film,'click',event=>{
+    const b=event.target.closest('button');if(!b)return;
+    if(b.dataset.phase!==undefined){go(cues[+b.dataset.phase*3]);return}
+    if(b.dataset.shot!==undefined){go(cues[+b.dataset.shot]);return}
+    switch(b.dataset.cine){
+      case 'play':
+        if(playing)drop();
+        else{if(current>.998)go(0,true);inFrame=true;togglePlay(true)}break;
+      case 'back':go(cues[Math.max(0,index-1)]);break;
+      case 'next':go(cues[Math.min(5,index+1)]);break;
+      case 'skip':{
+        drop();const n=film.nextElementSibling;n.tabIndex=-1;n.focus({preventScroll:true});
+        n.scrollIntoView({behavior:'instant'});break;
+      }
+    }
+  });
+  on(bar,'input',()=>go(+bar.value/1000,true));
+  // A tap, Space or Enter on the same button must toggle playback exactly once.
+  on(window,'wheel',drop,{passive:true});
+  on(window,'touchmove',drop,{passive:true});
+  on(window,'touchstart',ev=>{if(!ev.composedPath().includes(play))drop()},{passive:true});
+  on(window,'keydown',ev=>{
+    if(ev.composedPath().includes(play)&&['Enter',' '].includes(ev.key))return;
+    if(!['Control','Meta','Alt','Shift'].includes(ev.key))drop();
+  });
+  on(document,'visibilitychange',()=>{if(document.hidden)drop()});
+  if(reduced.matches)film.classList.add('simple');
+  if(!('getContext' in reel))film.classList.add('simple');
+  // Fade numbers in without changing the accessible reading.
+  const counters=[...document.querySelectorAll('[data-counter]')];
+  let meter=null,countAnim=0;
+  if('IntersectionObserver'in window&&!reduced.matches&&counters.length){
+    meter=new IntersectionObserver(changes=>{
+      if(!changes.some(c=>c.isIntersecting))return;
+      meter.disconnect();
+      for(const el of counters)el.parentNode.setAttribute('aria-label',el.parentNode.textContent);
+      const start=performance.now();
+      function count(time){
+        const v=clamp((time-start)/1050);
+        for(const el of counters)el.textContent=Math.round(+el.dataset.counter*(1-Math.pow(1-v,3)));
+        if(v<1)countAnim=requestAnimationFrame(count);
+      }
+      countAnim=requestAnimationFrame(count);
+    },{threshold:.36});
+    meter.observe(counters[0].closest('.readouts'));
+  }
+  return {scroll,destroy(){
+    abort.abort();cancelAnimationFrame(raf);cancelAnimationFrame(countAnim);meter?.disconnect();
+    for(const im of jobs.values())im.onload=im.onerror=null;
+    jobs.clear();slices.clear();quick=null;
+  }};
+}
+
+
+// A compact two-pose mesh from model/scout.py. All studio lighting is analytic.
+function mountInspector(t,reduced){
+  const studio=document.getElementById('model');if(!studio)return null;
+  const $=s=>studio.querySelector(s);
+  const unit=$('.inspector'),canvas=$('.rig'),staticImage=$('.viewport img'),vp=$('.viewport');
+  const control=k=>$('[data-rig="'+k+'"]');
+  const help=$('#rig-help'),tools=$('.tools'),modal=control('full');
+  const abort=new AbortController(),signal=abort.signal;
+  const on=(target,name,cb,opts={})=>target.addEventListener(name,cb,{signal,...opts});
+  const defaultPose=+studio.dataset.separated,clamp=(a,b,x)=>Math.max(a,Math.min(b,x));
+  let gl,program,vertices,indices,vao,count,resize,observer,started=false,ready=false,inview=false,active=false;
+  let raf=0,prev=0,spin=false,pan=false,hold=false,screen=false,initPose=defaultPose;
+  let angle=.62,pitch=.324,scale=1,dx=0,dy=0,pose=defaultPose,selected=0;
+  let ux=.62,uy=.324,us=1,tx=0,ty=0;
+  let savedParent=null,savedAfter=null;
+  const uniforms={};
+  const VS=`#version 300 es
+    precision highp float;
+    layout(location=0) in vec3 startPt;
+    layout(location=1) in vec3 endPt;
+    layout(location=2) in vec3 normalIn;
+    layout(location=3) in vec3 base;
+    layout(location=4) in vec2 finish;
+    layout(location=5) in vec2 extra;
+    uniform vec2 orbit, shift;
+    uniform float zoom, explode, aspect, highlight;
+    out vec3 normal, color, eyePt;
+    out float rough, metal, shade, accent;
+    void main(){
+      float a=orbit.x,b=orbit.y;
+      vec3 R=vec3(cos(a),sin(a),0.);
+      vec3 F=vec3(sin(a)*cos(b),-cos(a)*cos(b),sin(b));
+      vec3 U=cross(F,R);
+      mat3 basis=transpose(mat3(R,U,F));
+      vec3 world=mix(startPt,endPt,explode)/3000.;
+      world.z-=.24;
+      vec3 view=basis*world;
+      float camera=26.;
+      float depth=camera-view.z;
+      float focus=mix(3.41,2.71,explode)*zoom*min(1.,aspect/1.22);
+      gl_Position=vec4(view.x*focus/aspect+depth*shift.x,view.y*focus+depth*shift.y,depth*1.02-2.02,depth);
+      normal=basis*normalIn;
+      eyePt=vec3(-view.x,-view.y,depth);
+      color=pow(base,vec3(2.2));
+      rough=finish.y;metal=finish.x;shade=extra.y/255.;
+      accent=highlight==0.?0.:(abs(extra.x-highlight)<.1?1.:-1.);
+    }`;
+  const FS=`#version 300 es
+    precision highp float;
+    in vec3 normal,color,eyePt;
+    in float rough,metal,shade,accent;
+    out vec4 outColor;
+    float softbox(vec3 n,vec3 d,float alpha){
+      return pow(max(dot(n,normalize(d)),0.),alpha);
+    }
+    vec3 reflection(vec3 r,float q){
+      vec3 v=mix(vec3(.13,.15,.19),vec3(.31,.35,.42),r.y*.5+.5);
+      v+=vec3(2.9,3.3,3.8)*softbox(r,vec3(-.38,.77,.48),mix(89.,5.,q));
+      v+=vec3(4.,1.75,.55)*softbox(r,vec3(.87,.19,-.14),mix(97.,8.,q));
+      v+=vec3(.73,1.2,2.2)*softbox(r,vec3(-1.,.06,-.36),mix(70.,7.,q));
+      v+=vec3(.78,.71,.58)*softbox(r,vec3(-.33,-.87,.36),mix(62.,9.,q));
+      float band=1.-smoothstep(.03,.12+q*.17,abs(r.x+.43+.21*r.y));
+      return v+vec3(.85,.9,.97)*band*max(0.,r.z);
+    }
+    void main(){
+      vec3 v=normalize(eyePt);
+      vec3 n=normalize(normal);if(dot(n,v)<0.)n=-n;
+      vec3 R=reflect(-v,n);
+      float facing=max(0.,dot(n,v));
+      float fres=pow(1.-facing,4.);
+      vec3 f0=mix(vec3(.045),color,metal);
+      vec3 spec=reflection(R,rough)*(f0+(1.-f0)*fres*.68);
+      vec3 light=vec3(.33,.34,.38)+vec3(1.27,1.32,1.42)*max(dot(n,normalize(vec3(-.54,.74,.43))),0.);
+      light+=vec3(.78,.42,.24)*max(0.,dot(n,normalize(vec3(.92,.19,-.24))));
+      light+=vec3(.48,.44,.36)*max(0.,dot(n,normalize(vec3(-.2,-.79,.55))));
+      vec3 radiance=(color*(1.-.75*metal)*light + spec*(1.12-.45*rough))*shade;
+      radiance+=vec3(.09,.12,.17)*fres*shade;
+      if(accent<0.)radiance*=.31;
+      if(accent>0.)radiance=radiance*1.15+vec3(.475,.16,.03)*(.09+fres);
+      vec3 rgb=pow(max(vec3(.0001),radiance/(radiance+.72)),vec3(.4545));
+      outColor=vec4(rgb,1.);
+    }`;
+  function tag(button,key,inner=false){
+    const message=t('model.'+key);button.title=message;button.setAttribute('aria-label',message);
+    if(inner)button.textContent=message;
+  }
+  function full(on){
+    if(screen===on)return;
+    screen=on;
+    if(on){
+      savedParent=unit.parentNode;savedAfter=unit.nextElementSibling;
+      const b=unit.getBoundingClientRect();
+      savedParent.style.minHeight=b.height+'px';
+      document.body.append(unit);
+      unit.setAttribute('aria-modal','true');unit.setAttribute('role','dialog');
+      document.getElementById('main').inert=true;
+      document.getElementById('footer').inert=true;
+    }else{
+      document.getElementById('main').inert=false;
+      document.getElementById('footer').inert=false;
+      unit.removeAttribute('aria-modal');unit.setAttribute('role','group');
+      if(savedParent){
+        savedParent.style.minHeight='';
+        savedParent.insertBefore(unit,savedAfter);savedParent=null;
+      }
+    }
+    tag(modal,on?'exit':'full');
+    unit.classList.toggle('is-full',on);document.documentElement.classList.toggle('showing-model',on);
+    (on&&ready?canvas:modal).focus({preventScroll:true});fit();
+  }
+  function localButton(k){return unit.querySelector('[data-rig="'+k+'"]')}
+  function setSpin(val){
+    spin=!!val;const btn=localButton('spin');
+    tag(btn,spin?'stop':'spin');btn.setAttribute('aria-pressed',String(spin));
+    btn.querySelector('path').setAttribute('d',spin?'M8 5V19M16 5V19':'M6 4L19 12L6 20Z');
+    schedule();
+  }
+  function setPan(val){
+    pan=!!val;
+    localButton('move').setAttribute('aria-pressed',String(pan));
+    localButton('rotate').setAttribute('aria-pressed',String(!pan));canvas.classList.toggle('pan',pan);
+  }
+  function separate(v){
+    initPose=v;
+    tag(localButton('explode'),v?'close':'explode',true);schedule();
+  }
+  function fit(){
+    if(!ready)return;
+    const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+    const pixel=Math.min(devicePixelRatio||1,2,1840/Math.max(w,h));
+    const width=Math.round(w*pixel),height=Math.round(h*pixel);
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    gl.viewport(0,0,width,height);schedule()
+  }
+  function paint(time){
+    raf=0;if(!ready||signal.aborted||(!inview&&!screen))return;
+    const dt=clamp(1,48,time-(prev||time-16));prev=time;
+    const k=hold||reduced.matches?1:1-Math.exp(-dt/69),k2=reduced.matches?1:1-Math.exp(-dt/155);
+    if(spin&&!document.hidden)ux+=dt*.00055;
+    angle+=(ux-angle)*k;pitch+=(uy-pitch)*k;scale+=(us-scale)*k;dx+=(tx-dx)*k;dy+=(ty-dy)*k;pose+=(initPose-pose)*k2;
+    gl.useProgram(program);gl.bindVertexArray(vao);
+    gl.clearColor(15/255,20/255,19/255,1);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(uniforms.orbit,angle,pitch);
+    gl.uniform2f(uniforms.shift,dx,dy);
+    gl.uniform1f(uniforms.aspect,canvas.width/canvas.height);
+    gl.uniform1f(uniforms.explode,pose);
+    gl.uniform1f(uniforms.zoom,scale);
+    gl.uniform1f(uniforms.highlight,selected);
+    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
+    if(spin||Math.abs(ux-angle)+Math.abs(uy-pitch)+Math.abs(us-scale)+Math.abs(tx-dx)+Math.abs(ty-dy)+Math.abs(initPose-pose)>.0008)schedule();
+  }
+  function schedule(){if(!signal.aborted&&ready&&!raf&&(inview||screen))raf=requestAnimationFrame(paint)}
+  function compile(type,src){
+    const sh=gl.createShader(type);
+    gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error('Shader unavailable');
+    gl.attachShader(program,sh);gl.deleteShader(sh);
+  }
+  function install(buf){
+    const header=new Uint32Array(buf,0,4);
+    count=header[2];
+    const end=16+header[1]*24;
+    if(header[0]!==0x32305345||header[3]!==24||end+count*4!==buf.byteLength||count>900000)throw Error('Unknown model');
+    program=gl.createProgram();
+    compile(gl.VERTEX_SHADER,VS);compile(gl.FRAGMENT_SHADER,FS);gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Shader link');
+    for(const name of ['orbit','shift','explode','zoom','aspect','highlight'])uniforms[name]=gl.getUniformLocation(program,name);
+    gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+    vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    vertices=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vertices);
+    gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(buf,16,end-16),gl.STATIC_DRAW);
+    [[3,gl.SHORT,false,0],[3,gl.SHORT,false,6],[3,gl.BYTE,true,12],[3,gl.UNSIGNED_BYTE,true,15],[2,gl.UNSIGNED_BYTE,true,18],[2,gl.UNSIGNED_BYTE,false,20]].forEach(([size,type,norm,offset],i)=>{
+      gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,size,type,norm,24,offset)
+    });
+    indices=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(buf,end,count),gl.STATIC_DRAW);
+    ready=true;canvas.hidden=false;tools.hidden=false;staticImage.hidden=true;
+    help.textContent=t('model.help');canvas.setAttribute('aria-describedby','rig-help rig-keys');
+    unit.dataset.viewer='interactive';
+    fit();
+    if('ResizeObserver'in window){resize=new ResizeObserver(fit);resize.observe(vp)}
+    on(window,'resize',fit);on(document,'visibilitychange',schedule);
+  }
+  function fallback(){
+    ready=false;canvas.hidden=true;tools.hidden=true;staticImage.hidden=false;
+    help.textContent=t('model.failed');unit.dataset.viewer='static';
+  }
+  async function build(){
+    if(started||signal.aborted)return;
+    started=true;
+    try{
+      if(!window.WebGL2RenderingContext||!window.DecompressionStream)throw Error('No WebGL');
+      gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'low-power'});
+      if(!gl)throw Error('Unavailable');
+      const name='ember-rig.bin';
+      let bytes;
+      if(typeof embeddedMotion!=='undefined'&&embeddedMotion[name]){
+        bytes=Uint8Array.from(atob(embeddedMotion[name].split(',')[1]),c=>c.charCodeAt(0));
+      }else{
+        for(const url of [name,scoutBackup(name)]){
+          if(!url||signal.aborted)break;
+          try{
+            const res=await fetch(url,{signal,referrerPolicy:'no-referrer',credentials:'omit'});
+            if(!res.ok)continue;
+            const output=new Uint8Array(await res.arrayBuffer());
+            if(output.length>1900000||output[0]!==31||output[1]!==139)continue;
+            bytes=output;break;
+          }catch(_){}
+        }
+      }
+      if(!bytes||signal.aborted)throw Error('Asset unavailable');
+      const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      if(signal.aborted)return;
+      install(raw);
+    }catch(_){if(!signal.aborted)fallback()}
+  }
+  function reset(){
+    ux=angle+Math.atan2(Math.sin(.62-angle),Math.cos(.62-angle));uy=.324;
+    tx=ty=0;us=1;setSpin(false);setPan(false);selected=0;
+    for(const d of studio.querySelectorAll('[data-layer]'))d.open=false;
+    separate(defaultPose);schedule()
+  }
+  function move(x,y,manual=pan){
+    if(manual){tx=clamp(-1.25,1.25,tx+x*2/vp.clientWidth);ty=clamp(-1.25,1.25,ty-y*2/vp.clientHeight)}
+    else{ux-=x*.009;uy=clamp(-1.48,1.48,uy+y*.009)}
+    schedule();
+  }
+  function zoom(factor){us=clamp(.52,3.25,us*factor);schedule()}
+  on(unit,'click',event=>{
+    const b=event.target.closest('[data-rig]');if(!b)return;
+    switch(b.dataset.rig){
+      case 'full':full(!screen);break;
+      case 'rotate':case 'move':setPan(b.dataset.rig==='move');setSpin(false);break;
+      case 'in':zoom(1.24);break;
+      case 'out':zoom(1/1.24);break;
+      case 'spin':setSpin(!spin);break;
+      case 'explode':separate(1-initPose);break;
+      case 'reset':reset();break;
+    }
+  });
+  for(const item of studio.querySelectorAll('[data-layer]')){
+    on(item,'toggle',()=>{
+      if(item.open){
+        for(const other of studio.querySelectorAll('[data-layer]'))if(other!==item)other.open=false;
+        selected=+item.dataset.layer;setSpin(false);separate(1);
+        const a=[0,.65,.43,.97,-.07][selected];ux=angle+Math.atan2(Math.sin(a-angle),Math.cos(a-angle));
+        uy=[0,.57,.54,.50,.075][selected];tx=ty=0;us=1;
+      }else if(selected===+item.dataset.layer)selected=0;
+      schedule()
+    });
+    if(item.open)selected=+item.dataset.layer;
+  }
+  let startX,startY,pointer,otherMode=false;
+  on(canvas,'pointerdown',ev=>{
+    if(ev.button!==0&&ev.button!==2)return;
+    startX=ev.clientX;startY=ev.clientY;pointer=ev.pointerId;otherMode=ev.button===2||ev.shiftKey;
+    hold=true;setSpin(false);canvas.setPointerCapture?.(ev.pointerId)
+  });
+  on(canvas,'pointermove',ev=>{
+    if(!hold||ev.pointerId!==pointer)return;
+    move(ev.clientX-startX,ev.clientY-startY,pan||otherMode);startX=ev.clientX;startY=ev.clientY;
+  });
+  for(const key of ['pointercancel','pointerup','lostpointercapture'])on(canvas,key,()=>{hold=false});
+  on(canvas,'contextmenu',e=>e.preventDefault());
+  on(canvas,'wheel',e=>{if(!screen||e.ctrlKey)return;e.preventDefault();zoom(Math.exp(clamp(-.4,.4,-e.deltaY*.002)))},{passive:false});
+  on(canvas,'keydown',ev=>{
+    const keys={ArrowRight:[25,0],ArrowLeft:[-25,0],ArrowUp:[0,-25],ArrowDown:[0,25]};
+    if(keys[ev.key]){ev.preventDefault();setSpin(false);move(...keys[ev.key])}
+    if(ev.key==='+'||ev.key==='='){ev.preventDefault();zoom(1.24)}
+    if(ev.key==='-'){ev.preventDefault();zoom(1/1.24)}
+    if(ev.key==='Home'){ev.preventDefault();reset()}
+  });
+  on(unit,'keydown',ev=>{
+    if(!screen)return;
+    if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();full(false)}
+    if(ev.key==='Tab'){
+      const nodes=[...unit.querySelectorAll('button,canvas')].filter(n=>n.getClientRects().length);
+      const first=nodes[0],last=nodes[nodes.length-1];
+      if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first?.focus()}
+      if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last?.focus()}
+    }
+  });
+  on(canvas,'webglcontextlost',event=>{event.preventDefault();fallback()});
+  on(canvas,'webglcontextrestored',()=>{started=false;build()});
+  if('IntersectionObserver'in window){
+    observer=new IntersectionObserver(es=>{inview=es.some(e=>e.isIntersecting);if(inview){build();schedule()}},{rootMargin:'450px 0px'});
+    observer.observe(studio)
+  }else{inview=true;build()}
+  return {destroy(){
+    if(screen)full(false);
+    abort.abort();resize?.disconnect();observer?.disconnect();cancelAnimationFrame(raf);
+    if(gl){
+      gl.deleteBuffer(vertices||null);gl.deleteBuffer(indices||null);gl.deleteVertexArray(vao||null);gl.deleteProgram(program||null);
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+    }
+  }};
+}
+
 
 (function(){
   'use strict';
@@ -1650,17 +3126,23 @@ function createSite(copy,initialLanguage) {
   const ui=createSite(copy,lang),{s,t}=ui;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const motion=()=>reduced.matches?'instant':'smooth';
-  let progress=0,busy=false,intro,hero,scene,img,spot,detail,observer,resizeObserver,active=0;
+  let progress=0,busy=false,intro,hero,scene,img,spot,detail,observer,resizeObserver,active=0,story=null,model=null;
   const clamp=x=>Math.min(Math.max(x,0),1);
+  let backgrounds=[];
   function updateScene(force=false){
     const y=window.scrollY;
     topbar.classList.toggle('solid',s.route!=='home'||y>45);
+    if(force)backgrounds=$$('#main > .hero,#main > .studio,#main > .cinema,#main > .results-band,#main > .close-kit,#main > .obs,#main > .outlook,#main > #vision,#footer');
+    // Match the first visible pixel below the fixed header, including direct jumps.
+    const edge=topbar.offsetHeight+1;
+    const dark=backgrounds.some(el=>{const r=el.getBoundingClientRect();return r.top<=edge&&r.bottom>edge});
+    topbar.classList.toggle('paper',!dark);
+    story?.scroll(force);
     if(!hero)return;
-    let range=Math.max(1,hero.offsetHeight-scene.offsetHeight);
-    const p=clamp(y/range),ratio=clamp((p-.08)/.66);
+    const p=clamp(y/Math.max(1,hero.offsetHeight));
     if(progress===p&&!force)return;
     progress=p;
-    const type=ratio>=(active ? .46 : .54)?1:0;
+    const type=active, ratio=active;
     if(type!==active||force){
       active=type;
       intro.inert=!!type;
@@ -1674,7 +3156,8 @@ function createSite(copy,initialLanguage) {
     const op=type;
     hero.style.setProperty('--pitch-opacity',1-type);
     hero.style.setProperty('--detail-opacity',op);
-    hero.style.setProperty('--zoomer',reduced.matches?1:1+ratio*.072);
+    hero.style.setProperty('--zoomer',reduced.matches?1:1+ratio*.072+p*.12);
+    hero.style.setProperty('--travel',reduced.matches?0:p);
   }
   function tick(){
     if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;updateScene()})}
@@ -1697,20 +3180,27 @@ function createSite(copy,initialLanguage) {
     const pos=getComputedStyle(img).objectPosition.split(' ');
     const anchorY=pos[1]?.endsWith('%')?parseFloat(pos[1])/100:0.5;
     const y=picture.offsetTop+img.offsetTop+(h-realH)*anchorY+realH*top;
+    const lens=$('.iris');
+    if(lens){
+      const [lx,ly,rad]=small?[.25,.655,.087]:[.484,.44,.048];
+      lens.style.left=(x+realW*(lx-left))+'px';lens.style.top=(y+realH*(ly-top))+'px';
+      lens.style.width=(realW*rad)+'px';lens.classList.add('registered');
+    }
     spot.dataset.part=s.part;
     spot.style.left=x+'px';spot.style.top=y+'px';
     spot.style.width=((x1-x0)*realW/natural)+'px';
     spot.style.height=((y1-y0)*realH/img.naturalHeight)+'px';
   }
   function showStage(i,byKeyboard=false){
-    const y=i?Math.max(0,hero.offsetHeight-scene.offsetHeight):0;
-    window.scrollTo({top:y,behavior:motion()});
-    if(byKeyboard) {
-      const b=i?$('.component-list [aria-pressed="true"]'):$('.pitch button');
-      const place=()=>{if(b?.isConnected&&!b.closest('[inert]'))b.focus({preventScroll:true})};
-      if ('onscrollend' in document && Math.abs(window.scrollY-y)>3) document.addEventListener('scrollend',place,{once:true});
-      else requestAnimationFrame(place);
-    }
+    if(!hero)return;
+    active=i;updateScene(true);alignSight();
+    if(byKeyboard)(i?$('.component-list [aria-pressed="true"]'):$('.pitch button'))?.focus({preventScroll:true});
+  }
+  function toSection(id){
+    const node=document.getElementById(id);if(!node)return;
+    node.setAttribute('tabindex','-1');node.focus({preventScroll:true});
+    const y=node.getBoundingClientRect().top+window.scrollY-(id==='patrol'?0:topbar.offsetHeight);
+    window.scrollTo({top:Math.max(0,y),behavior:motion()});
   }
   function choosePart(i) {
     s.part=i;
@@ -1780,7 +3270,9 @@ function createSite(copy,initialLanguage) {
     $('.locate').setAttribute('aria-pressed',String(!!what));
   }
   function render({preserve=false,initial=false}={}){
+    story?.destroy();model?.destroy();story=null;model=null;
     const [route,sub]=ui.resolve(location.hash);
+    if(!preserve)active=0;
     const change=route!==s.route;
     const edge=topbar.offsetHeight;
     const sections=$$('#main>section, #main>div');
@@ -1817,12 +3309,14 @@ function createSite(copy,initialLanguage) {
       const dest=sub&&document.getElementById(['rgb','thermal','computer'].includes(sub)?'explore':sub);
       if(dest&&main.contains(dest)){
         if(dest.tagName==='DETAILS')dest.open=true;
-        dest.scrollIntoView({behavior:'instant',block:'start'});dest.setAttribute('tabindex','-1');dest.focus({preventScroll:true});
+        if(dest.id==='patrol')window.scrollTo({top:dest.getBoundingClientRect().top+window.scrollY,behavior:'instant'});else dest.scrollIntoView({behavior:'instant',block:'start'});dest.setAttribute('tabindex','-1');dest.focus({preventScroll:true});
       }else{
         window.scrollTo({top:0,behavior:'instant'});
         if(!initial)main.focus({preventScroll:true});
       }
     }
+    story=mountStory(t,reduced);
+    model=mountInspector(t,reduced);
     updateScene(true);
     if(!reduced.matches&&'IntersectionObserver' in window){
       observer=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -1863,7 +3357,8 @@ function createSite(copy,initialLanguage) {
       case 'dropdown':toggleDropdown(btn.getAttribute('aria-expanded')==='true'?'':btn.dataset.panel);break;
       case 'language':setLanguage();break;
       case 'stage':showStage(i,e.detail===0);break;
-      case 'advance':if(active)$('#gap').scrollIntoView({behavior:motion()});else showStage(1,e.detail===0);break;
+      case 'advance':case 'purpose':toSection('purpose');break;
+      case 'film-link':toSection('patrol');break;
       case 'part':choosePart(i);break;
       case 'gap':s.gap=i;pick(btn,i);$('.terrain').classList.toggle('aerial',!!i);$('.terrain figcaption').textContent=t(i?'gap.atext':'gap.ftext');break;
       case 'photo':s.photo=i;pick(btn,i);$('.field-image').innerHTML=ui.framePhoto();$('.image-no').textContent='0'+(i+1)+' / 03';highlight(false);break;
@@ -1904,6 +3399,7 @@ function createSite(copy,initialLanguage) {
   addEventListener('hashchange',()=>render());
   addEventListener('scroll',tick,{passive:true});
   addEventListener('resize',()=>{if(innerWidth>=941&&doc.classList.contains('menu'))menu(false);alignSight();updateScene(true)},{passive:true});
+  reduced.addEventListener?.('change',()=>render({preserve:true}));
   addEventListener('pageshow',()=>updateScene(true));
   render({initial:true});
 })();
