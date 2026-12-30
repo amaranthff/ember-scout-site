@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- build 53a988653632a355 -->
+<!-- build 345eecf2452837bf -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ember Scout · Wildfire monitoring for existing drones</title>
 <meta name="description" content="A student-built sensor kit for local wildfire patrols. Explore the prototype, red tarp field tests and route simulations for compatible drones.">
@@ -2580,7 +2580,12 @@ function mountStory(t,reduced,leave,saved=null){
     if(k===-1&&priority!=='high')return;
     const key=light?'lite'+k:k,cache=light?lightSheets:slices;
     if(tried.has(key)||cache.has(k)||((light||k<0)&&quick))return;
-    if(jobs.has(key)){if(priority==='high')jobs.get(key).fetchPriority='high';return}
+    if(jobs.has(key)){
+      const pending=jobs.get(key);
+      if(priority==='high')pending.fetchPriority='high';
+      pending.watch?.();
+      return;
+    }
     if(k>=0&&jobs.size>=2){
       // A stalled primary pair must not block a lighter replacement.
       if(!light||jobs.size>=4||jobs.size>=3&&Array.from(jobs.keys()).filter(j=>typeof j==='string').length>=2)return;
@@ -2592,9 +2597,45 @@ function mountStory(t,reduced,leave,saved=null){
     const sources=[scoutFile(file)];
     if(k>=0&&!light&&!compact)sources.push(scoutFile(small));
     const mirror=scoutBackup(k<0||light?file:small);
-    if(mirror)sources.push(mirror);
+    const protect=!!mirror&&light;
+    if(mirror&&!protect)sources.push(mirror);
     const img=new Image();img.decoding='async';img.referrerPolicy='no-referrer';img.fetchPriority=priority;
     jobs.set(key,img);
+    // A slow TCP connection can wait far longer than an entire shot. For
+    // preview groups only, try the other public copy while the first is late.
+    let spare=null,watchdog=0,localFailed=false,otherFailed=false;
+    const pending=()=>!signal.aborted&&jobs.get(key)===img;
+    if(protect){
+      img.watch=()=>{
+        if(watchdog||spare||!inFrame||!foreground()||current>=.515||!pending())return;
+        watchdog=setTimeout(()=>{
+          watchdog=0;
+          if(inFrame&&foreground()&&current<.515&&usePreview&&!quick)secondCopy();
+        },Math.max(0,1250-(performance.now()-requested)));
+      };
+      img.cancelRace=winner=>{
+        clearTimeout(watchdog);
+        for(const source of [img,spare])if(source&&source!==winner){
+          source.onload=source.onerror=null;
+          source.removeAttribute('src');
+        }
+      };
+      img.watch();
+    }
+    function secondCopy(){
+      if(spare||!pending())return;
+      spare=new Image();spare.decoding='async';spare.referrerPolicy='no-referrer';spare.fetchPriority='high';
+      spare.onload=async()=>{
+        try{await spare.decode?.()}catch(_){if(!spare.naturalWidth){spare.onerror?.();return}}
+        decoded(spare);
+      };
+      spare.onerror=()=>{otherFailed=true;if(localFailed&&pending())failed()};
+      spare.src=mirror;
+    }
+    function failed(){
+      img.cancelRace?.();
+      tried.add(key);jobs.delete(key);wake();
+    }
     // An Image keeps its decoded pixels. Store only the compressed bytes when
     // a group leaves the working set. Embedded files need no fetch.
     function nextSource(){
@@ -2627,7 +2668,8 @@ function mountStory(t,reduced,leave,saved=null){
       freeURL();
       if(signal.aborted||jobs.get(key)!==img)return;
       if(sources.length){nextSource();return}
-      tried.add(key);jobs.delete(key);wake();
+      if(protect&&!otherFailed){localFailed=true;secondCopy();return}
+      failed();
     };
     img.onload=async()=>{
       try{await img.decode?.()}catch(_){if(!img.naturalWidth){img.onerror?.();return}}
@@ -2635,10 +2677,10 @@ function mountStory(t,reduced,leave,saved=null){
     };
     function decoded(pixels){
       if(signal.aborted||jobs.get(key)!==img){pixels.close?.();return}
-      jobs.delete(key);
+      img.cancelRace?.(pixels);jobs.delete(key);
       if(k<0){quick=img;usePreview=true}
       else if(light){
-        lightSheets.set(k,img);
+        lightSheets.set(k,pixels);
         discard(thumbs,k*2);discard(thumbs,k*2+1);
       }else {
         // Browsers without AVIF support only have to fall back once.
@@ -2938,7 +2980,7 @@ function mountStory(t,reduced,leave,saved=null){
   return {scroll,start,drop,reset,snapshot:()=>({current,playing,intent,optedIn,skipped:film.classList.contains('watched'),shot:Math.max(0,index)}),destroy(){
     clearPreview();
     abort.abort();cancelAnimationFrame(raf);cancelAnimationFrame(countAnim);meter?.disconnect();
-    for(const im of jobs.values())im.onload=im.onerror=null;
+    for(const im of jobs.values()){im.cancelRace?.();im.onload=im.onerror=null}
     clearTimeout(detailTimer);
     for(const url of urls)URL.revokeObjectURL(url);
     packed.clear();release(thumbs);jobs.clear();release(slices);lightSheets.clear();quick=null;
