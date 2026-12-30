@@ -12,8 +12,6 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/hero-wide.webp">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%231a211e%22%2F%3E%3Cpath%20d%3D%22M6%2014V6h8m12%200h8v8m0%2012v8h-8m-12%200H6v-8%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%225%22%20fill%3D%22%23ff713d%22%2F%3E%3C%2Fsvg%3E">
-<link rel="preload" as="image" media="(max-aspect-ratio: 11/10)" href="assets/hero-mobile.webp" fetchpriority="high">
-<link rel="preload" as="image" media="not all and (max-aspect-ratio: 11/10)" href="assets/hero-wide.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="ember-editorial.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="ember-italic.woff2">
 <style id="local-faces">
@@ -30,6 +28,14 @@
 // The two published copies are identical. Only retry known public artwork and fonts.
 (function(){
   'use strict';
+  // A speculative scanner can see the wrong viewport while an iframe is being
+  // attached. Pick one crop using the same media test as the picture element.
+  if(!location.hash||location.hash==='#/'||location.hash==='#/opening'){
+    const hint=document.createElement('link');
+    hint.rel='preload';hint.as='image';hint.fetchPriority='high';
+    hint.href=matchMedia('(max-aspect-ratio: 11/10)').matches?'assets/hero-mobile.webp':'assets/hero-wide.webp';
+    document.head.append(hint);
+  }
   const origins=['https://ember-scout.pages.dev/','https://amaranthff.github.io/ember-scout-site/'];
   const index=origins.findIndex(url=>location.href.startsWith(url));
   if(index<0)return;
@@ -2361,7 +2367,7 @@ function scoutFile(file){
   return file;
 }
 function scoutBackup(file){
-  if(!/^patrol-(?:wide-0\d\.avif|(?:compact-0\d|quick|start|open|camera|flight|fit|cooling|optics)\.webp)$/.test(file)&&file!=='ember-rig.bin')return '';
+  if(!/^patrol-(?:wide-0\d\.avif|(?:compact-0\d|lite-0[0-4]|quick|start|open|camera|flight|fit|cooling|optics)\.webp)$/.test(file)&&file!=='ember-rig.bin')return '';
   const pair=['https://ember-scout.pages.dev/','https://amaranthff.github.io/ember-scout-site/'];
   const i=pair.findIndex(prefix=>location.href.startsWith(prefix));
   return i<0?'':pair[1-i]+file;
@@ -2463,7 +2469,7 @@ function mountStory(t,reduced,leave,saved=null){
   const bounds=[0,...edges,1],pin=$('.lens-pin'),reviewImage=$('.review-image'),crop=$('.review-image img'),mark=$('.field-focus');
   if(saved?.skipped)film.classList.add('watched');
   let ctx=null,terrain=null,quick=null,drawable=false,last=-1,lastMode='',painted=-1,lastGeo=-1,lastPaint=-100;
-  const slices=new Map(),jobs=new Map(),tried=new Set();
+  const slices=new Map(),lightSheets=new Map(),jobs=new Map(),tried=new Set();
   const track=[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[0.3656,0.5699,0.5284,0.5716],[0.369,0.5724,0.5351,0.5746],[0.373,0.5777,0.5429,0.5804],[0.3775,0.5843,0.5516,0.5873],[0.3827,0.59,0.5611,0.5933],[0.3885,0.595,0.5712,0.5984],[0.3949,0.5991,0.5818,0.6025],[0.4019,0.6022,0.5927,0.6054],[0.4096,0.6042,0.6035,0.6071],[0.4177,0.6051,0.6139,0.6075],[0.4263,0.6047,0.6237,0.6066],[0.4351,0.603,0.6324,0.6044],[0.444,0.5999,0.6397,0.601],[0.4527,0.5956,0.6453,0.5965],[0.4607,0.591,0.65,0.5919],[0.4675,0.5869,0.655,0.588],[0.4733,0.5854,0.66,0.5863],[0.4779,0.5889,0.6649,0.5879],[0.4812,0.597,0.6694,0.5929],[0.483,0.6087,0.6732,0.6003],[0.4834,0.6224,0.6761,0.609],[0.4831,0.6374,0.6781,0.6186],[0.4818,0.6528,0.6788,0.6286],[0.4797,0.6674,0.6777,0.6383],[0.4768,0.6803,0.6749,0.6472],[0.4732,0.6911,0.6705,0.655],[0.4687,0.6994,0.6649,0.6617],[0.4635,0.705,0.6584,0.6669],[0.4576,0.7083,0.6514,0.6709],[0.4508,0.7093,0.644,0.6738],[0.4433,0.7099,0.6363,0.6767],[0.4348,0.7123,0.6284,0.6811],[0.4254,0.7165,0.6203,0.6871],[0.4149,0.7228,0.6122,0.6952],[0.4034,0.7304,0.6035,0.7044],[0.3916,0.7378,0.5937,0.7138],[0.3796,0.745,0.583,0.7233],[0.3676,0.7519,0.5715,0.7327],[0.3559,0.7582,0.5595,0.7417],null];
   const frac=f=>f<0?0:Math.min(119,f);
   function layerSize(){
@@ -2507,31 +2513,42 @@ function mountStory(t,reduced,leave,saved=null){
       if(key<k-(compact?0:1)||key>k+1)slices.delete(key);
     }
   }
-  function loadStrip(k,priority='auto'){
-    if(!drawable||!allowed()||signal.aborted||k>9||k< -1||tried.has(k)||(k<0?quick:slices.has(k)))return;
-    if(jobs.has(k)){if(priority==='high')jobs.get(k).fetchPriority='high';return}
-    if(jobs.size>=2&&k!==-1)return;
+  // HD and compact sheets hold 12 frames. A smaller sheet covers 24 on slow links.
+  // Keep one full preview as a last resort when individual sheets cannot be delivered.
+  function loadStrip(k,priority='auto',light=false){
+    if(!drawable||!allowed()||signal.aborted||k>(light?4:9)||k<(light?0:-1))return;
+    const key=light?'lite'+k:k,cache=light?lightSheets:slices;
+    if(tried.has(key)||cache.has(k)||((light||k<0)&&quick))return;
+    if(jobs.has(key)){if(priority==='high')jobs.get(key).fetchPriority='high';return}
+    if(k>=0&&jobs.size>=2){
+      // A stalled primary pair must not block a lighter replacement.
+      if(!light||Array.from(jobs.keys()).filter(j=>typeof j==='string').length>=2)return;
+    }
     const requested=performance.now();
     const number=String(k).padStart(2,'0');
     const small='patrol-compact-'+number+'.webp';
-    const file=k<0?'patrol-quick.webp':compact?small:'patrol-wide-'+number+'.avif';
+    const file=k<0?'patrol-quick.webp':light?'patrol-lite-'+number+'.webp':compact?small:'patrol-wide-'+number+'.avif';
     const sources=[scoutFile(file)];
-    if(k>=0&&!compact)sources.push(scoutFile(small));
-    const mirror=scoutBackup(k<0?file:small);
+    if(k>=0&&!light&&!compact)sources.push(scoutFile(small));
+    const mirror=scoutBackup(k<0||light?file:small);
     if(mirror)sources.push(mirror);
     const img=new Image();img.decoding='async';img.referrerPolicy='no-referrer';img.fetchPriority=priority;
-    jobs.set(k,img);
+    jobs.set(key,img);
     img.onerror=()=>{
-      if(signal.aborted||jobs.get(k)!==img)return;
+      if(signal.aborted||jobs.get(key)!==img)return;
       if(sources.length){img.src=sources.shift();return}
-      tried.add(k);if(k<0)usePreview=false;jobs.delete(k);wake();
+      tried.add(key);jobs.delete(key);wake();
     };
     img.onload=async()=>{
       try{await img.decode?.()}catch(_){if(!img.naturalWidth){img.onerror?.();return}}
-      if(signal.aborted||jobs.get(k)!==img)return;
-      jobs.delete(k);
+      if(signal.aborted||jobs.get(key)!==img)return;
+      jobs.delete(key);
       if(k<0){quick=img;usePreview=true}
-      else {
+      else if(light){
+        lightSheets.set(k,img);
+        const g=Math.floor(frac(Math.round(119*current/.474))/24);
+        for(const n of lightSheets.keys())if(n<g||n>g+1)lightSheets.delete(n);
+      }else {
         // Browsers without AVIF support only have to fall back once.
         if(img.naturalWidth===432*4||performance.now()-requested>700)compact=true;
         slices.set(k,img);trimSheets(Math.floor(frac(Math.round(119*current/.474))/perSheet));
@@ -2539,6 +2556,10 @@ function mountStory(t,reduced,leave,saved=null){
       wake();
     };
     img.src=sources.shift();
+  }
+  function requestLight(g){
+    if(tried.has('lite'+g))loadStrip(-1,'high');
+    else loadStrip(g,'high',true);
   }
   function selectQuality(){
     if(chosen)return;
@@ -2558,7 +2579,9 @@ function mountStory(t,reduced,leave,saved=null){
   }
   function preheat(){
     if(preheated||signal.aborted)return;
-    preheated=true;selectQuality();pic.removeAttribute('srcset');pic.loading='eager';
+    preheated=true;selectQuality();
+    // The inline first frame is already visible. Keep the still behind motion traffic.
+    pic.fetchPriority='low';pic.removeAttribute('srcset');pic.loading='eager';
     if(!window.CanvasRenderingContext2D)return;
     try{ctx=reel.getContext('2d',{alpha:false});terrain=$('.contour').getContext('2d');drawable=!!ctx&&typeof ctx.drawImage==='function'}
     catch(_){}
@@ -2568,16 +2591,23 @@ function mountStory(t,reduced,leave,saved=null){
     if(f!==last)trimSheets(k);
     last=f;
     const enabled=drawable&&allowed();
-    const high=enabled&&slices.get(k),source=enabled&&(high||quick);
+    const g=Math.floor(f/24);
+    const high=enabled&&slices.get(k),light=enabled&&lightSheets.get(g);
+    const source=enabled&&(high||light||quick);
     if(enabled){
-      if(usePreview)loadStrip(-1,'high');
-      else if(!high)loadStrip(k,'high');
-      if(!usePreview&&high&&playing)loadStrip(k+1,'auto');
-      // The full low-resolution animation is only needed if streaming stalls.
-      if(!source&&playing&&!previewTimer&&!tried.has(-1)){
+      if(usePreview){
+        if(!source)requestLight(g);
+        if(playing&&!quick&&(light||f%24>12))loadStrip(g+1,'auto',true);
+      }else{
+        if(!high)loadStrip(k,'high');
+        if(high&&playing)loadStrip(k+1,'auto');
+      }
+      if(!usePreview&&!source&&playing&&!previewTimer){
         previewTimer=setTimeout(()=>{
           previewTimer=0;
-          if(playing&&inFrame&&current<.475&&!slices.has(Math.floor(last/perSheet)))loadStrip(-1,'high');
+          if(playing&&inFrame&&current<.475&&!slices.has(Math.floor(last/perSheet))){
+            usePreview=true;requestLight(Math.floor(last/24));
+          }
         },tried.has(k)?0:580);
       }else if(source)clearPreview();
     }
@@ -2591,9 +2621,9 @@ function mountStory(t,reduced,leave,saved=null){
       }
       plate.classList.remove('show');lastMode='';painted=-1;return;
     }
-    const mode=f+(high?'s':'q');if(lastMode===mode)return;
-    const cols=high?4:10,n=high?f%perSheet:f;
-    const w=source.naturalWidth/cols,h=source.naturalHeight/(high?3:12);
+    const mode=f+(high?'s':light?'l':'q');if(lastMode===mode)return;
+    const cols=high?4:light?6:10,n=high?f%perSheet:light?f%24:f;
+    const w=source.naturalWidth/cols,h=source.naturalHeight/(high?3:light?4:12);
     if(!(w&&h))return;
     ctx.drawImage(source,(n%cols)*w,Math.floor(n/cols)*h,w,h,0,0,1008,840);
     plate.classList.add('show');lastMode=mode;painted=f;
@@ -2632,7 +2662,11 @@ function mountStory(t,reduced,leave,saved=null){
       }
       plate.style.transform='translateY('+((1-im)*-9)+'%) scale('+(.96+.04*im)+')';
     }
-    if(!im&&slices.size)slices.clear();
+    if(!im){slices.clear();lightSheets.clear()}
+    // The field photograph is only needed for scene five, well after the flight.
+    if(ms>.43&&crop.hasAttribute('data-near')){
+      crop.removeAttribute('srcset');crop.removeAttribute('data-near');crop.loading='eager';
+    }
     plate.style.opacity=im;
     const geo=e(.445,.515,ms)*(1-e(.679,.752,ms)),mtime=clamp((ms-.456)/.272);
     map.style.opacity=geo;
@@ -2679,13 +2713,17 @@ function mountStory(t,reduced,leave,saved=null){
     inFrame=active&&visible>0;
     if(active&&pos.top<1.72*h&&pos.bottom>0&&pos.height){
       preheat();
-      if(!inFrame&&current<.474&&intent==='auto'&&allowed()&&!film.classList.contains('watched'))loadStrip(usePreview?-1:Math.floor(Math.round(119*current/.474)/perSheet),'low');
+      if(!inFrame&&current<.474&&intent==='auto'&&allowed()&&!film.classList.contains('watched')){
+        const f=frac(Math.round(119*current/.474));
+        if(usePreview)requestLight(Math.floor(f/24));
+        else loadStrip(Math.floor(f/perSheet),'high');
+      }
     }
     if(!inFrame||visible<.34){
       clearEnter();togglePlay(false);clearPreview();
       if(!inFrame){
         cancelAnimationFrame(raf);raf=0;
-        if(pos.top>2.8*h||pos.bottom<-1.8*h){slices.clear();lastMode='';quick=null}
+        if(pos.top>2.8*h||pos.bottom<-1.8*h){slices.clear();lightSheets.clear();lastMode='';quick=null}
         return;
       }
     }
@@ -2758,7 +2796,7 @@ function mountStory(t,reduced,leave,saved=null){
     clearEnter();clearPreview();
     abort.abort();cancelAnimationFrame(raf);cancelAnimationFrame(countAnim);meter?.disconnect();
     for(const im of jobs.values())im.onload=im.onerror=null;
-    jobs.clear();slices.clear();quick=null;
+    jobs.clear();slices.clear();lightSheets.clear();quick=null;
   }};
 }
 
@@ -3513,7 +3551,7 @@ function mountDetails(t,reduced,s,ui){
   const root=document.getElementById('main');
   const q=(x,scope=root)=>scope.querySelector(x),qa=(x,scope=root)=>[...scope.querySelectorAll(x)];
   const abort=new AbortController(),signal=abort.signal,on=(el,name,fn,opts={})=>el?.addEventListener(name,fn,{signal,...opts});
-  const delayed=qa('img[data-near]');
+  const delayed=qa('img[data-near]').filter(el=>!el.closest('.review-image'));
   function showImage(el){el.removeAttribute('srcset');el.removeAttribute('data-near')}
   if(delayed.length&&'IntersectionObserver' in window){
     const io=new IntersectionObserver(entries=>{
